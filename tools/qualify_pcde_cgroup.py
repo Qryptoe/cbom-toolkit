@@ -30,7 +30,7 @@ def available():
 
 
 def run_unit(module, args, directory, *, tasks):
-    if module not in {"tools.pcde_cgroup_probe", "qryptoe_pcde.export", "qryptoe_pcde.readiness"}:
+    if module not in {"tools.pcde_cgroup_probe", "qryptoe_pcde.export", "qryptoe_pcde.readiness", "tools.pcde_combined_probe"}:
         raise ValueError("Not a qualification module")
     unit = "pcde-qualify-" + uuid.uuid4().hex + ".service"
     command = ["systemd-run", "--user", "--wait", "--pipe", "--collect", "--quiet",
@@ -40,7 +40,10 @@ def run_unit(module, args, directory, *, tasks):
                "--property=RuntimeMaxSec=30s", "--property=TimeoutStopSec=5s",
                "--property=KillMode=control-group", "--property=LimitFSIZE=16777216",
                "--property=LimitCORE=0", "--property=UMask=0077",
-               "--property=NoNewPrivileges=yes", sys.executable, "-m", module, *map(str,args)]
+               "--property=NoNewPrivileges=yes",
+               *(["--property=LimitCPU=30", "--property=LimitAS=1073741824",
+                  "--property=LimitNOFILE=128"] if module == "tools.pcde_combined_probe" else []),
+               sys.executable, "-m", module, *map(str,args)]
     out, err = directory/"stdout.log", directory/"stderr.log"
     try:
         with out.open("xb") as stdout, err.open("xb") as stderr:
