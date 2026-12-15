@@ -1,0 +1,18 @@
+{
+  "source_commit": "34547554e33e35312db748c73255b0629ebee6c8",
+  "workflow_runs": [
+    49608894293,
+    49608894398,
+    49608894340,
+    49608894404,
+    49608894557
+  ],
+  "export_job": 152772429827,
+  "pcde_tests_passed": 209,
+  "reliability_controls_passed": 34,
+  "runtime_controls_passed": 7,
+  "retained_lock_verified": true,
+  "advisory_result": "no known vulnerabilities reported",
+  "security_gate": "open",
+  "pilot_gate": "blocked"
+}
