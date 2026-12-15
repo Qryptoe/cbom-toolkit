@@ -1,0 +1,172 @@
+{
+  "passed": true,
+  "elapsed_days": 10,
+  "remaining_days": {
+    "optimistic": 13,
+    "baseline": 25,
+    "pessimistic": 46
+  },
+  "completion_variance_days": {
+    "optimistic": 8,
+    "baseline": 5,
+    "pessimistic": 5
+  },
+  "comparisons": {
+    "optimistic": {
+      "baseline_completion_date": "2026-12-30",
+      "current_completion_date": "2027-01-07",
+      "completion_variance_days": 8,
+      "remaining_days": 13,
+      "current_deadline_slack_days": 7,
+      "original_deadline_slack_days": 7,
+      "deadline_status": "within_modeled_deadline",
+      "current_controlling_chain": [
+        {
+          "gate_for": "pilot",
+          "blocker": "approval"
+        },
+        {
+          "task": "pilot"
+        }
+      ]
+    },
+    "baseline": {
+      "baseline_completion_date": "2027-01-14",
+      "current_completion_date": "2027-01-19",
+      "completion_variance_days": 5,
+      "remaining_days": 25,
+      "current_deadline_slack_days": -5,
+      "original_deadline_slack_days": -5,
+      "deadline_status": "exceeds_modeled_deadline",
+      "current_controlling_chain": [
+        {
+          "gate_for": "pilot",
+          "blocker": "approval"
+        },
+        {
+          "task": "pilot"
+        }
+      ]
+    },
+    "pessimistic": {
+      "baseline_completion_date": "2027-02-04",
+      "current_completion_date": "2027-02-09",
+      "completion_variance_days": 5,
+      "remaining_days": 46,
+      "current_deadline_slack_days": -26,
+      "original_deadline_slack_days": -26,
+      "deadline_status": "exceeds_modeled_deadline",
+      "current_controlling_chain": [
+        {
+          "gate_for": "pilot",
+          "blocker": "approval"
+        },
+        {
+          "task": "pilot"
+        }
+      ]
+    }
+  },
+  "extension_comparisons": {
+    "optimistic": {
+      "baseline_completion_date": "2026-12-30",
+      "current_completion_date": "2027-01-07",
+      "completion_variance_days": 8,
+      "remaining_days": 13,
+      "current_deadline_slack_days": 17,
+      "original_deadline_slack_days": 7,
+      "deadline_status": "within_modeled_deadline",
+      "current_controlling_chain": [
+        {
+          "gate_for": "pilot",
+          "blocker": "approval"
+        },
+        {
+          "task": "pilot"
+        }
+      ]
+    },
+    "baseline": {
+      "baseline_completion_date": "2027-01-14",
+      "current_completion_date": "2027-01-19",
+      "completion_variance_days": 5,
+      "remaining_days": 25,
+      "current_deadline_slack_days": 5,
+      "original_deadline_slack_days": -5,
+      "deadline_status": "within_modeled_deadline",
+      "current_controlling_chain": [
+        {
+          "gate_for": "pilot",
+          "blocker": "approval"
+        },
+        {
+          "task": "pilot"
+        }
+      ]
+    },
+    "pessimistic": {
+      "baseline_completion_date": "2027-02-04",
+      "current_completion_date": "2027-02-09",
+      "completion_variance_days": 5,
+      "remaining_days": 46,
+      "current_deadline_slack_days": -16,
+      "original_deadline_slack_days": -26,
+      "deadline_status": "exceeds_modeled_deadline",
+      "current_controlling_chain": [
+        {
+          "gate_for": "pilot",
+          "blocker": "approval"
+        },
+        {
+          "task": "pilot"
+        }
+      ]
+    }
+  },
+  "missing_gate_comparisons": {
+    "optimistic": {
+      "baseline_completion_date": "2026-12-30",
+      "current_completion_date": null,
+      "completion_variance_days": null,
+      "remaining_days": null,
+      "current_deadline_slack_days": null,
+      "original_deadline_slack_days": null,
+      "deadline_status": "indeterminate",
+      "current_controlling_chain": null
+    },
+    "baseline": {
+      "baseline_completion_date": "2027-01-14",
+      "current_completion_date": null,
+      "completion_variance_days": null,
+      "remaining_days": null,
+      "current_deadline_slack_days": null,
+      "original_deadline_slack_days": null,
+      "deadline_status": "indeterminate",
+      "current_controlling_chain": null
+    },
+    "pessimistic": {
+      "baseline_completion_date": "2027-02-04",
+      "current_completion_date": null,
+      "completion_variance_days": null,
+      "remaining_days": null,
+      "current_deadline_slack_days": null,
+      "original_deadline_slack_days": null,
+      "deadline_status": "indeterminate",
+      "current_controlling_chain": null
+    }
+  },
+  "baseline_unchanged": true,
+  "limitations": "Synthetic local progress assertions; resource-constrained reforecast not yet implemented.",
+  "provenance": {
+    "commit": "75dcb009114f557c18a662b4139b19416b41ae19",
+    "workflow_run": 49575242892,
+    "job": 152651367084,
+    "pcde_tests_passed": 150,
+    "other_runs": [
+      49575243037,
+      49575243032,
+      49575242881,
+      49575242703
+    ]
+  }
+}

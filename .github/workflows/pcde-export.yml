@@ -35,3 +35,4 @@ jobs:
       - run: python -m tools.check_pcde_resources
       - run: python -m tools.check_pcde_selection
       - run: python -m tools.check_pcde_reforecast
+      - run: python -m tools.check_pcde_early_warning
