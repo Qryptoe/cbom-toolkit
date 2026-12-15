@@ -1,0 +1,138 @@
+"""Trusted local, content-verified incremental scan; cache is not authenticated."""
+import hashlib
+import json
+import os
+import stat
+import sys
+import tempfile
+import unicodedata
+from pathlib import Path
+from . import detectors
+from .engine import inventory, read_text, MAX_TOTAL_BYTES, MAX_FINDINGS, MAX_FILES
+
+CACHE_FORMAT = "qryptoe-pcde-cache/0.1"
+MAX_CACHE_BYTES = 16 * 1024 * 1024
+
+def rule_fingerprint():
+    h = hashlib.sha256()
+    h.update(Path(detectors.__file__).read_bytes())
+    h.update(Path(__file__).read_bytes())
+    h.update(sys.version.encode("utf-8"))
+    h.update(unicodedata.unidata_version.encode("ascii"))
+    return h.hexdigest()
+
+def _valid_entry(entry, digest):
+    if not isinstance(entry, dict) or entry.get("sha256") != digest:
+        return False
+    rows = entry.get("rows")
+    if not isinstance(rows, list) or len(rows) > MAX_FINDINGS:
+        return False
+    seen = set()
+    for row in rows:
+        if not isinstance(row, list) or len(row) != 4:
+            return False
+        line, col, group, label = row
+        if (type(line) is not int or type(col) is not int or line < 1 or col < 1
+                or not isinstance(group, str) or not isinstance(label, str)
+                or label not in detectors.GROUPS.get(group, ())):
+            return False
+        key = tuple(row)
+        if key in seen:
+            return False
+        seen.add(key)
+    return True
+
+def _load_cache(path, fingerprint, root):
+    try:
+        flags = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0)
+        fd = os.open(path, flags)
+        with os.fdopen(fd, "rb") as stream:
+            if not stat.S_ISREG(os.fstat(stream.fileno()).st_mode):
+                return {}, "unusable"
+            raw = stream.read(MAX_CACHE_BYTES + 1)
+        if len(raw) > MAX_CACHE_BYTES:
+            return {}, "oversize"
+        doc = json.loads(raw)
+    except FileNotFoundError:
+        return {}, "new"
+    except (OSError, ValueError, RecursionError):
+        return {}, "unusable"
+    if not isinstance(doc, dict) or doc.get("format") != CACHE_FORMAT:
+        return {}, "unusable"
+    if doc.get("rule_fingerprint") != fingerprint or doc.get("root") != str(root):
+        return {}, "invalidated"
+    entries = doc.get("entries")
+    if not isinstance(entries, dict) or len(entries) > MAX_FILES:
+        return {}, "unusable"
+    return entries, "loaded"
+
+def _save_cache(path, data):
+    raw = json.dumps(data, ensure_ascii=True, separators=(",", ":")).encode("utf-8")
+    if len(raw) > MAX_CACHE_BYTES:
+        return "not_saved_size_limit"
+    tmp = None
+    try:
+        with tempfile.NamedTemporaryFile(mode="wb", dir=path.parent, prefix=".pcde-", delete=False) as stream:
+            tmp = Path(stream.name)
+            stream.write(raw)
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.replace(tmp, path)
+        return "saved"
+    finally:
+        if tmp is not None:
+            tmp.unlink(missing_ok=True)
+
+def scan_incremental(root, cache_path):
+    original_root = Path(root)
+    if original_root.is_symlink():
+        raise ValueError("Scan root must not be a symlink")
+    root = original_root.resolve(strict=True)
+    path = Path(cache_path)
+    if path.is_symlink():
+        raise ValueError("Cache must not be a symlink")
+    path = path.resolve()
+    if path == root or root in path.parents or not path.parent.is_dir():
+        raise ValueError("Use an existing private cache directory outside scan root")
+    fingerprint = rule_fingerprint()
+    previous, cache_status = _load_cache(path, fingerprint, root)
+    paths, skipped = inventory(root)
+    observations, entries = [], {}
+    hits = misses = read_attempts = bytes_read = 0
+    for file_path, rel in paths:
+        raw, content, reason, count = read_text(file_path)
+        read_attempts += 1
+        bytes_read += count
+        if bytes_read > MAX_TOTAL_BYTES:
+            raise ValueError("Actual bytes exceed corpus limit")
+        if reason:
+            skipped.append((rel, reason))
+            continue
+        digest = hashlib.sha256(raw).hexdigest()
+        entry = previous.get(rel)
+        if _valid_entry(entry, digest):
+            hits += 1
+            rows = entry["rows"]
+        else:
+            misses += 1
+            rows = [list(row) for row in detectors.detect(content)]
+        if len(observations) + len(rows) > MAX_FINDINGS:
+            raise ValueError("Observation limit exceeded")
+        entries[rel] = {"sha256": digest, "rows": rows}
+        observations.extend((rel, line, col, group, label) for line, col, group, label in rows)
+    removed = len(set(previous) - set(entries))
+    saved = _save_cache(path, {"format": CACHE_FORMAT, "root": str(root),
+                                "rule_fingerprint": fingerprint, "entries": entries})
+    return {"format": "qryptoe-pcde-observations/0.1", "ruleset": detectors.RULESET_VERSION,
+            "mode": "incremental", "detector_count": len(detectors.GROUPS),
+            "eligible_files": len(paths), "scanned_files": hits + misses,
+            "read_attempts": read_attempts, "bytes_read": bytes_read,
+            "cache": {"load_status": cache_status, "save_status": saved, "hits": hits,
+                      "misses": misses, "removed_entries": removed,
+                      "detector_file_evaluations": misses,
+                      "rule_fingerprint": fingerprint},
+            "observations": [{"path": p, "line": l, "column": c, "detector": g,
+                              "label": label, "status": "source_reference_not_verified"}
+                             for p, l, c, g, label in sorted(observations)],
+            "skipped": [{"path": p, "reason": why} for p, why in sorted(skipped)],
+            "limitations": "Trusted local cache only; every eligible file is read and hashed. Exact token references are not confirmed usage."}

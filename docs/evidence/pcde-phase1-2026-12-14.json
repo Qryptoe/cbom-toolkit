@@ -1,0 +1,137 @@
+{
+  "files": 600,
+  "lines_per_file": 100,
+  "detectors": 10,
+  "workers": 2,
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "logical_cpus": 4,
+  "results": {
+    "reference": {
+      "runs": [
+        {
+          "wall_seconds": 0.8734984560000072,
+          "read_attempts": 6000,
+          "bytes_read": 32174660,
+          "true_positives": 600,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "precision": 1,
+          "recall": 1,
+          "correct": true
+        },
+        {
+          "wall_seconds": 0.8676990490000094,
+          "read_attempts": 6000,
+          "bytes_read": 32174660,
+          "true_positives": 600,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "precision": 1,
+          "recall": 1,
+          "correct": true
+        },
+        {
+          "wall_seconds": 0.8845003060000067,
+          "read_attempts": 6000,
+          "bytes_read": 32174660,
+          "true_positives": 600,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "precision": 1,
+          "recall": 1,
+          "correct": true
+        }
+      ],
+      "median_wall_seconds": 0.8734984560000072,
+      "speedup_vs_reference": 1
+    },
+    "serial": {
+      "runs": [
+        {
+          "wall_seconds": 0.6440842180000033,
+          "read_attempts": 600,
+          "bytes_read": 3217466,
+          "true_positives": 600,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "precision": 1,
+          "recall": 1,
+          "correct": true
+        },
+        {
+          "wall_seconds": 0.6475068020000094,
+          "read_attempts": 600,
+          "bytes_read": 3217466,
+          "true_positives": 600,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "precision": 1,
+          "recall": 1,
+          "correct": true
+        },
+        {
+          "wall_seconds": 0.6430245560000003,
+          "read_attempts": 600,
+          "bytes_read": 3217466,
+          "true_positives": 600,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "precision": 1,
+          "recall": 1,
+          "correct": true
+        }
+      ],
+      "median_wall_seconds": 0.6440842180000033,
+      "speedup_vs_reference": 1.3561867091113895
+    },
+    "parallel": {
+      "runs": [
+        {
+          "wall_seconds": 0.5331405790000048,
+          "read_attempts": 600,
+          "bytes_read": 3217466,
+          "true_positives": 600,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "precision": 1,
+          "recall": 1,
+          "correct": true
+        },
+        {
+          "wall_seconds": 0.5141800469999964,
+          "read_attempts": 600,
+          "bytes_read": 3217466,
+          "true_positives": 600,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "precision": 1,
+          "recall": 1,
+          "correct": true
+        },
+        {
+          "wall_seconds": 0.49042904399999543,
+          "read_attempts": 600,
+          "bytes_read": 3217466,
+          "true_positives": 600,
+          "false_positives": 0,
+          "false_negatives": 0,
+          "precision": 1,
+          "recall": 1,
+          "correct": true
+        }
+      ],
+      "median_wall_seconds": 0.5141800469999964,
+      "speedup_vs_reference": 1.6988182662794251
+    }
+  },
+  "passed": true,
+  "limitations": "Synthetic token ground truth only; wall time includes CLI startup, process startup, reads and JSON. Warm filesystem cache possible. No CPU/RSS or real-world recall measured.",
+  "provenance": {
+    "commit": "38665a932cd43320a7738641a2f84eac15044b93",
+    "workflow_run": 49462225382,
+    "job_id": 152261849426,
+    "regression_run": 49462225381,
+    "source": "Successful CI job emitted JSON"
+  }
+}

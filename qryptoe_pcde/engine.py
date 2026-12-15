@@ -46,26 +46,32 @@ def inventory(root):
                 raise ValueError("Inventory exceeds configured corpus limit")
     return sorted(paths), sorted(skipped)
 
-def _read_detect(task):
-    path, rel, groups = task
+def read_text(path):
     try:
         flags = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0)
         fd = os.open(path, flags)
         with os.fdopen(fd, "rb") as stream:
             if not stat.S_ISREG(os.fstat(stream.fileno()).st_mode):
-                return rel, [], "non_regular_file", 0
+                return None, None, "non_regular_file", 0
             raw = stream.read(MAX_FILE_BYTES + 1)
         if len(raw) > MAX_FILE_BYTES:
-            return rel, [], "file_size_limit", len(raw)
+            return None, None, "file_size_limit", len(raw)
         text = raw.decode("utf-8")
     except UnicodeError:
-        return rel, [], "invalid_utf8", len(raw)
+        return None, None, "invalid_utf8", len(raw)
     except OSError:
-        return rel, [], "read_error", 0
+        return None, None, "read_error", 0
+    return raw, text, None, len(raw)
+
+def _read_detect(task):
+    path, rel, groups = task
+    raw, text, reason, count = read_text(path)
+    if reason:
+        return rel, [], reason, count
     rows = detect(text, groups)
     if len(rows) > MAX_FINDINGS:
         raise ValueError("Per-file observation limit exceeded")
-    return rel, rows, None, len(raw)
+    return rel, rows, None, count
 
 def scan(root, mode="serial", workers=2):
     """Compare detector-major repeated reads with scan-once serial and process shards."""

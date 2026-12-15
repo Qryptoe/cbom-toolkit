@@ -23,7 +23,7 @@ python -m unittest discover -s tests -p test_pcde.py -v
 python -m tools.benchmark_pcde --files 600 --lines 100 --workers 2 --repeats 3
 ```
 
-Synthetic truth labels exact token positions; the benchmark compares wall time, read attempts, bytes read, precision and recall on those generated inputs. It includes process and CLI startup, uses repeated warm-cache trials and does not measure real source accuracy, CPU/RSS, adversarial performance or enterprise scalability. Results pending.
+Synthetic truth labels exact token positions; the benchmark compares wall time, read attempts, bytes read, precision and recall on those generated inputs. It includes process and CLI startup, uses repeated warm-cache trials and does not measure real source accuracy, CPU/RSS, adversarial performance or enterprise scalability. [Verified Phase 1 evidence](evidence/pcde-phase1-2026-12-14.json): 600 files, 60,000 lines, 600/600 token observations in every trial; median wall times 0.873498 s reference, 0.644084 s serial and 0.514180 s parallel (1.6988x versus reference; 90% fewer read attempts). Three repetitions, Python 3.12.16, Linux, four logical CPUs, two workers. Initial boundary-test expectation corrected before successful run.
 
 ## Safety and scope
 
@@ -31,4 +31,8 @@ Only authorized, stable, trusted local directories. File extension allowlist, di
 
 ## Next phases
 
-Measure realistic labeled positives and negatives; refine detector boundaries and contextual interpretation; profile CPU/RSS and compare optimized shared matching with this baseline; incremental cache keyed by content hash and rule version; semantic evidence reconciliation and a separate schema-validated CBOM export. Keep observations distinct from confirmed dependencies or operational use. Do not merge into the release candidate without review.
+Measure realistic labeled positives and negatives; refine detector boundaries and contextual interpretation; profile CPU/RSS and compare optimized shared matching with this baseline; incremental cache keyed by content hash and rule fingerprint (implemented in Phase 2, verification pending); semantic evidence reconciliation and a separate schema-validated CBOM export. Keep observations distinct from confirmed dependencies or operational use. Do not merge into the release candidate without review.
+
+## Phase 2: incremental cache
+
+See [incremental scanning](pcde-incremental.md). The cache skips detector evaluation, not content reads. No mtime-only trust or external storage.
