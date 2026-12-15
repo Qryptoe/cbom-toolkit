@@ -77,3 +77,13 @@ python -m qryptoe_pcde.identifier_reconciliation BOM.json EVIDENCE.json --output
 ```
 
 The new view does not modify discovery, export, strict consumer, readiness or planning. It requires a trusted stable local sidecar; digest binding does not authenticate observations. Public-object metadata is reported by the scanner, not reparsed by this view. The finite SSH mappings do not establish effective configuration, algorithm negotiation or any certificate trust. No full registry conformance, runtime deployment verification or enterprise pilot authorization.
+
+## Phase R5 — hybrid protocol identity research
+
+[Phase R4 evidence](phase-r4-evidence.json): 265 integrated tests, eight identifier reconciliation tests, four CLI checks passed. Add an independent finite construction view for SSH `mlkem768x25519-sha256` ([RFC 10042 section 2.3.3](https://www.rfc-editor.org/rfc/rfc10042.html#section-2.3.3)) and `sntrup761x25519-sha512` including the `@openssh.com` alias ([RFC 9941](https://www.rfc-editor.org/rfc/rfc9941.html)). Distinguish traditional key agreement, PQ KEM and protocol hash; preserve exact original method, operation, scope, path and observation digest. The full method is a protocol identifier, not a newly invented registry family. sntrup761 has no mapping in the pinned registry; SHA-512 is a SHA-2 variant. Constituents are protocol definition metadata, not independent scanner detections. Do not infer actual negotiation, effective defaults or configuration, deployment count, hybrid security, completed migration or standalone constituent assets. Removals and unsupported hybrid names remain unresolved. Alias deduplication retains every raw name, counts distinct declaration observations and does not conflate multiple locations. No CBOM mutation or dependency graph edges. Nine synthetic tests added; CI pending.
+
+```sh
+python -m qryptoe_pcde.hybrid_identity BOM.json EVIDENCE.json --output HYBRIDS.json
+```
+
+Requires bound PCDE evidence including optional configuration observations. Only currently supported SSH methods are mapped, not TLS, arbitrary hybrids, certificates or full registry grammar. CORE-04 collaborative fixture is not modified or implemented by this work. Primary PCDE and interoperability branches remain separate; no operational or pilot authorization.
