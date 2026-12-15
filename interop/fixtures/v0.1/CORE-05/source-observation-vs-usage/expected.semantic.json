@@ -32,5 +32,44 @@
   ],
   "expected_occurrences": 4,
   "expected_algorithm_assets": 1,
-  "status": "proposed_before_execution"
+  "status": "producer_rule_review_supported_not_executed",
+  "assertion_groups": [
+    {
+      "id": "CORE-05-D01",
+      "metric": "exact_per_line_algorithm_hit_set",
+      "expected": [
+        {
+          "line": 1,
+          "algorithm": "rsa"
+        },
+        {
+          "line": 2,
+          "algorithm": "rsa"
+        },
+        {
+          "line": 3,
+          "algorithm": "rsa"
+        },
+        {
+          "line": 6,
+          "algorithm": "rsa"
+        }
+      ]
+    },
+    {
+      "id": "CORE-05-D02",
+      "metric": "distinct_rsa_asset_count",
+      "expected": 1
+    },
+    {
+      "id": "CORE-05-D03",
+      "metric": "occurrences_bound_to_rsa_asset",
+      "expected": 4
+    },
+    {
+      "id": "CORE-05-D04",
+      "metric": "line_7_rsa_hit_count",
+      "expected": 0
+    }
+  ]
 }

@@ -35,3 +35,5 @@ For ML-DSA-44, category 2 is conditional on the applicable randomness requiremen
 ## Validation
 
 The specification-only test module validates six minimal draft probes against the locally pinned schemas and checks exact field presence/absence, graph states, mapping consistency and source line expectations without running either implementation's discovery engine. Official CLI checks, exact full fixture metadata, licensing agreement and mutual semantic approval remain outstanding. No producer or consumer implementation is changed.
+
+See [revision 3 disposition](REVIEW-R3.md) for subsequent review and verification plans.

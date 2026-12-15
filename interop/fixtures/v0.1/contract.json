@@ -16,7 +16,7 @@
       "git_blob_sha1": "5e0d204800b1c48e68238b33a887733b6a140705",
       "lastUpdated": "2026-02-24T00:00:00Z"
     },
-    "normative_mapping_review": "maintainer_proposal_pending_mutual_review"
+    "normative_mapping_review": "primary_source_checked_pending_joint_signoff"
   },
   "core": [
     {
@@ -240,7 +240,46 @@
             ],
             "expected_occurrences": 4,
             "expected_algorithm_assets": 1,
-            "status": "proposed_before_execution"
+            "status": "producer_rule_review_supported_not_executed",
+            "assertion_groups": [
+              {
+                "id": "CORE-05-D01",
+                "metric": "exact_per_line_algorithm_hit_set",
+                "expected": [
+                  {
+                    "line": 1,
+                    "algorithm": "rsa"
+                  },
+                  {
+                    "line": 2,
+                    "algorithm": "rsa"
+                  },
+                  {
+                    "line": 3,
+                    "algorithm": "rsa"
+                  },
+                  {
+                    "line": 6,
+                    "algorithm": "rsa"
+                  }
+                ]
+              },
+              {
+                "id": "CORE-05-D02",
+                "metric": "distinct_rsa_asset_count",
+                "expected": 1
+              },
+              {
+                "id": "CORE-05-D03",
+                "metric": "occurrences_bound_to_rsa_asset",
+                "expected": 4
+              },
+              {
+                "id": "CORE-05-D04",
+                "metric": "line_7_rsa_hit_count",
+                "expected": 0
+              }
+            ]
           },
           "assertions": [
             "Review the exact source bytes and line-level expected hits before executing a scanner. The proposed baseline includes comments and unused imports because it is lexical, not runtime analysis.",
@@ -522,5 +561,12 @@
     "No claim of verified operational usage, standards certification or pilot readiness.",
     "Exact fixtures, schema placement, normative mappings, comparison assertions, and licenses require mutual approval before execution."
   ],
-  "review_revision": "v0.1-draft-r2"
+  "review_revision": "v0.1-draft-r3",
+  "review_status": {
+    "review_url": "https://github.com/Qryptoe/cbom-toolkit/pull/3#pullrequestreview-6357318691",
+    "producer_status": "draft_supported_not_final_approval",
+    "licensing": "pending_mutual_agreement",
+    "official_cli": "qualification_workflow_added_results_pending",
+    "scanner_execution": "not_run"
+  }
 }

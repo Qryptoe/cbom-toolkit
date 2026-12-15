@@ -69,3 +69,21 @@ class FixtureSpecDraftTests(unittest.TestCase):
         self.assertEqual(lines[6], "# RSA alone is a generic reference.")
         self.assertEqual(spec["unsupported_or_negative"][0]["line"], 7)
         self.assertEqual(spec["operational_usage"], "not_verified")
+
+    def test_independent_source_assertion_contract(self):
+        spec = load("CORE-05/source-observation-vs-usage/expected.semantic.json")
+        groups = {row["id"]: row for row in spec["assertion_groups"]}
+        self.assertEqual(groups["CORE-05-D01"]["expected"],
+                         [{"line": line, "algorithm": "rsa"} for line in (1, 2, 3, 6)])
+        self.assertEqual(groups["CORE-05-D02"]["expected"], 1)
+        self.assertEqual(groups["CORE-05-D03"]["expected"], 4)
+        self.assertEqual(groups["CORE-05-D04"]["expected"], 0)
+
+    def test_per_row_source_record_consistency(self):
+        mapping = load("pqc-mapping.json")
+        for row in mapping["rows"]:
+            check = row["source_check"]
+            self.assertEqual(check["csor"]["resolved_oid"], row["oid"])
+            self.assertEqual(check["registry"]["git_blob_sha1"], mapping["registry"]["git_blob_sha1"])
+            self.assertEqual(check["registry"]["primitive"], row["primitive"])
+            self.assertEqual(check["registry"]["family"], row["family"])
