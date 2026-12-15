@@ -1,0 +1,20 @@
+{
+  "source_commit": "ec70aaed3d804b8a3e8ce02d56b422629a5e8a64",
+  "date": "2026-12-15",
+  "successful_workflows": [
+    49620872772,
+    49620872884
+  ],
+  "dedicated_job": 152815477157,
+  "integrated_tests_passed": 257,
+  "evidence_classification_tests_passed": 12,
+  "official_cli_exit_codes": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "raw_evidence_equal": true,
+  "strict_exposure_equal": true,
+  "limitations": "Synthetic scope, no authenticated provenance or operational usage."
+}

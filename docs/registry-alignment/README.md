@@ -67,3 +67,13 @@ python -m qryptoe_pcde.evidence_classification BOM.json EVIDENCE.json --output R
 ```
 
 Twelve new tests cover independent dimensions, legacy equivalence, native fields, conflicts, tampered labels and locations, non-token observations and private exclusive output. Integrated CI pending. This is a local trusted-sidecar view, not a general CBOM consumer, authenticated evidence service or a runtime verification engine. Mixed-channel relationships are deliberately unresolved. No CycloneDX 2.0 claim and no primary PCDE or shared fixture changes.
+
+## Phase R4 — cross-channel identifier reconciliation
+
+[Phase R3 evidence](phase-r3-evidence.json): 257 integrated tests, all twelve new evidence-classification tests and four official CLI checks passed. Add a separate identifier reconciliation view using the bound CBOM and sidecar. Exact named token variants group by family/variant/parameter; the first finite public-object mappings are Ed25519 and X25519 with explicit parsed subject-key metadata. SSH ssh-ed25519 host-key declaration and curve25519-sha256 (including libssh.org spelling) key-exchange constituent have distinct relation labels. Removal directives, hybrids, unknown public-key families, generic RSA, family-only token names and unsupported configurations remain unresolved. Certificate signature OIDs are not subject-key identities. Duplicate certificate observations linked to both certificate and SPKI components are deduplicated by observation digest and relationship while retaining both component refs. No all-pairs correlation, dependency edges, deployment merges or inferred independence. Report identifier agreement across channels only, with distinct paths and observation counts; all operational use and migration requirement remain unknown. Eight additional synthetic tests; CI pending.
+
+```sh
+python -m qryptoe_pcde.identifier_reconciliation BOM.json EVIDENCE.json --output IDENTIFIERS.json
+```
+
+The new view does not modify discovery, export, strict consumer, readiness or planning. It requires a trusted stable local sidecar; digest binding does not authenticate observations. Public-object metadata is reported by the scanner, not reparsed by this view. The finite SSH mappings do not establish effective configuration, algorithm negotiation or any certificate trust. No full registry conformance, runtime deployment verification or enterprise pilot authorization.
