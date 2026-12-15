@@ -9,14 +9,17 @@ Proposed version: 0.1.0 (experimental, not an official release or certified prod
 - [x] Local pinned CycloneDX 1.6 and 1.7 schema resources, verified blob identities.
 - [x] Expanded 87 tests, ten independent CLI comparisons and benchmark job passed on commit 7fc1a8a70f904b0412d1633455405178b1637082.
 - [x] [Recorded CI evidence](evidence/validation-2026-12-14.json): benchmark output, environment, tested commit and interpretation.
-- [ ] Review dependency security, OID/parameter rule provenance, input resource bounds and error handling.
+- [x] [98-test / 12-case expanded CI evidence](evidence/paired-fixtures-2026-12-14.json) recorded.
+- [x] Initial [maintainer security review](security-review.md) and audit gate configured; independent verification remains pending.
+- [ ] Verify dependency audit and new privacy regression tests; resolve findings.
 - [ ] Independent code review, including privacy and malformed inputs.
-- [ ] Review public documentation, select a release commit and publish a tagged release.
-- [x] [Draft community proposal](community-proposal.md) prepared; paired example committed; expanded verification and upstream discussion pending.
+- [x] [Draft v0.1.0 release notes](release-notes-v0.1.0.md) prepared.
+- [ ] Select a verified release commit and publish a tagged release.
+- [x] [Draft community proposal](community-proposal.md) prepared; paired examples verified; upstream discussion pending.
 
 ## Independent interoperability
 
-The CI job uses the official [CycloneDX CLI v0.33.1](https://github.com/CycloneDX/cyclonedx-cli/releases/tag/v0.33.1), Linux x64 asset, verified against its published SHA-256 digest. Ten synthetic positive and negative cases compare the two validators. Agreement on these cases is not complete standards conformance; discrepancies must be investigated rather than hidden or silently accepted.
+The CI job uses the official [CycloneDX CLI v0.33.1](https://github.com/CycloneDX/cyclonedx-cli/releases/tag/v0.33.1), Linux x64 asset, verified against its published SHA-256 digest. Twelve synthetic positive and negative cases compare the two validators; all 12 passed in run 49449833496. Agreement on these cases is not complete standards conformance; discrepancies must be investigated rather than hidden or silently accepted.
 
 ## Benchmark
 

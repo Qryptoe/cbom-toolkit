@@ -1,0 +1,52 @@
+{
+  "tested_commit": "a781f22ed5ea1fcc80a6a38a04628aa99623fbad",
+  "workflow_run": 49449833496,
+  "run_url": "https://github.com/Qryptoe/cbom-toolkit/actions/runs/49449833496",
+  "jobs": [
+    {
+      "name": "benchmark",
+      "id": 152220252886,
+      "conclusion": "success"
+    },
+    {
+      "name": "test (3.13)",
+      "id": 152220253254,
+      "conclusion": "success"
+    },
+    {
+      "name": "interoperability",
+      "id": 152220253270,
+      "conclusion": "success"
+    },
+    {
+      "name": "test (3.11)",
+      "id": 152220253339,
+      "conclusion": "success"
+    },
+    {
+      "name": "test (3.12)",
+      "id": 152220253378,
+      "conclusion": "success"
+    }
+  ],
+  "regression": {
+    "tests_per_environment": 98,
+    "environments": [
+      "3.11",
+      "3.12",
+      "3.13"
+    ]
+  },
+  "interoperability": {
+    "cli": "v0.33.1",
+    "cases": 12,
+    "accepted": 6,
+    "rejected": 6,
+    "agreements": 12,
+    "paired_fixtures": {
+      "omitted": "accepted",
+      "explicit_empty": "accepted"
+    }
+  },
+  "limitations": "Synthetic fixtures only; no claim of complete semantic conformance, independent code review or production readiness."
+}

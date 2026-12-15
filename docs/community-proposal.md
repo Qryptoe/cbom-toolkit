@@ -20,11 +20,13 @@ Expected consumer observations:
 - An explicit empty entry reports no dependencies in the supplied graph; it does not independently establish inventory completeness.
 - Changing only the empty-entry declaration must not change the reported usage or implementation edges.
 
-The [paired fixtures](../examples/dependency-evidence/README.md) are now committed, with semantic regression tests and independent CLI comparison configured. Verification of the new run remains pending. Feedback is requested on whether this supplements existing examples, and which repository or working group is the appropriate venue. Maintainers may prefer an existing fixture or another approach.
+The [paired fixtures](../examples/dependency-evidence/README.md) are now committed, with semantic regression tests and independent CLI comparison configured. Both fixtures passed the pinned official CLI and local validator; the semantic regression suite also passed ([CI run](https://github.com/Qryptoe/cbom-toolkit/actions/runs/49449833496)). Feedback is requested on whether this supplements existing examples, and which repository or working group is the appropriate venue. Maintainers may prefer an existing fixture or another approach.
 
 ## Supporting evidence
 
 The public Qryptoe toolkit at commit 7fc1a8a70f904b0412d1633455405178b1637082 passed 87 tests on Python 3.11, 3.12 and 3.13 and ten synthetic acceptance/rejection comparisons against the official CycloneDX CLI v0.33.1. Those checks establish agreement on the tested inputs, not proof of full semantic conformance. See [CI results](https://github.com/Qryptoe/cbom-toolkit/actions/runs/49447001301) and [reproduction instructions](release-readiness.md). Qryptoe's own dependency consumer reports omitted graph entries separately.
+
+At the subsequent tested commit a781f22ed5ea1fcc80a6a38a04628aa99623fbad, 98 tests per Python environment and 12 CLI comparisons passed, including the paired fixtures. See [recorded evidence](evidence/paired-fixtures-2026-12-14.json).
 
 ## Contribution channel
 
