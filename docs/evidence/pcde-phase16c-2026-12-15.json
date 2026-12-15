@@ -1,0 +1,374 @@
+{
+  "passed": true,
+  "seed": 20261215,
+  "cases": 50,
+  "alternatives_checked": 450,
+  "cases_with_qualification": 16,
+  "cases_with_indeterminate_options": 35,
+  "results": [
+    {
+      "path": "initial",
+      "case": 0,
+      "alternatives_checked": 12,
+      "qualified_found": true,
+      "indeterminate_count": 0
+    },
+    {
+      "path": "initial",
+      "case": 1,
+      "alternatives_checked": 12,
+      "qualified_found": false,
+      "indeterminate_count": 0
+    },
+    {
+      "path": "initial",
+      "case": 2,
+      "alternatives_checked": 12,
+      "qualified_found": true,
+      "indeterminate_count": 0
+    },
+    {
+      "path": "initial",
+      "case": 3,
+      "alternatives_checked": 12,
+      "qualified_found": true,
+      "indeterminate_count": 6
+    },
+    {
+      "path": "initial",
+      "case": 4,
+      "alternatives_checked": 12,
+      "qualified_found": false,
+      "indeterminate_count": 12
+    },
+    {
+      "path": "initial",
+      "case": 5,
+      "alternatives_checked": 12,
+      "qualified_found": false,
+      "indeterminate_count": 8
+    },
+    {
+      "path": "initial",
+      "case": 6,
+      "alternatives_checked": 12,
+      "qualified_found": false,
+      "indeterminate_count": 12
+    },
+    {
+      "path": "initial",
+      "case": 7,
+      "alternatives_checked": 12,
+      "qualified_found": false,
+      "indeterminate_count": 3
+    },
+    {
+      "path": "initial",
+      "case": 8,
+      "alternatives_checked": 12,
+      "qualified_found": false,
+      "indeterminate_count": 0
+    },
+    {
+      "path": "initial",
+      "case": 9,
+      "alternatives_checked": 12,
+      "qualified_found": false,
+      "indeterminate_count": 12
+    },
+    {
+      "path": "initial",
+      "case": 10,
+      "alternatives_checked": 12,
+      "qualified_found": false,
+      "indeterminate_count": 8
+    },
+    {
+      "path": "initial",
+      "case": 11,
+      "alternatives_checked": 12,
+      "qualified_found": false,
+      "indeterminate_count": 12
+    },
+    {
+      "path": "initial",
+      "case": 12,
+      "alternatives_checked": 12,
+      "qualified_found": true,
+      "indeterminate_count": 0
+    },
+    {
+      "path": "initial",
+      "case": 13,
+      "alternatives_checked": 12,
+      "qualified_found": false,
+      "indeterminate_count": 4
+    },
+    {
+      "path": "initial",
+      "case": 14,
+      "alternatives_checked": 12,
+      "qualified_found": false,
+      "indeterminate_count": 12
+    },
+    {
+      "path": "initial",
+      "case": 15,
+      "alternatives_checked": 12,
+      "qualified_found": false,
+      "indeterminate_count": 12
+    },
+    {
+      "path": "initial",
+      "case": 16,
+      "alternatives_checked": 12,
+      "qualified_found": false,
+      "indeterminate_count": 8
+    },
+    {
+      "path": "initial",
+      "case": 17,
+      "alternatives_checked": 12,
+      "qualified_found": false,
+      "indeterminate_count": 12
+    },
+    {
+      "path": "initial",
+      "case": 18,
+      "alternatives_checked": 12,
+      "qualified_found": false,
+      "indeterminate_count": 12
+    },
+    {
+      "path": "initial",
+      "case": 19,
+      "alternatives_checked": 12,
+      "qualified_found": false,
+      "indeterminate_count": 0
+    },
+    {
+      "path": "initial",
+      "case": 20,
+      "alternatives_checked": 12,
+      "qualified_found": false,
+      "indeterminate_count": 12
+    },
+    {
+      "path": "initial",
+      "case": 21,
+      "alternatives_checked": 12,
+      "qualified_found": false,
+      "indeterminate_count": 12
+    },
+    {
+      "path": "initial",
+      "case": 22,
+      "alternatives_checked": 12,
+      "qualified_found": false,
+      "indeterminate_count": 12
+    },
+    {
+      "path": "initial",
+      "case": 23,
+      "alternatives_checked": 12,
+      "qualified_found": false,
+      "indeterminate_count": 12
+    },
+    {
+      "path": "initial",
+      "case": 24,
+      "alternatives_checked": 12,
+      "qualified_found": false,
+      "indeterminate_count": 4
+    },
+    {
+      "path": "current",
+      "case": 0,
+      "alternatives_checked": 6,
+      "qualified_found": true,
+      "indeterminate_count": 0
+    },
+    {
+      "path": "current",
+      "case": 1,
+      "alternatives_checked": 6,
+      "qualified_found": true,
+      "indeterminate_count": 1
+    },
+    {
+      "path": "current",
+      "case": 2,
+      "alternatives_checked": 6,
+      "qualified_found": true,
+      "indeterminate_count": 1
+    },
+    {
+      "path": "current",
+      "case": 3,
+      "alternatives_checked": 6,
+      "qualified_found": false,
+      "indeterminate_count": 0
+    },
+    {
+      "path": "current",
+      "case": 4,
+      "alternatives_checked": 6,
+      "qualified_found": true,
+      "indeterminate_count": 0
+    },
+    {
+      "path": "current",
+      "case": 5,
+      "alternatives_checked": 6,
+      "qualified_found": false,
+      "indeterminate_count": 6
+    },
+    {
+      "path": "current",
+      "case": 6,
+      "alternatives_checked": 6,
+      "qualified_found": true,
+      "indeterminate_count": 0
+    },
+    {
+      "path": "current",
+      "case": 7,
+      "alternatives_checked": 6,
+      "qualified_found": false,
+      "indeterminate_count": 5
+    },
+    {
+      "path": "current",
+      "case": 8,
+      "alternatives_checked": 6,
+      "qualified_found": true,
+      "indeterminate_count": 1
+    },
+    {
+      "path": "current",
+      "case": 9,
+      "alternatives_checked": 6,
+      "qualified_found": false,
+      "indeterminate_count": 6
+    },
+    {
+      "path": "current",
+      "case": 10,
+      "alternatives_checked": 6,
+      "qualified_found": false,
+      "indeterminate_count": 6
+    },
+    {
+      "path": "current",
+      "case": 11,
+      "alternatives_checked": 6,
+      "qualified_found": false,
+      "indeterminate_count": 2
+    },
+    {
+      "path": "current",
+      "case": 12,
+      "alternatives_checked": 6,
+      "qualified_found": false,
+      "indeterminate_count": 6
+    },
+    {
+      "path": "current",
+      "case": 13,
+      "alternatives_checked": 6,
+      "qualified_found": true,
+      "indeterminate_count": 2
+    },
+    {
+      "path": "current",
+      "case": 14,
+      "alternatives_checked": 6,
+      "qualified_found": false,
+      "indeterminate_count": 2
+    },
+    {
+      "path": "current",
+      "case": 15,
+      "alternatives_checked": 6,
+      "qualified_found": false,
+      "indeterminate_count": 4
+    },
+    {
+      "path": "current",
+      "case": 16,
+      "alternatives_checked": 6,
+      "qualified_found": true,
+      "indeterminate_count": 0
+    },
+    {
+      "path": "current",
+      "case": 17,
+      "alternatives_checked": 6,
+      "qualified_found": true,
+      "indeterminate_count": 0
+    },
+    {
+      "path": "current",
+      "case": 18,
+      "alternatives_checked": 6,
+      "qualified_found": false,
+      "indeterminate_count": 0
+    },
+    {
+      "path": "current",
+      "case": 19,
+      "alternatives_checked": 6,
+      "qualified_found": true,
+      "indeterminate_count": 0
+    },
+    {
+      "path": "current",
+      "case": 20,
+      "alternatives_checked": 6,
+      "qualified_found": false,
+      "indeterminate_count": 6
+    },
+    {
+      "path": "current",
+      "case": 21,
+      "alternatives_checked": 6,
+      "qualified_found": false,
+      "indeterminate_count": 5
+    },
+    {
+      "path": "current",
+      "case": 22,
+      "alternatives_checked": 6,
+      "qualified_found": true,
+      "indeterminate_count": 0
+    },
+    {
+      "path": "current",
+      "case": 23,
+      "alternatives_checked": 6,
+      "qualified_found": true,
+      "indeterminate_count": 2
+    },
+    {
+      "path": "current",
+      "case": 24,
+      "alternatives_checked": 6,
+      "qualified_found": false,
+      "indeterminate_count": 2
+    }
+  ],
+  "limitations": "Separate serial-chain reference arithmetic, not an independent human review, general optimality proof or field calibration.",
+  "provenance": {
+    "functional_baseline": "37d14c01bf720272c17de7acef86ad7e4ae6a928",
+    "qualification_commit": "504aa87a3f4295e22102dda93dbdc95b1cb36b08",
+    "workflow_run": 49591223635,
+    "job": 152708856852,
+    "pcde_tests_passed": 179,
+    "other_runs": [
+      49591223976,
+      49591223849,
+      49591223760,
+      49591223656
+    ]
+  }
+}

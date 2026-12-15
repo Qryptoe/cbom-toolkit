@@ -103,4 +103,6 @@ Functional baseline frozen by exact commit 37d14c01bf720272c17de7acef86ad7e4ae6a
 
 Phase 16B adds a separate exact finite-horizon reference oracle for small resource-constrained schedules and an independent implementation of precedence/date arithmetic. Qualification only; production modules remain unchanged. Verified: 153 scenarios, 95 valid returned schedules, 7 missed feasible schedules, 14 suboptimal results. [Phase 16B evidence](evidence/pcde-phase16b-2026-12-15.json).
 
-Phase 16C adds a separate serial-chain cost-selection reference for both initial and current selection paths; CI pending. No functional changes.
+Phase 16C adds a separate serial-chain cost-selection reference for both initial and current selection paths; verified 50 cases and 450 alternatives. [Phase 16C evidence](evidence/pcde-phase16c-2026-12-15.json). No functional changes.
+
+Phase 16D adds local Linux reliability and security-boundary qualification, with explicit reporting of known control gaps. CI pending. No production-module changes.

@@ -41,3 +41,4 @@ jobs:
       - run: python -m tools.qualify_pcde_cli --cli "$RUNNER_TEMP/cyclonedx"
       - run: python -m tools.qualify_pcde_schedule
       - run: python -m tools.qualify_pcde_cost
+      - run: python -m tools.qualify_pcde_reliability
