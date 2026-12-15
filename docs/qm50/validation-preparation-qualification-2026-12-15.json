@@ -1,0 +1,90 @@
+{
+  "format": "qm50-validation-preparation-qualification/0.1",
+  "date": "2026-12-15",
+  "source_commit": "394968340e43d27aea1dba7d4d74113026a9bbeb",
+  "workflow_run": 49647733707,
+  "job_id": 152911711502,
+  "general_tests_run": 49647733608,
+  "tests_passed": 64,
+  "cases_at_least_50_percent": 0,
+  "results": [
+    {
+      "case": "preparation_dominated",
+      "baseline_days": 69,
+      "alternative_days": 40,
+      "alternative_status": "modeled_feasible",
+      "selected_days": 40,
+      "reduction_percent": 42.028985507246375,
+      "baseline_qa_unit_days": 50,
+      "alternative_qa_unit_days": 22,
+      "acceptance_count": 10
+    },
+    {
+      "case": "twenty_applications",
+      "baseline_days": 119,
+      "alternative_days": 60,
+      "alternative_status": "modeled_feasible",
+      "selected_days": 60,
+      "reduction_percent": 49.57983193277311,
+      "baseline_qa_unit_days": 100,
+      "alternative_qa_unit_days": 42,
+      "acceptance_count": 20
+    },
+    {
+      "case": "partial_eligibility",
+      "baseline_days": 69,
+      "alternative_days": 58,
+      "alternative_status": "modeled_feasible",
+      "selected_days": 58,
+      "reduction_percent": 15.942028985507246,
+      "baseline_qa_unit_days": 50,
+      "alternative_qa_unit_days": 40,
+      "acceptance_count": 10
+    },
+    {
+      "case": "execution_dominated",
+      "baseline_days": 69,
+      "alternative_days": 70,
+      "alternative_status": "modeled_feasible",
+      "selected_days": 69,
+      "reduction_percent": 0,
+      "baseline_qa_unit_days": 50,
+      "alternative_qa_unit_days": 52,
+      "acceptance_count": 10
+    },
+    {
+      "case": "expensive_qualification",
+      "baseline_days": 69,
+      "alternative_days": 73,
+      "alternative_status": "modeled_feasible",
+      "selected_days": 69,
+      "reduction_percent": 0,
+      "baseline_qa_unit_days": 50,
+      "alternative_qa_unit_days": 55,
+      "acceptance_count": 10
+    },
+    {
+      "case": "unresolved_eligibility",
+      "baseline_days": 69,
+      "alternative_days": null,
+      "alternative_status": "eligibility_unresolved",
+      "selected_days": 69,
+      "reduction_percent": 0,
+      "baseline_qa_unit_days": 50,
+      "alternative_qa_unit_days": null,
+      "acceptance_count": 10
+    },
+    {
+      "case": "budget_blocked",
+      "baseline_days": 69,
+      "alternative_days": null,
+      "alternative_status": "over_budget",
+      "selected_days": 69,
+      "reduction_percent": 0,
+      "baseline_qa_unit_days": 50,
+      "alternative_qa_unit_days": null,
+      "acceptance_count": 10
+    }
+  ],
+  "limitations": "Synthetic preparation/mandatory execution decomposition; no measured automation duration or field assurance."
+}
