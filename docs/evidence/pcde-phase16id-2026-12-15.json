@@ -1,0 +1,42 @@
+{
+  "source_commit": "f623eb757f9a0483008fb4287d5a95498ebce0fb",
+  "workflow_runs": [
+    49610103456,
+    49610103277,
+    49610103288,
+    49610103242,
+    49610103088,
+    49610103172
+  ],
+  "aggregate_job": 152776745262,
+  "export_job": 152776743154,
+  "pcde_tests_passed": 209,
+  "reliability_controls_passed": 34,
+  "runtime_controls_passed": 7,
+  "retained_lock_verified": true,
+  "aggregate_status": "passed_scoped",
+  "controller_probe": {
+    "passed": true,
+    "limits": {
+      "memory_max": 536870912,
+      "swap_max": 0,
+      "tasks_max": 8,
+      "cpu_quota_usec": 50000,
+      "cpu_period_usec": 100000
+    },
+    "worker_count": 7,
+    "same_group": true,
+    "task_limit_rejected": true,
+    "pids_current": 8,
+    "pids_max_events_delta": 2,
+    "baseline_memory_bytes": 6619136,
+    "memory_with_workers_bytes": 80273408,
+    "memory_exhaustion_tested": false,
+    "cpu_throttling_tested": false
+  },
+  "export_and_readiness": "passed_under_transient_units",
+  "storage_quota": "not_tested",
+  "aggregate_gate": "open",
+  "security_gate": "open",
+  "pilot_gate": "blocked"
+}
