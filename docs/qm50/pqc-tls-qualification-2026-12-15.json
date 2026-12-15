@@ -1,0 +1,90 @@
+{
+  "format": "qm50-pqc-tls-qualification/0.1",
+  "date": "2026-12-15",
+  "source_commit": "5c5799b0377698d8d6bef040d9a7ca3a67c91962",
+  "workflow_run": 49652004130,
+  "job_id": 152927063799,
+  "general_tests_run": 49652004177,
+  "tests_passed": 89,
+  "primitive_backend": "OpenSSL 4.1.1 1 Dec 2026",
+  "cryptography_version": "51.0.1",
+  "tls_backend": "OpenSSL 3.0.13 30 Jan 2024",
+  "unsupported": [
+    {
+      "parameter_set": "ML-KEM-512",
+      "status": "unsupported_api",
+      "executed": false
+    }
+  ],
+  "primitive_results": [
+    {
+      "applications": 100,
+      "kem": "ML-KEM-768",
+      "signature": "ML-DSA-44",
+      "baseline_median_seconds": 0.0392171249999933,
+      "reuse_median_seconds": 0.03732146200000841,
+      "wall_time_reduction_percent": 4.83376331127082,
+      "checks_per_arm": 500,
+      "not_accepted": 20,
+      "semantic_agreement": true
+    },
+    {
+      "applications": 100,
+      "kem": "ML-KEM-768",
+      "signature": "ML-DSA-65",
+      "baseline_median_seconds": 0.050083779000004824,
+      "reuse_median_seconds": 0.05072443699999951,
+      "wall_time_reduction_percent": -1.2791726438906006,
+      "checks_per_arm": 500,
+      "not_accepted": 20,
+      "semantic_agreement": true
+    },
+    {
+      "applications": 100,
+      "kem": "ML-KEM-1024",
+      "signature": "ML-DSA-87",
+      "baseline_median_seconds": 0.06703362100000732,
+      "reuse_median_seconds": 0.06455744500000549,
+      "wall_time_reduction_percent": 3.693931437780391,
+      "checks_per_arm": 500,
+      "not_accepted": 20,
+      "semantic_agreement": true
+    },
+    {
+      "applications": 1000,
+      "kem": "ML-KEM-768",
+      "signature": "ML-DSA-65",
+      "baseline_median_seconds": 0.5144777320000031,
+      "reuse_median_seconds": 0.5065427619999952,
+      "wall_time_reduction_percent": 1.5423349751526139,
+      "checks_per_arm": 5000,
+      "not_accepted": 200,
+      "semantic_agreement": true
+    }
+  ],
+  "tls_results": [
+    {
+      "case": "none",
+      "status": "synthetic_tls_checks_passed",
+      "tls_version": "TLSv1.3",
+      "cipher": "TLS_AES_256_GCM_SHA384",
+      "kem_group": "not_observed"
+    },
+    {
+      "case": "wrong_hostname",
+      "status": "not_accepted",
+      "verify_code": 62
+    },
+    {
+      "case": "untrusted_peer",
+      "status": "not_accepted",
+      "verify_code": 20
+    },
+    {
+      "case": "version_mismatch",
+      "status": "not_accepted",
+      "ssl_reason": "UNSUPPORTED_PROTOCOL"
+    }
+  ],
+  "limitations": "Real primitive and local TLS checks only, not independent backend interoperability, PQC TLS negotiation, production acceptance or migration time."
+}

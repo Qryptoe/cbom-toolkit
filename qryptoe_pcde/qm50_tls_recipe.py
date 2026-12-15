@@ -73,11 +73,12 @@ def prepare(fault):
                    hashlib.sha256(leaf.public_bytes(serialization.Encoding.DER)).hexdigest())
 
 
-def execute(fixture):
+def execute(fixture,*,observe_group=False):
     ci,co,si,so=(ssl.MemoryBIO() for _ in range(4))
     client=fixture.client.wrap_bio(ci,co,server_side=False,server_hostname=fixture.hostname)
     server=fixture.server.wrap_bio(si,so,server_side=True)
     total=0
+    server_wire=bytearray()
     def transfer(source,target):
         nonlocal total
         raw=source.read()
@@ -85,6 +86,8 @@ def execute(fixture):
         if total>MAX_BYTES:
             raise RuntimeError("TLS transcript bound exceeded")
         if raw:
+            if observe_group and source is so:
+                server_wire.extend(raw)
             target.write(raw)
     done=[False,False]
     try:
@@ -110,6 +113,7 @@ def execute(fixture):
         return {"status":"not_accepted","failure":"tls_handshake","ssl_reason":exc.reason,
                 "tls_version":None,"kem_group":"not_observed","operational_security_verified":False,
                 "execution_authorized":False}
+    handshake_wire=bytes(server_wire)
     peer=client.getpeercert(binary_form=True)
     version=client.version()
     checks={"tls13":version=="TLSv1.3" and server.version()==version,
@@ -124,8 +128,17 @@ def execute(fixture):
     server.write(reply)
     transfer(so,ci)
     checks["response_received"]=client.read(len(reply))==reply
-    return {"status":"synthetic_tls_checks_passed" if all(checks.values()) else "not_accepted",
+    result={"status":"synthetic_tls_checks_passed" if all(checks.values()) else "not_accepted",
             "checks":checks,"tls_version":version,"cipher":client.cipher()[0],
             "certificate_sha256":hashlib.sha256(peer).hexdigest(),
             "certificate_signature_family":"ECDSA","kem_group":"not_observed",
             "operational_security_verified":False,"execution_authorized":False}
+    if observe_group:
+        from .qm50_tls_group import observe,ParseError
+        try:
+            evidence=observe(handshake_wire)
+        except ParseError:
+            evidence={"status":"parse_failed","group_code":None,"group":None,"family":"unknown"}
+        result["key_share_evidence"]=evidence
+        result["kem_group"]=evidence["group"] or "not_observed"
+    return result
