@@ -11,8 +11,12 @@
     "cyclonedx_schema_manifest": "schemas/manifest.json",
     "official_cli_version": "0.33.1",
     "official_cli_linux_x64_sha256": "bfc8b2538da86fe239bc53658bbb63c1c8c510a293c1e6891aa5bea5d3c58746",
-    "registry_revision": null,
-    "normative_mapping_review": "pending"
+    "registry_revision": {
+      "release": "1.7.2",
+      "git_blob_sha1": "5e0d204800b1c48e68238b33a887733b6a140705",
+      "lastUpdated": "2026-02-24T00:00:00Z"
+    },
+    "normative_mapping_review": "maintainer_proposal_pending_mutual_review"
   },
   "core": [
     {
@@ -81,7 +85,8 @@
           },
           "assertions": [
             "Keep six distinct parameter identities; preserve supported reported identifiers and primitive purpose.",
-            "Exact OIDs, field placement, and category mappings must be jointly reviewed against pinned authoritative references before fixture generation."
+            "Exact OIDs, field placement, and category mappings must be jointly reviewed against pinned authoritative references before fixture generation.",
+            "See pqc-mapping.json for reviewed-source candidate field mappings; mutual acceptance required. Proposed schema examples omit occurrence records and category claims until full fixture agreement."
           ]
         }
       ]
@@ -202,11 +207,45 @@
             "1.6"
           ],
           "expect": {
-            "operational_usage": "not_verified"
+            "operational_usage": "not_verified",
+            "language": "Python",
+            "source_path": "source/example.py",
+            "expected_cryptoScan_v1_2_0_hits": [
+              {
+                "line": 1,
+                "algorithm": "rsa",
+                "kind": "comment"
+              },
+              {
+                "line": 2,
+                "algorithm": "rsa",
+                "kind": "unused_import"
+              },
+              {
+                "line": 3,
+                "algorithm": "rsa",
+                "kind": "import"
+              },
+              {
+                "line": 6,
+                "algorithm": "rsa",
+                "kind": "uncalled_function_body"
+              }
+            ],
+            "unsupported_or_negative": [
+              {
+                "line": 7,
+                "reason": "generic RSA token alone is outside the pinned RSA rules; proposed no hit for this baseline"
+              }
+            ],
+            "expected_occurrences": 4,
+            "expected_algorithm_assets": 1,
+            "status": "proposed_before_execution"
           },
           "assertions": [
-            "Propose a synthetic source file containing a comment, an unused import and a call/reference; exact expected detector hits and line positions must be agreed before authoring source.",
-            "Compare detection separately from serialization. Report unsupported detectors and false positives/negatives; a hit is not proof of use."
+            "Review the exact source bytes and line-level expected hits before executing a scanner. The proposed baseline includes comments and unused imports because it is lexical, not runtime analysis.",
+            "Never execute or import the synthetic source; scan text only. The function is not called.",
+            "Compare per-file line/algorithm hit sets and counts separately from hand-authored occurrence preservation. Missing hits and extra hits are recorded; unsupported generic token detection is an explicit scope limitation."
           ]
         },
         {
@@ -294,6 +333,7 @@
             "logical_nodes": [
               "reported",
               "omitted",
+              "field_omitted",
               "empty",
               "target"
             ],
@@ -306,13 +346,15 @@
             "entry_states": {
               "reported": "reported_nonempty",
               "omitted": "entry_not_reported",
+              "field_omitted": "entry_reported_dependsOn_omitted",
               "empty": "explicit_empty_dependsOn",
               "target": "entry_not_reported"
             }
           },
           "assertions": [
             "Retain explicit empty array versus omitted entry; the empty claim is limited to the supplied document, not verified real-world absence.",
-            "Distinguish an entry with omitted dependsOn from an explicit empty array in the raw representation; do not infer completeness."
+            "Distinguish an entry with omitted dependsOn from an explicit empty array in the raw representation; do not infer completeness.",
+            "For a ref-only dependency entry, preserve field absence independently of an explicit empty array; neither is verified real-world absence."
           ]
         }
       ]
@@ -343,7 +385,8 @@
           "assertions": [
             "Define an explicit logical-ID crosswalk and version-specific field-loss list; do not require byte-identical output.",
             "Verify algorithmFamily availability and all mappings against the pinned schemas; use only version-valid fields.",
-            "Compare 1.6 and 1.7 hand-authored fixtures separately from producer capabilities. Published CryptoScan v1.2.0 emits 1.6; 1.7 producer support is not assumed."
+            "Compare 1.6 and 1.7 hand-authored fixtures separately from producer capabilities. Published CryptoScan v1.2.0 emits 1.6; 1.7 producer support is not assumed.",
+            "1.6 cannot carry algorithmFamily as a structured field. OID, parameterSetIdentifier and primitive are available in both versions; carry only evidence-backed values."
           ]
         }
       ]
@@ -478,5 +521,6 @@
     "No scanner recall from hand-authored CBOMs.",
     "No claim of verified operational usage, standards certification or pilot readiness.",
     "Exact fixtures, schema placement, normative mappings, comparison assertions, and licenses require mutual approval before execution."
-  ]
+  ],
+  "review_revision": "v0.1-draft-r2"
 }

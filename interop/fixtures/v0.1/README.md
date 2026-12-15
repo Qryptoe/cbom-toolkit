@@ -76,3 +76,7 @@ For each implementation and case, record fixture revision and input digest, impl
 - [ ] Review differences and invite independent technical scrutiny before jointly attributed publication.
 
 No changes to implementation, release tags or PCDE security/pilot gates are implied by this draft. Cross-project publication requires mutual approval.
+
+## Draft revision 2
+
+See [targeted producer review refinements](REVIEW-R2.md) and [pinned candidate PQC mapping](pqc-mapping.json). Draft schema probes are not finalized fixtures. Mutual review remains required.

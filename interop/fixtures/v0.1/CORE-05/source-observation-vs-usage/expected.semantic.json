@@ -1,0 +1,36 @@
+{
+  "operational_usage": "not_verified",
+  "language": "Python",
+  "source_path": "source/example.py",
+  "expected_cryptoScan_v1_2_0_hits": [
+    {
+      "line": 1,
+      "algorithm": "rsa",
+      "kind": "comment"
+    },
+    {
+      "line": 2,
+      "algorithm": "rsa",
+      "kind": "unused_import"
+    },
+    {
+      "line": 3,
+      "algorithm": "rsa",
+      "kind": "import"
+    },
+    {
+      "line": 6,
+      "algorithm": "rsa",
+      "kind": "uncalled_function_body"
+    }
+  ],
+  "unsupported_or_negative": [
+    {
+      "line": 7,
+      "reason": "generic RSA token alone is outside the pinned RSA rules; proposed no hit for this baseline"
+    }
+  ],
+  "expected_occurrences": 4,
+  "expected_algorithm_assets": 1,
+  "status": "proposed_before_execution"
+}

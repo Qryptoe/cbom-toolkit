@@ -1,0 +1,47 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "components": [
+    {
+      "type": "library",
+      "name": "reported",
+      "bom-ref": "reported"
+    },
+    {
+      "type": "library",
+      "name": "omitted",
+      "bom-ref": "omitted"
+    },
+    {
+      "type": "library",
+      "name": "field_omitted",
+      "bom-ref": "field_omitted"
+    },
+    {
+      "type": "library",
+      "name": "empty",
+      "bom-ref": "empty"
+    },
+    {
+      "type": "library",
+      "name": "target",
+      "bom-ref": "target"
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "reported",
+      "dependsOn": [
+        "target"
+      ]
+    },
+    {
+      "ref": "field_omitted"
+    },
+    {
+      "ref": "empty",
+      "dependsOn": []
+    }
+  ]
+}
