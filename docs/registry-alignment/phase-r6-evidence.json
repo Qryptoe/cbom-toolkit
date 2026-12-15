@@ -1,0 +1,19 @@
+{
+  "source_commit": "77bab65a4e2a49287c37ea26e5af2aec7c04fe2c",
+  "date": "2026-12-15",
+  "successful_workflows": [
+    49622359344,
+    49622359146
+  ],
+  "dedicated_job": 152820815536,
+  "integrated_tests_passed": 283,
+  "dependency_semantics_tests_passed": 9,
+  "official_cli_exit_codes": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "raw_evidence_equal": true,
+  "strict_exposure_equal": true
+}

@@ -1,0 +1,67 @@
+{
+  "format": "qryptoe-registry-independent-review-target/0.1",
+  "date": "2026-12-15",
+  "frozen_functional_commit": "77bab65a4e2a49287c37ea26e5af2aec7c04fe2c",
+  "base_pcde_commit": "b028180fd514a1fd22f650443a6c3c97a524f149",
+  "registry_release": "1.7.2",
+  "registry_blob": "5e0d204800b1c48e68238b33a887733b6a140705",
+  "qualifying_run": 49622359146,
+  "qualifying_job": 152820815536,
+  "tests": 283,
+  "cli_checks": 4,
+  "phases": [
+    {
+      "phase": "R1/R2",
+      "modules": [
+        "qryptoe_pcde/registry_identity.py",
+        "qryptoe_pcde/registry_semantic_probe.py"
+      ],
+      "tests": 12,
+      "evidence": "phase-r2-evidence.json"
+    },
+    {
+      "phase": "R3",
+      "modules": [
+        "qryptoe_pcde/evidence_classification.py"
+      ],
+      "tests": 12,
+      "evidence": "phase-r3-evidence.json"
+    },
+    {
+      "phase": "R4",
+      "modules": [
+        "qryptoe_pcde/identifier_reconciliation.py"
+      ],
+      "tests": 8,
+      "evidence": "phase-r4-evidence.json"
+    },
+    {
+      "phase": "R5",
+      "modules": [
+        "qryptoe_pcde/hybrid_identity.py"
+      ],
+      "tests": 9,
+      "evidence": "phase-r5-evidence.json"
+    },
+    {
+      "phase": "R6",
+      "modules": [
+        "qryptoe_pcde/dependency_semantics.py"
+      ],
+      "tests": 9,
+      "evidence": "phase-r6-evidence.json"
+    }
+  ],
+  "review_status": "not_independently_reviewed",
+  "reviewer": null,
+  "release_gate": "not_approved",
+  "pilot_gate": "blocked",
+  "scope_limits": [
+    "Finite lexical crosswalk, not general registry grammar or conformance.",
+    "Local bound unauthenticated evidence; no runtime verification.",
+    "Flat components; selected SSH hybrids only.",
+    "No implied planning tasks, forecasts or dependencies.",
+    "No CycloneDX 2.0 verification.",
+    "Repeated nested view validation and graph worst-case resource bounds remain unqualified."
+  ]
+}

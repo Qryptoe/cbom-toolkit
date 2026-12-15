@@ -97,3 +97,7 @@ python -m qryptoe_pcde.dependency_semantics BOM.json EVIDENCE.json --output RELA
 ```
 
 CORE-06/07 shared fixture contract is not changed or executed. All migration prerequisites remain explicit human planning decisions. No new operational or security claims; no enterprise pilot authorization.
+
+## Phase R7 — frozen review package
+
+[Phase R6 evidence](phase-r6-evidence.json) confirms 283 integrated tests, nine dependency semantics tests and four CLI checks. Freeze functional target `77bab65a4e2a49287c37ea26e5af2aec7c04fe2c`; see [independent review instructions](INDEPENDENT-REVIEW.md) and [review target](review-target.json). Documentation-only closeout. All review criteria open; no reviewer appointed, no merge, full registry conformance or enterprise pilot authorization. The combined views' performance/resource envelope remains unqualified. Return to primary PCDE qualification gates in parallel with independent review.
