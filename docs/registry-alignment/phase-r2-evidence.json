@@ -1,0 +1,49 @@
+{
+  "source_commit": "1a43e57b35653111a125cfb87f34dac547ff3af7",
+  "date": "2026-12-15",
+  "successful_workflows": [
+    49619713416,
+    49619713470
+  ],
+  "dedicated_job": 152811363290,
+  "integrated_tests_passed": 245,
+  "registry_identity_tests_passed": 7,
+  "native_semantic_tests_passed": 5,
+  "official_cli": [
+    {
+      "profile": "legacy",
+      "sha256": "b611b54c015c519eb45530f2031938317fdfccd6eeffdc86cf9ce52f35e2624c",
+      "exit": 0
+    },
+    {
+      "profile": "registry_candidate",
+      "sha256": "8766d83f8a10a2af31462cde11f078b2b00dad00639923b937562f48421dd759",
+      "exit": 0
+    },
+    {
+      "profile": "native_probe_1.6",
+      "sha256": "c2ef223d08fcae6f69c1c44343f845714f9d2a18b74da799b73cff267fbb6c39",
+      "exit": 0
+    },
+    {
+      "profile": "native_probe_1.7",
+      "sha256": "f019fb4b1244cba360b767baa68c1cb6462a9c9fcdda4c94300a4029782c2487",
+      "exit": 0
+    }
+  ],
+  "raw_evidence_equal": true,
+  "strict_exposure_equal": true,
+  "native_probe_counts": {
+    "1.6": {
+      "unclassified": 15
+    },
+    "1.7": {
+      "classical_public_key_exposure": 5,
+      "pqc_parameter_review": 3,
+      "standardized_pqc_identifier": 2,
+      "symmetric_or_hash_review": 1,
+      "unclassified": 4
+    }
+  },
+  "scope": "synthetic; finite registry candidate mapping; no operational usage verification"
+}
