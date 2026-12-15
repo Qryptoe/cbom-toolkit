@@ -1,0 +1,47 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "case": "stated_capacity",
+      "completion_days": 30,
+      "status": "within_modeled_constraints",
+      "cost_minor": 130000,
+      "passed": true
+    },
+    {
+      "case": "change_team_blackout",
+      "completion_days": 32,
+      "status": "modeled_deadline_overrun",
+      "cost_minor": 130000,
+      "passed": true
+    },
+    {
+      "case": "budget_reduction",
+      "completion_days": 30,
+      "status": "over_stated_budget",
+      "cost_minor": 130000,
+      "passed": true
+    },
+    {
+      "case": "unknown_cost",
+      "completion_days": 30,
+      "status": "indeterminate",
+      "cost_minor": null,
+      "passed": true
+    }
+  ],
+  "baseline_unchanged": true,
+  "limitations": "Illustrative local assumptions, not actual project cost or feasibility.",
+  "provenance": {
+    "commit": "1f52f869171c9acb56b99f70cf26700cad72f199",
+    "workflow_run": 49573512807,
+    "job": 152645172410,
+    "pcde_tests_passed": 130,
+    "other_runs": [
+      49573512716,
+      49573512638,
+      49573512486,
+      49573512378
+    ]
+  }
+}

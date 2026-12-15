@@ -33,3 +33,4 @@ jobs:
       - run: python -m tools.check_pcde_intervention
       - run: python -m tools.check_pcde_recovery
       - run: python -m tools.check_pcde_resources
+      - run: python -m tools.check_pcde_selection
