@@ -43,5 +43,6 @@ jobs:
       - run: python -m tools.qualify_pcde_schedule
       - run: python -m tools.qualify_pcde_cost
       - run: python -m tools.qualify_pcde_reliability
+      - run: python -m tools.qualify_pcde_runtime
       - name: Verify retained wheel lock, offline replay and fresh SBOM
         run: python -m tools.qualify_pcde_supply_chain --cli "$RUNNER_TEMP/cyclonedx"

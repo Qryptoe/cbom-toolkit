@@ -102,6 +102,7 @@ def main():
         run(python, "-m", "unittest", "discover", "-s", "tests", "-p", "test_pcde*.py")
         run(python, "-m", "tools.qualify_pcde_cli", "--cli", args.cli.resolve())
         run(python, "-m", "tools.qualify_pcde_reliability")
+        run(python, "-m", "tools.qualify_pcde_runtime")
         run(python, "-m", "tools.qualify_pcde_schedule")
         run(python, "-m", "tools.qualify_pcde_cost")
         # Separate audit tooling from the replayed candidate environment.
