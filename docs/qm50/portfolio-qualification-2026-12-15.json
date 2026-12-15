@@ -1,0 +1,50 @@
+{
+  "format": "qm50-portfolio-qualification-evidence/0.1",
+  "date": "2026-12-15",
+  "source_commit": "0d2e0a95ead88e57f046fb4c9d62ef859911cfb1",
+  "workflow_run": 49637448637,
+  "job_id": 152874878395,
+  "general_tests_run": 49637448774,
+  "tests_passed": 24,
+  "results": [
+    {
+      "case": "full_portfolio",
+      "baseline_days": 31,
+      "selected_days": 13,
+      "selected_options": [
+        "fast"
+      ],
+      "baseline_cost_minor": 400000,
+      "selected_cost_minor": 130000,
+      "validation_tasks": 10,
+      "portfolios": 64,
+      "reduction_percent": 58.064516129032256
+    },
+    {
+      "case": "split_portfolio",
+      "baseline_days": 31,
+      "selected_days": 14,
+      "selected_options": [
+        "left",
+        "right"
+      ],
+      "baseline_cost_minor": 400000,
+      "selected_cost_minor": 160000,
+      "validation_tasks": 10,
+      "portfolios": 32,
+      "reduction_percent": 54.83870967741935
+    },
+    {
+      "case": "retain_individual",
+      "baseline_days": 31,
+      "selected_days": 31,
+      "selected_options": [],
+      "baseline_cost_minor": 400000,
+      "selected_cost_minor": 400000,
+      "validation_tasks": 10,
+      "portfolios": 8,
+      "reduction_percent": 0
+    }
+  ],
+  "limitations": "Synthetic modeled costs and coverage, not independent security equivalence or enterprise performance."
+}

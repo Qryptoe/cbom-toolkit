@@ -22,3 +22,4 @@ jobs:
       - run: python -m tools.benchmark_qm50_schedule
       - run: python -m tools.benchmark_qm50_compression
       - run: python -m tools.benchmark_qm50_portfolio
+      - run: python -m tools.benchmark_qm50_discovery_reuse

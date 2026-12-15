@@ -37,3 +37,7 @@ Run `python -m tools.benchmark_qm50_compression`. Next: retain the results, buil
 Next prototype enumerates subsets of up to six explicit candidate options (64 portfolios). Reject unresolved coverage, overlapping coverage, missing cost or vendor release estimates and costs above a common budget. Retain individual remediation for uncovered apps and unchanged per-app validation. Charge preparation and upgrade time, per-app adaptation time/cost and all stated remediation/validation costs. Option cost includes preparation/upgrade monetary cost as supplied total. Select shortest computed feasible schedule, then lower modeled cost, then fewer options. Missing baseline yields no percent claim. No proven operational equivalence or global optimality. Ten new tests and three synthetic cases; CI pending.
 
 Run python -m tools.benchmark_qm50_portfolio. Next: larger bounded scenarios, evidence/acceptance contract and measured discovery reuse. No production changes or execution authorization.
+
+## QM50 portfolio qualification and endpoint discovery
+
+[Portfolio qualification](portfolio-qualification-2026-12-15.json): 24 tests passed. Single shared upgrade 31 to 13 days; split shared upgrades 31 to 14; retain baseline 31 days. Synthetic assumptions only. [QEDA research](endpoint-discovery.md) references independent SignalScan architecture and starts actual PCDE token content reuse experiments. No real endpoint access or migration savings claimed. Reproduce with python -m tools.benchmark_qm50_discovery_reuse.
