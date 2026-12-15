@@ -87,3 +87,13 @@ python -m qryptoe_pcde.hybrid_identity BOM.json EVIDENCE.json --output HYBRIDS.j
 ```
 
 Requires bound PCDE evidence including optional configuration observations. Only currently supported SSH methods are mapped, not TLS, arbitrary hybrids, certificates or full registry grammar. CORE-04 collaborative fixture is not modified or implemented by this work. Primary PCDE and interoperability branches remain separate; no operational or pilot authorization.
+
+## Phase R6 — typed dependency semantics
+
+[Phase R5 evidence](phase-r5-evidence.json): 274 integrated tests, nine hybrid tests and four official CLI checks passed. Add a separate, bound local PCDE relationship view. Preserve dependency collection missing/empty/nonempty and the four per-field states: no entry, omitted field, explicit empty, nonempty. Keep reported dependsOn and provides distinct; retain unresolved source/target refs. Typed certificate associations and protocol definition roles occupy separate collections, not dependency edges. No inferred transitive edges, deployed component matches, operational verification or migration prerequisites. Graph completeness remains unknown even for explicit empty entries. Nine new synthetic tests; CI pending. The module is limited to flat referenced PCDE component exports; services are out of scope. It does not replace the legacy consumer or change discovery/export/planning. Reuses existing bound-sidecar and hybrid validation; relationship caps are additional output bounds, not a qualification of graph resource exhaustion.
+
+```sh
+python -m qryptoe_pcde.dependency_semantics BOM.json EVIDENCE.json --output RELATIONSHIPS.json
+```
+
+CORE-06/07 shared fixture contract is not changed or executed. All migration prerequisites remain explicit human planning decisions. No new operational or security claims; no enterprise pilot authorization.
