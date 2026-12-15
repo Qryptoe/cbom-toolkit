@@ -26,7 +26,7 @@ def occurrence(row):
         result["line"] = row["line"]
     return result
 
-def reconcile(tokens, objects, libraries, timings=None):
+def reconcile(tokens, objects, libraries, timings=None, *, optimize_tokens=True):
     """Accept internal scanner reports from the same authorized stable root."""
     start = perf_counter_ns()
     channels = {"token": tokens, "public_object": objects, "library": libraries}
@@ -46,22 +46,30 @@ def reconcile(tokens, objects, libraries, timings=None):
         evidence.setdefault(key, {})[canonical([channel, row])] = {"channel": channel, "observation": row}
         return key
 
+    token_refs = {}
     for row in tokens["observations"]:
         label = row["label"]
         if row["detector"] == "certificate":
             # A certificate-name token is not a certificate object.
             unexported.append({"channel": "token", "observation": row, "reason": "certificate_reference_only"})
             continue
+        identity = (row["detector"], label)
+        if optimize_tokens and identity in token_refs:
+            key = token_refs[identity]
+            evidence[key][canonical(["token", row])] = {"channel": "token", "observation": row}
+            continue
         if row["detector"] == "protocol":
             crypto = {"assetType": "protocol", "protocolProperties": {"type": label.lower()}}
         else:
             # Do not synthesize family/OID/parameter/security-category evidence from a token.
             crypto = {"assetType": "algorithm"}
-        add("token", [row["detector"], label],
-            {"type": "cryptographic-asset", "name": label + " (source reference)",
-             "cryptoProperties": crypto,
-             "properties": [prop("evidence_status", "source_reference_not_verified")]},
-            "token", row)
+        key = add("token", [row["detector"], label],
+                  {"type": "cryptographic-asset", "name": label + " (source reference)",
+                   "cryptoProperties": crypto,
+                   "properties": [prop("evidence_status", "source_reference_not_verified")]},
+                  "token", row)
+        if optimize_tokens:
+            token_refs[identity] = key
 
     for row in objects["observations"]:
         cert = row["asset_type"] == "certificate"

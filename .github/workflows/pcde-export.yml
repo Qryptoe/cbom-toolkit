@@ -28,3 +28,4 @@ jobs:
       - run: python -m tools.benchmark_pcde_shared_cache
       - run: python -m tools.check_pcde_configuration
       - run: python -m tools.profile_pcde_pipeline
+      - run: python -m tools.benchmark_pcde_reconciliation

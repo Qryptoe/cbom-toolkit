@@ -1,0 +1,495 @@
+{
+  "trials": [
+    {
+      "density": "sparse",
+      "phase": "fresh",
+      "trial": 1,
+      "observations": {
+        "token": 600,
+        "public_object": 60,
+        "library": 120
+      },
+      "component_count": 123,
+      "timings_ns": {
+        "reconciliation_ns": 7968604,
+        "schema_validation_ns": 39157085,
+        "consumer_analysis_ns": 349734,
+        "sidecar_assembly_ns": 1153479,
+        "discovery_ns": 56123132,
+        "total_ns": 104769751
+      },
+      "passed": true
+    },
+    {
+      "density": "sparse",
+      "phase": "cold",
+      "trial": 1,
+      "observations": {
+        "token": 600,
+        "public_object": 60,
+        "library": 120
+      },
+      "component_count": 123,
+      "timings_ns": {
+        "reconciliation_ns": 6591791,
+        "schema_validation_ns": 38920190,
+        "consumer_analysis_ns": 255533,
+        "sidecar_assembly_ns": 1089192,
+        "discovery_ns": 41635719,
+        "total_ns": 88516251
+      },
+      "passed": true
+    },
+    {
+      "density": "sparse",
+      "phase": "warm",
+      "trial": 1,
+      "observations": {
+        "token": 600,
+        "public_object": 60,
+        "library": 120
+      },
+      "component_count": 123,
+      "timings_ns": {
+        "reconciliation_ns": 7133282,
+        "schema_validation_ns": 41642500,
+        "consumer_analysis_ns": 252629,
+        "sidecar_assembly_ns": 1131506,
+        "discovery_ns": 22671924,
+        "total_ns": 72852333
+      },
+      "passed": true
+    },
+    {
+      "density": "sparse",
+      "phase": "fresh",
+      "trial": 2,
+      "observations": {
+        "token": 600,
+        "public_object": 60,
+        "library": 120
+      },
+      "component_count": 123,
+      "timings_ns": {
+        "reconciliation_ns": 7361284,
+        "schema_validation_ns": 39930514,
+        "consumer_analysis_ns": 244908,
+        "sidecar_assembly_ns": 1221481,
+        "discovery_ns": 46685073,
+        "total_ns": 95465042
+      },
+      "passed": true
+    },
+    {
+      "density": "sparse",
+      "phase": "cold",
+      "trial": 2,
+      "observations": {
+        "token": 600,
+        "public_object": 60,
+        "library": 120
+      },
+      "component_count": 123,
+      "timings_ns": {
+        "reconciliation_ns": 11008511,
+        "schema_validation_ns": 39269794,
+        "consumer_analysis_ns": 251246,
+        "sidecar_assembly_ns": 1132458,
+        "discovery_ns": 44132183,
+        "total_ns": 95823806
+      },
+      "passed": true
+    },
+    {
+      "density": "sparse",
+      "phase": "warm",
+      "trial": 2,
+      "observations": {
+        "token": 600,
+        "public_object": 60,
+        "library": 120
+      },
+      "component_count": 123,
+      "timings_ns": {
+        "reconciliation_ns": 6678200,
+        "schema_validation_ns": 38516064,
+        "consumer_analysis_ns": 226509,
+        "sidecar_assembly_ns": 1073980,
+        "discovery_ns": 22067729,
+        "total_ns": 68585357
+      },
+      "passed": true
+    },
+    {
+      "density": "sparse",
+      "phase": "fresh",
+      "trial": 3,
+      "observations": {
+        "token": 600,
+        "public_object": 60,
+        "library": 120
+      },
+      "component_count": 123,
+      "timings_ns": {
+        "reconciliation_ns": 7500262,
+        "schema_validation_ns": 40699156,
+        "consumer_analysis_ns": 234392,
+        "sidecar_assembly_ns": 1308401,
+        "discovery_ns": 48617129,
+        "total_ns": 98381023
+      },
+      "passed": true
+    },
+    {
+      "density": "sparse",
+      "phase": "cold",
+      "trial": 3,
+      "observations": {
+        "token": 600,
+        "public_object": 60,
+        "library": 120
+      },
+      "component_count": 123,
+      "timings_ns": {
+        "reconciliation_ns": 6641305,
+        "schema_validation_ns": 38758447,
+        "consumer_analysis_ns": 809304,
+        "sidecar_assembly_ns": 964746,
+        "discovery_ns": 41156006,
+        "total_ns": 88350078
+      },
+      "passed": true
+    },
+    {
+      "density": "sparse",
+      "phase": "warm",
+      "trial": 3,
+      "observations": {
+        "token": 600,
+        "public_object": 60,
+        "library": 120
+      },
+      "component_count": 123,
+      "timings_ns": {
+        "reconciliation_ns": 6597870,
+        "schema_validation_ns": 38984606,
+        "consumer_analysis_ns": 208001,
+        "sidecar_assembly_ns": 1208322,
+        "discovery_ns": 33090541,
+        "total_ns": 80113867
+      },
+      "passed": true
+    },
+    {
+      "density": "dense",
+      "phase": "fresh",
+      "trial": 1,
+      "observations": {
+        "token": 12000,
+        "public_object": 60,
+        "library": 120
+      },
+      "component_count": 123,
+      "timings_ns": {
+        "reconciliation_ns": 107428149,
+        "schema_validation_ns": 184132577,
+        "consumer_analysis_ns": 223104,
+        "sidecar_assembly_ns": 8388414,
+        "discovery_ns": 64766392,
+        "total_ns": 365040850
+      },
+      "passed": true
+    },
+    {
+      "density": "dense",
+      "phase": "cold",
+      "trial": 1,
+      "observations": {
+        "token": 12000,
+        "public_object": 60,
+        "library": 120
+      },
+      "component_count": 123,
+      "timings_ns": {
+        "reconciliation_ns": 104770246,
+        "schema_validation_ns": 185520036,
+        "consumer_analysis_ns": 251758,
+        "sidecar_assembly_ns": 8860010,
+        "discovery_ns": 68280415,
+        "total_ns": 367892079
+      },
+      "passed": true
+    },
+    {
+      "density": "dense",
+      "phase": "warm",
+      "trial": 1,
+      "observations": {
+        "token": 12000,
+        "public_object": 60,
+        "library": 120
+      },
+      "component_count": 123,
+      "timings_ns": {
+        "reconciliation_ns": 128784953,
+        "schema_validation_ns": 182312128,
+        "consumer_analysis_ns": 205918,
+        "sidecar_assembly_ns": 9868273,
+        "discovery_ns": 46272811,
+        "total_ns": 367566706
+      },
+      "passed": true
+    },
+    {
+      "density": "dense",
+      "phase": "fresh",
+      "trial": 2,
+      "observations": {
+        "token": 12000,
+        "public_object": 60,
+        "library": 120
+      },
+      "component_count": 123,
+      "timings_ns": {
+        "reconciliation_ns": 106781520,
+        "schema_validation_ns": 178316138,
+        "consumer_analysis_ns": 211957,
+        "sidecar_assembly_ns": 8784328,
+        "discovery_ns": 63046202,
+        "total_ns": 357261817
+      },
+      "passed": true
+    },
+    {
+      "density": "dense",
+      "phase": "cold",
+      "trial": 2,
+      "observations": {
+        "token": 12000,
+        "public_object": 60,
+        "library": 120
+      },
+      "component_count": 123,
+      "timings_ns": {
+        "reconciliation_ns": 100107016,
+        "schema_validation_ns": 182533589,
+        "consumer_analysis_ns": 240551,
+        "sidecar_assembly_ns": 8875223,
+        "discovery_ns": 68284435,
+        "total_ns": 360174905
+      },
+      "passed": true
+    },
+    {
+      "density": "dense",
+      "phase": "warm",
+      "trial": 2,
+      "observations": {
+        "token": 12000,
+        "public_object": 60,
+        "library": 120
+      },
+      "component_count": 123,
+      "timings_ns": {
+        "reconciliation_ns": 129511303,
+        "schema_validation_ns": 182914243,
+        "consumer_analysis_ns": 248617,
+        "sidecar_assembly_ns": 10143143,
+        "discovery_ns": 47767672,
+        "total_ns": 370703576
+      },
+      "passed": true
+    },
+    {
+      "density": "dense",
+      "phase": "fresh",
+      "trial": 3,
+      "observations": {
+        "token": 12000,
+        "public_object": 60,
+        "library": 120
+      },
+      "component_count": 123,
+      "timings_ns": {
+        "reconciliation_ns": 108177664,
+        "schema_validation_ns": 181664544,
+        "consumer_analysis_ns": 222483,
+        "sidecar_assembly_ns": 9158850,
+        "discovery_ns": 66106449,
+        "total_ns": 365465867
+      },
+      "passed": true
+    },
+    {
+      "density": "dense",
+      "phase": "cold",
+      "trial": 3,
+      "observations": {
+        "token": 12000,
+        "public_object": 60,
+        "library": 120
+      },
+      "component_count": 123,
+      "timings_ns": {
+        "reconciliation_ns": 118458999,
+        "schema_validation_ns": 184995426,
+        "consumer_analysis_ns": 226019,
+        "sidecar_assembly_ns": 8432318,
+        "discovery_ns": 69093291,
+        "total_ns": 381313625
+      },
+      "passed": true
+    },
+    {
+      "density": "dense",
+      "phase": "warm",
+      "trial": 3,
+      "observations": {
+        "token": 12000,
+        "public_object": 60,
+        "library": 120
+      },
+      "component_count": 123,
+      "timings_ns": {
+        "reconciliation_ns": 101619803,
+        "schema_validation_ns": 178004835,
+        "consumer_analysis_ns": 193560,
+        "sidecar_assembly_ns": 9840408,
+        "discovery_ns": 44733680,
+        "total_ns": 334494348
+      },
+      "passed": true
+    }
+  ],
+  "summary": {
+    "sparse": {
+      "fresh": {
+        "median_ns": {
+          "discovery_ns": 48617129,
+          "reconciliation_ns": 7500262,
+          "schema_validation_ns": 39930514,
+          "consumer_analysis_ns": 244908,
+          "sidecar_assembly_ns": 1221481,
+          "total_ns": 98381023
+        },
+        "dominant_measured_stage": "discovery_ns",
+        "median_stage_share_pct": {
+          "discovery_ns": 49.42,
+          "reconciliation_ns": 7.62,
+          "schema_validation_ns": 40.59,
+          "consumer_analysis_ns": 0.25,
+          "sidecar_assembly_ns": 1.24
+        }
+      },
+      "cold": {
+        "median_ns": {
+          "discovery_ns": 41635719,
+          "reconciliation_ns": 6641305,
+          "schema_validation_ns": 38920190,
+          "consumer_analysis_ns": 255533,
+          "sidecar_assembly_ns": 1089192,
+          "total_ns": 88516251
+        },
+        "dominant_measured_stage": "discovery_ns",
+        "median_stage_share_pct": {
+          "discovery_ns": 47.04,
+          "reconciliation_ns": 7.5,
+          "schema_validation_ns": 43.97,
+          "consumer_analysis_ns": 0.29,
+          "sidecar_assembly_ns": 1.23
+        }
+      },
+      "warm": {
+        "median_ns": {
+          "discovery_ns": 22671924,
+          "reconciliation_ns": 6678200,
+          "schema_validation_ns": 38984606,
+          "consumer_analysis_ns": 226509,
+          "sidecar_assembly_ns": 1131506,
+          "total_ns": 72852333
+        },
+        "dominant_measured_stage": "schema_validation_ns",
+        "median_stage_share_pct": {
+          "discovery_ns": 31.12,
+          "reconciliation_ns": 9.17,
+          "schema_validation_ns": 53.51,
+          "consumer_analysis_ns": 0.31,
+          "sidecar_assembly_ns": 1.55
+        }
+      }
+    },
+    "dense": {
+      "fresh": {
+        "median_ns": {
+          "discovery_ns": 64766392,
+          "reconciliation_ns": 107428149,
+          "schema_validation_ns": 181664544,
+          "consumer_analysis_ns": 222483,
+          "sidecar_assembly_ns": 8784328,
+          "total_ns": 365040850
+        },
+        "dominant_measured_stage": "schema_validation_ns",
+        "median_stage_share_pct": {
+          "discovery_ns": 17.74,
+          "reconciliation_ns": 29.43,
+          "schema_validation_ns": 49.77,
+          "consumer_analysis_ns": 0.06,
+          "sidecar_assembly_ns": 2.41
+        }
+      },
+      "cold": {
+        "median_ns": {
+          "discovery_ns": 68284435,
+          "reconciliation_ns": 104770246,
+          "schema_validation_ns": 184995426,
+          "consumer_analysis_ns": 240551,
+          "sidecar_assembly_ns": 8860010,
+          "total_ns": 367892079
+        },
+        "dominant_measured_stage": "schema_validation_ns",
+        "median_stage_share_pct": {
+          "discovery_ns": 18.56,
+          "reconciliation_ns": 28.48,
+          "schema_validation_ns": 50.29,
+          "consumer_analysis_ns": 0.07,
+          "sidecar_assembly_ns": 2.41
+        }
+      },
+      "warm": {
+        "median_ns": {
+          "discovery_ns": 46272811,
+          "reconciliation_ns": 128784953,
+          "schema_validation_ns": 182312128,
+          "consumer_analysis_ns": 205918,
+          "sidecar_assembly_ns": 9868273,
+          "total_ns": 367566706
+        },
+        "dominant_measured_stage": "schema_validation_ns",
+        "median_stage_share_pct": {
+          "discovery_ns": 12.59,
+          "reconciliation_ns": 35.04,
+          "schema_validation_ns": 49.6,
+          "consumer_analysis_ns": 0.06,
+          "sidecar_assembly_ns": 2.68
+        }
+      }
+    }
+  },
+  "passed": true,
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+    "logical_cpus": 4,
+    "workers": 2
+  },
+  "limitations": "In-process synthetic timing; warmed schema bundle, fixed order, three repetitions. Includes cache maintenance, reconciliation and validation; excludes CLI startup and final output file writes. Stage medians need not sum to median total. Configuration detectors remain separate.",
+  "provenance": {
+    "commit": "2cccf6c90c1c8af260dbed3b0fb7b925bff5d8c1",
+    "workflow_run": 49558626090,
+    "job": 152591886866,
+    "pcde_tests_passed": 73,
+    "regression_run": 49558625971,
+    "performance_run": 49558625948,
+    "structured_run": 49558626153
+  }
+}
