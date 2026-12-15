@@ -1,0 +1,20 @@
+{
+  "format": "qm50-scheduling-qualification-evidence/0.1",
+  "date": "2026-12-15",
+  "source_commit": "c0e6519e20397762d71452196f4ff54a977ee487",
+  "workflow_run": 49631420876,
+  "job_id": 152853245653,
+  "general_tests_run": 49631420827,
+  "tests_passed": 6,
+  "scenario_checks": 153,
+  "oracle_agreements": 153,
+  "both_feasible_count": 95,
+  "improved_count": 14,
+  "recovered_feasible_count": 7,
+  "reference_infeasible_count": 51,
+  "paired_sum_baseline_days": 422,
+  "paired_sum_optimized_days": 397,
+  "paired_sum_reduction_percent": 5.924170616113744,
+  "cases_at_least_50_percent": 0,
+  "limitations": "Synthetic small scheduling model; no enterprise duration reduction established."
+}
