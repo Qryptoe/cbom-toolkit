@@ -5,7 +5,7 @@ from .graph import dependency_report
 def inspect_bom(bom):
     if not isinstance(bom, dict) or bom.get("bomFormat") != "CycloneDX":
         raise ValueError("Expected a CycloneDX JSON object")
-    if bom.get("specVersion") not in {"1.6", "1.7"}:
+    if bom.get("specVersion") not in ("1.6", "1.7"):
         raise ValueError("Supported specification versions: 1.6 and 1.7")
     assets = []
     def visit(component):
@@ -23,7 +23,7 @@ def inspect_bom(bom):
             if not isinstance(alg, dict):
                 raise ValueError("algorithmProperties must be an object")
             level = alg.get("nistQuantumSecurityLevel")
-            if level is not None and (type(level) is not int or level not in range(6)):
+            if level is not None and (type(level) is not int or level not in range(7)):
                 raise ValueError("Invalid recorded NIST quantum security level")
             assets.append({
                 "name": name, "bom_ref": component.get("bom-ref"),

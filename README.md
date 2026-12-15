@@ -10,19 +10,21 @@ Early-stage research toolkit for turning CycloneDX cryptography inventories into
 - Analyze reported direct and transitive dependencies, distinguish implementation (provides) from dependency (dependsOn), and expose unresolved references and opaque graph entries.
 - Produce deterministic JSON output suitable for review and downstream tooling.
 
-This is a structural inspection utility, **not** a complete CycloneDX schema validator, vulnerability scanner, or quantum-readiness certification. Inventory completeness, actual cryptographic usage, supplier claims and migration feasibility require independent evidence.
+This is a structural inspection utility, **not** a vulnerability scanner or quantum-readiness certification. Optional JSON schema validation does not establish complete semantic conformance. Inventory completeness, actual cryptographic usage, supplier claims and migration feasibility require independent evidence.
 
 ## Quick start
 
-Requires Python 3.11 or later; no third-party Python dependencies.
+Requires Python 3.11 or later. Structural inspection has no third-party Python dependencies; optional offline schema validation uses jsonschema.
 
 ```sh
 python -m qryptoe_cbom examples/synthetic-cbom.json
 python -m qryptoe_cbom examples/synthetic-dependencies.json
+python -m pip install -r requirements-validation.txt
+python -m qryptoe_cbom --validate examples/synthetic-dependencies.json
 python -m unittest discover -s tests -v
 ```
 
-For full schema validation, use the official [CycloneDX CLI](https://github.com/CycloneDX/cyclonedx-cli) with the matching specification version.
+The optional validator uses the unmodified [pinned upstream schemas](schemas/README.md) with local-only reference resolution and format checks supported by the installed checker. For independent interoperability checks, use the official [CycloneDX CLI](https://github.com/CycloneDX/cyclonedx-cli). Reported level values, including the schema-permitted value 6, are not independent NIST security category certifications.
 
 ## Roadmap
 

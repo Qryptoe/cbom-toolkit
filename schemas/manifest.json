@@ -1,0 +1,11 @@
+{
+  "source": "https://github.com/CycloneDX/specification/tree/1.7.2/schema",
+  "release": "1.7.2",
+  "git_blob_sha1": {
+    "bom-1.6.schema.json": "b6c096a999d6ee9e408a9c3ae6c6227d6981c9ba",
+    "bom-1.7.schema.json": "1ca17a2e3f1f684dfcbe66b4f182d6ea21464278",
+    "spdx.schema.json": "566c4a32518c60778e55a56ccf71bf781320b279",
+    "jsf-0.82.schema.json": "f46bfb1e52731ad1280123ff3e2bd29bd18d4bc2",
+    "cryptography-defs.schema.json": "e1781505723ce0c706291f146d24546d1cb6a02e"
+  }
+}

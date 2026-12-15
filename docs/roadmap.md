@@ -4,8 +4,9 @@
 - [x] Apache-2.0 license and contribution guidelines.
 - [x] Initial CI configuration and successful foundation run.
 - [x] Reported dependency traversal, separate implementation relationships, missing entries and unresolved references.
-- [ ] Verify expanded dependency test suite and schema conformance.
-- [ ] Version-pinned schema validation, offline reproducibility and documented provenance.
+- [x] Expanded dependency test suite passed CI (18 tests).
+- [x] Version-pinned local schema validation and documented provenance implemented.
+- [ ] Verify schema validation CI and independent CycloneDX CLI interoperability.
 - [ ] Evidence-backed algorithm classification, including hybrid configurations.
 - [ ] Migration sequencing with explicit evidence and planning assumptions.
 - [ ] Cross-tool interoperability tests and reproducible upstream contribution proposals.

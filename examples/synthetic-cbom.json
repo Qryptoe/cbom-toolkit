@@ -10,7 +10,7 @@
       "cryptoProperties": {
         "assetType": "algorithm",
         "algorithmProperties": {
-          "algorithmFamily": "RSA",
+          "algorithmFamily": "RSASSA-PKCS1",
           "primitive": "signature",
           "nistQuantumSecurityLevel": 0
         }
