@@ -7,6 +7,7 @@ Early-stage research toolkit for turning CycloneDX cryptography inventories into
 - Read CycloneDX JSON 1.6 and 1.7 documents locally.
 - Inventory cryptographic assets, including nested components.
 - Report explicitly recorded quantum security levels and missing evidence without inferring compliance.
+- Analyze reported direct and transitive dependencies, distinguish implementation (provides) from dependency (dependsOn), and expose unresolved references and opaque graph entries.
 - Produce deterministic JSON output suitable for review and downstream tooling.
 
 This is a structural inspection utility, **not** a complete CycloneDX schema validator, vulnerability scanner, or quantum-readiness certification. Inventory completeness, actual cryptographic usage, supplier claims and migration feasibility require independent evidence.
@@ -17,6 +18,7 @@ Requires Python 3.11 or later; no third-party Python dependencies.
 
 ```sh
 python -m qryptoe_cbom examples/synthetic-cbom.json
+python -m qryptoe_cbom examples/synthetic-dependencies.json
 python -m unittest discover -s tests -v
 ```
 
@@ -32,4 +34,4 @@ See [contribution guidelines](CONTRIBUTING.md) and [security policy](SECURITY.md
 
 [Qryptoe](https://qryptoe.com/) is independent of OWASP, CycloneDX and NIST; references do not imply endorsement or certification.
 
-License selection is pending. Public source visibility does not itself grant an open-source license; do not assume redistribution rights until a license is adopted.
+Licensed under [Apache License 2.0](LICENSE). See [dependency analysis methodology](docs/dependency-analysis.md) for the exact interpretation and limitations of the report.

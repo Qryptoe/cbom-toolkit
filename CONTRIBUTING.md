@@ -1,7 +1,7 @@
 # Contributing
 
-This early-stage project welcomes issue reports and technical discussion. Describe the problem, affected CycloneDX version, reproducible synthetic example, expected behavior and limitations.
+We welcome focused issue reports and pull requests. Include a synthetic reproduction, the affected CycloneDX version, expected behavior, source references and known limitations. Run `python -m unittest discover -s tests -v`.
 
-Do not submit confidential inventory data, secrets, customer records or proprietary source. Reference upstream specifications and distinguish observed evidence from assumptions. Add tests for proposed behavior and run the test suite locally.
+Do not submit confidential inventory data, credentials, customer records, proprietary source or material you lack permission to license. Contributions are made under the repository's Apache-2.0 license; confirm you have the rights to submit them. Maintainers review evidence and test coverage before accepting changes.
 
-Licensing is pending; hold code contributions until contribution terms have been published. This project is independent of CycloneDX. Upstream proposals should follow its own contribution process.
+This project is independent of CycloneDX. Follow its own contribution process for upstream proposals. See SECURITY.md for vulnerability reporting.

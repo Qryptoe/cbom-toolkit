@@ -1,0 +1,90 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "components": [
+    {
+      "type": "application",
+      "name": "Synthetic billing portal",
+      "bom-ref": "app"
+    },
+    {
+      "type": "library",
+      "name": "Synthetic signature library",
+      "bom-ref": "lib"
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "RSA signature",
+      "bom-ref": "rsa",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "algorithmFamily": "RSA",
+          "primitive": "signature",
+          "nistQuantumSecurityLevel": 0
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "Unknown algorithm",
+      "bom-ref": "unknown",
+      "cryptoProperties": {
+        "assetType": "algorithm"
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "ML-KEM-768",
+      "bom-ref": "kem",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "algorithmFamily": "ML-KEM",
+          "primitive": "kem",
+          "nistQuantumSecurityLevel": 3
+        }
+      }
+    }
+  ],
+  "services": [
+    {
+      "name": "Synthetic payments service",
+      "bom-ref": "service"
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "app",
+      "dependsOn": [
+        "lib",
+        "unknown"
+      ]
+    },
+    {
+      "ref": "service",
+      "dependsOn": [
+        "app"
+      ]
+    },
+    {
+      "ref": "lib",
+      "dependsOn": [
+        "rsa"
+      ],
+      "provides": [
+        "rsa",
+        "kem"
+      ]
+    },
+    {
+      "ref": "rsa",
+      "dependsOn": []
+    },
+    {
+      "ref": "kem",
+      "dependsOn": []
+    }
+  ]
+}

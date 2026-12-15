@@ -1,5 +1,6 @@
 """Local structural inspection of CycloneDX CBOM documents."""
 from collections import Counter
+from .graph import dependency_report
 
 def inspect_bom(bom):
     if not isinstance(bom, dict) or bom.get("bomFormat") != "CycloneDX":
@@ -46,4 +47,5 @@ def inspect_bom(bom):
     return {"spec_version": bom["specVersion"], "asset_count": len(assets),
             "review_counts": dict(sorted(Counter(a["review_status"] for a in assets).items())),
             "assets": assets,
+            "dependency_analysis": dependency_report(bom, assets),
             "limitations": "Reported values are not independently verified; absence is not proof of safety."}
