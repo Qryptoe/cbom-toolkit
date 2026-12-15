@@ -1,0 +1,123 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "check": "export",
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "check": "official_cyclonedx_validation",
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "check": "export_overwrite_rejected",
+      "exit": 2,
+      "passed": true
+    },
+    {
+      "check": "review",
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "check": "handoff",
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "check": "reject_stale_approval",
+      "exit": 2,
+      "passed": true
+    },
+    {
+      "check": "intervention",
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "check": "recovery",
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "check": "resources",
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "check": "selection",
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "check": "reforecast",
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "check": "warning",
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "check": "current_recovery",
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "check": "current_selection",
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "check": "repeat_selection",
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "check": "reject_stale_calendar",
+      "exit": 2,
+      "passed": true
+    },
+    {
+      "check": "reject_duplicate_json",
+      "exit": 2,
+      "passed": true
+    },
+    {
+      "check": "selection_overwrite_rejected",
+      "exit": 2,
+      "passed": true
+    }
+  ],
+  "check_count": 18,
+  "source_unchanged": true,
+  "observations": {
+    "configuration": 1,
+    "library": 2,
+    "public_object": 2,
+    "token": 5
+  },
+  "review_count": 12,
+  "initial_selection_cost_minor": 130000,
+  "current_selection_cost_minor": 122000,
+  "current_selection_worst_slack_days": 3,
+  "repeat_selection_byte_identical": true,
+  "scope_status": "open_review_work",
+  "limitations": "Synthetic local CLI qualification only. Independent review, broader coverage and real-world pilot outstanding.",
+  "provenance": {
+    "functional_baseline": "37d14c01bf720272c17de7acef86ad7e4ae6a928",
+    "qualification_commit": "f99078e63cdfdd566a879d69fb114849fd7a40a7",
+    "workflow_run": 49580911324,
+    "job": 152671738623,
+    "pcde_tests_passed": 179,
+    "other_runs": [
+      49580911274,
+      49580911207,
+      49580911195,
+      49580911184
+    ]
+  }
+}

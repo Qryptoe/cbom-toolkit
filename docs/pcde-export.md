@@ -99,4 +99,6 @@ Run `python -m qryptoe_pcde.current_selection bom.json evidence.json approval.js
 
 ## Phase 16A — integrated qualification
 
-Functional baseline frozen by exact commit 37d14c01bf720272c17de7acef86ad7e4ae6a928; no production-module changes in qualification commit. See [qualification and pilot gates](pcde-qualification.md). Added a full serialized CLI workflow with mixed synthetic inputs, official validator, both initial and current planning paths, stale-binding and overwrite rejection, byte-identical repeated selection, and source/input integrity checks. CI verification pending.
+Functional baseline frozen by exact commit 37d14c01bf720272c17de7acef86ad7e4ae6a928; no production-module changes in qualification commit. See [qualification and pilot gates](pcde-qualification.md). Added a full serialized CLI workflow with mixed synthetic inputs, official validator, both initial and current planning paths, stale-binding and overwrite rejection, byte-identical repeated selection, and source/input integrity checks. Verified: all 18 serialized CLI checks and five workflows passed. [Phase 16A evidence](evidence/pcde-phase16a-2026-12-15.json).
+
+Phase 16B adds a separate exact finite-horizon reference oracle for small resource-constrained schedules and an independent implementation of precedence/date arithmetic. Qualification only; production modules remain unchanged. CI pending.

@@ -15,12 +15,12 @@ Use pinned CycloneDX CLI v0.33.1 with SHA-256 bfc8b2538da86fe239bc53658bbb63c1c8
 | Gate | Status | Evidence required |
 |---|---|---|
 | Functional baseline | Passed | Exact commit and Phase 15B CI |
-| Serialized CLI qualification | Pending CI | Exact qualification commit, all checks and workflow outcomes |
+| Serialized CLI qualification | Passed | [18 checks and all five workflows](evidence/pcde-phase16a-2026-12-15.json) |
 | Broader reliability | Open | Multi-platform, malformed inputs, size/depth limits, concurrency/race and interruption tests; bounded resource use |
 | Security review | Open | Independent reviewer findings on parsing, filesystem safety, dependency chain, approval integrity and data handling; remediation and retest |
 | Standards and interoperability | Open | Independent CBOM interpretation, broader producer fixtures, no unsupported relationships; document validator disagreements |
 | Supply chain | Open | Reproducible dependency lock/provenance, updated vulnerability audit and SBOM of toolkit |
-| Schedule model validation | Open | Independent precedence/resource/cost oracle, edge cases and real schedule calibration; first-fit limitations |
+| Schedule model validation | In qualification | Separate finite-domain scheduling oracle added; CI pending. Independent human review, cost oracle and real schedule calibration remain open. |
 | Data protection | Open | Explicit authorized scope, private isolated execution, access/retention/deletion process, no production secrets or customer data in public CI |
 | Pilot acceptance | Open | Written customer authorization, agreed objectives, evidence handling and exit criteria, reviewer and operational owner approval |
 
@@ -33,3 +33,7 @@ Measure discovery precision/recall only against the labeled agreed scope, covera
 ## Known limitations
 
 Local digests and planner identity assertions are not authentication or signatures. Resource scheduling is a bounded deterministic first-fit heuristic, not global optimization. Scope and runtime usage remain unverified. Rust validator general-equivalence gate remains blocked; existing Python authority retained. CLI output writes are not crash-atomic; trusted private inputs, no multi-tenant service, concurrent writers or automatic monitoring. Existing CBOM CLI input bounds may prevent larger sidecars from downstream processing. No production readiness, compliance certification or actual customer performance claims.
+
+## Phase 16B — separate scheduling oracle
+
+Run `python -m tools.qualify_pcde_schedule`. The qualification-only harness implements repeated relaxation for unlimited-resource precedence arithmetic and exhaustive start-time assignments for small resource-constrained cases. It checks each returned schedule directly against durations, predecessors, gate releases, whole-task windows and daily resource capacity, and compares makespan against the exact minimum within the finite horizon. It checks date/slack arithmetic, missing gate estimates, completed predecessors, zero-duration milestones, and 48 seeded small cases across three scenarios. Explicit counterexamples demonstrate both a feasible schedule missed by first-fit and a feasible but slower first-fit schedule. Such outcomes are expected heuristic limitations, not proof of infeasibility. Verification pending. This is separately implemented code by the same project, not an independent reviewer sign-off; larger-case performance, cost validation, real project calibration and pilot authorization remain open.

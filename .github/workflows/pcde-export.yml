@@ -39,3 +39,4 @@ jobs:
       - run: python -m tools.check_pcde_current_recovery
       - run: python -m tools.check_pcde_current_selection
       - run: python -m tools.qualify_pcde_cli --cli "$RUNNER_TEMP/cyclonedx"
+      - run: python -m tools.qualify_pcde_schedule
