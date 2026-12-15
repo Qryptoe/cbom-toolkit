@@ -1,0 +1,68 @@
+{
+  "passed": true,
+  "control_checks": 32,
+  "checks": [
+    "unrelated_content_not_exported",
+    "only_expected_token_observations",
+    "gap_bad.py",
+    "gap_large.txt",
+    "gap_alias.py",
+    "gap_pipe.py",
+    "gap_aliasdir",
+    "gap_.git",
+    "gap_fake.pem",
+    "private_marker_not_parsed",
+    "parallel_semantics_equal",
+    "malformed_cache_rebuilt",
+    "warm_cache_semantics_equal",
+    "cache_does_not_store_unrelated_payload",
+    "inside_source_rejected",
+    "source_output_absent",
+    "existing_output_rejected",
+    "output_symlink_rejected",
+    "output_symlink_target_unchanged",
+    "symlink_root_rejected",
+    "cache_inside_source_rejected",
+    "worker_limit_rejected",
+    "source_regular_files_unchanged",
+    "reject_invalid_utf8",
+    "reject_duplicate_member",
+    "reject_nonfinite_constant",
+    "reject_nonfinite_exponent",
+    "reject_excess_depth",
+    "reject_excess_values",
+    "reject_oversize_json",
+    "reject_wrong_shape",
+    "reject_mismatched_cbom_binding"
+  ],
+  "observed_findings": [
+    {
+      "id": "REL-001",
+      "status": "blocked_until_external_timeout",
+      "impact": "Downstream JSON inputs do not reliably reject non-regular files before opening.",
+      "disposition": "Require private regular-file inputs and external process timeout; harden before untrusted use."
+    },
+    {
+      "id": "REL-002",
+      "status": "group_or_other_permission_bits_set",
+      "observed_mode": "0o644",
+      "impact": "Output file confidentiality is not enforced by the CLI itself.",
+      "disposition": "Private directory and restrictive umask mandatory; review secure output defaults."
+    }
+  ],
+  "security_gate": "open",
+  "limitations": "Linux synthetic static-filesystem qualification only; no concurrent mutation, interruption, independent audit or production approval.",
+  "provenance": {
+    "functional_baseline": "37d14c01bf720272c17de7acef86ad7e4ae6a928",
+    "qualification_commit": "739b0adf800b3db4fd487251d7a5df44559129ee",
+    "workflow_run": 49592921644,
+    "job": 152714981013,
+    "pcde_tests_passed": 179,
+    "other_runs": [
+      49592922040,
+      49592921815,
+      49592921774,
+      49592921713
+    ]
+  }
+}
