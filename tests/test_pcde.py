@@ -15,7 +15,7 @@ class PcdeTests(unittest.TestCase):
         self.assertEqual(detect("RSA-PSS"), [(1, 1, "rsa", "RSA-PSS")])
 
     def test_boundary_and_case(self):
-        self.assertEqual(detect("notRSA RSAx my-RSA RSA_ rsa"), [(1, 24, "rsa", "RSA")])
+        self.assertEqual(detect("notRSA RSAx my-RSA RSA_ rsa"), [(1, 25, "rsa", "RSA")])
 
     def test_line_and_column(self):
         self.assertEqual(detect("none\n  TLS SSH"), [(2, 3, "protocol", "TLS"), (2, 7, "protocol", "SSH")])
