@@ -7,7 +7,7 @@ permissions:
 jobs:
   export:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -42,3 +42,5 @@ jobs:
       - run: python -m tools.qualify_pcde_schedule
       - run: python -m tools.qualify_pcde_cost
       - run: python -m tools.qualify_pcde_reliability
+      - name: Collect candidate wheel lock, offline replay and SBOM
+        run: python -m tools.qualify_pcde_supply_chain --cli "$RUNNER_TEMP/cyclonedx"

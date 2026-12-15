@@ -1,0 +1,54 @@
+{
+  "passed": true,
+  "qualification_commit": "0654d727d42801f714ed75a2fa97a22b4ac1cb10",
+  "workflow_run": 49594894659,
+  "job": 152722062181,
+  "pcde_tests_passed": 186,
+  "reliability_controls_passed": 34,
+  "private_artifacts": [
+    "bom.json",
+    "evidence.json",
+    "review.json",
+    "handoff.json",
+    "intervention.json",
+    "recovery.json",
+    "resources.json",
+    "selection.json",
+    "reforecast.json",
+    "warning.json",
+    "current_recovery.json",
+    "current_selection.json",
+    "repeat_selection.json"
+  ],
+  "findings": [
+    {
+      "id": "REL-001",
+      "previous": "blocked_until_external_timeout",
+      "verified": "rejected",
+      "status": "remediated_in_test_scope"
+    },
+    {
+      "id": "REL-002",
+      "previous_mode": "0o644",
+      "verified_mode": "0o600",
+      "status": "remediated_in_test_scope"
+    }
+  ],
+  "successful_workflows": [
+    49594894659,
+    49594895268,
+    49594894707,
+    49594894386,
+    49594895001
+  ],
+  "security_gate": "open",
+  "pilot_gate": "blocked",
+  "limitations": "Linux synthetic static filesystem; independent security review, concurrency, interruption, Windows ACLs and production authorization outstanding.",
+  "supply_chain_baseline": {
+    "validation_audit_job": 152722066405,
+    "validation_audit_result": "No known vulnerabilities found",
+    "scope": "validation requirements only",
+    "integrated_dependency_count": 21,
+    "hash_lock": "not yet established"
+  }
+}
