@@ -1,0 +1,285 @@
+{
+  "passed": true,
+  "candidate_eligible_for_further_review": true,
+  "version": "0.65.0",
+  "schema_release": "1.7.2",
+  "compile_ns": 18315156,
+  "offline_reference_controls": "passed",
+  "comparisons": [
+    {
+      "case": "synthetic-cbom-1.6",
+      "expected": true,
+      "reference": true,
+      "candidate": true,
+      "official_cli": true,
+      "passed": true
+    },
+    {
+      "case": "synthetic-cbom-1.6-invalid",
+      "expected": false,
+      "reference": false,
+      "candidate": false,
+      "official_cli": false,
+      "passed": true
+    },
+    {
+      "case": "synthetic-cbom-1.7",
+      "expected": true,
+      "reference": true,
+      "candidate": true,
+      "official_cli": true,
+      "passed": true
+    },
+    {
+      "case": "synthetic-cbom-1.7-invalid",
+      "expected": false,
+      "reference": false,
+      "candidate": false,
+      "official_cli": false,
+      "passed": true
+    },
+    {
+      "case": "synthetic-dependencies-1.6",
+      "expected": true,
+      "reference": true,
+      "candidate": true,
+      "official_cli": true,
+      "passed": true
+    },
+    {
+      "case": "synthetic-dependencies-1.6-invalid",
+      "expected": false,
+      "reference": false,
+      "candidate": false,
+      "official_cli": false,
+      "passed": true
+    },
+    {
+      "case": "synthetic-dependencies-1.7",
+      "expected": true,
+      "reference": true,
+      "candidate": true,
+      "official_cli": true,
+      "passed": true
+    },
+    {
+      "case": "synthetic-dependencies-1.7-invalid",
+      "expected": false,
+      "reference": false,
+      "candidate": false,
+      "official_cli": false,
+      "passed": true
+    },
+    {
+      "case": "1.6-reject-1.7-family",
+      "expected": false,
+      "reference": false,
+      "candidate": false,
+      "official_cli": false,
+      "passed": true
+    },
+    {
+      "case": "1.7-reject-unknown-family",
+      "expected": false,
+      "reference": false,
+      "candidate": false,
+      "official_cli": false,
+      "passed": true
+    },
+    {
+      "case": "dependency-evidence-omitted",
+      "expected": true,
+      "reference": true,
+      "candidate": true,
+      "official_cli": true,
+      "passed": true
+    },
+    {
+      "case": "dependency-evidence-explicit-empty",
+      "expected": true,
+      "reference": true,
+      "candidate": true,
+      "official_cli": true,
+      "passed": true
+    },
+    {
+      "case": "generated-sparse",
+      "expected": true,
+      "reference": true,
+      "candidate": true,
+      "official_cli": true,
+      "passed": true
+    },
+    {
+      "case": "missing-name",
+      "expected": false,
+      "reference": false,
+      "candidate": false,
+      "official_cli": false,
+      "passed": true
+    },
+    {
+      "case": "invalid-component-type",
+      "expected": false,
+      "reference": false,
+      "candidate": false,
+      "official_cli": false,
+      "passed": true
+    },
+    {
+      "case": "negative-occurrence-line",
+      "expected": false,
+      "reference": false,
+      "candidate": false,
+      "official_cli": false,
+      "passed": true
+    },
+    {
+      "case": "noninteger-occurrence-line",
+      "expected": false,
+      "reference": false,
+      "candidate": false,
+      "official_cli": false,
+      "passed": true
+    },
+    {
+      "case": "unexpected-component-property",
+      "expected": false,
+      "reference": false,
+      "candidate": false,
+      "official_cli": false,
+      "passed": true
+    },
+    {
+      "case": "invalid-serial-urn",
+      "expected": false,
+      "reference": false,
+      "candidate": false,
+      "official_cli": false,
+      "passed": true
+    },
+    {
+      "case": "invalid-composition-aggregate",
+      "expected": false,
+      "reference": false,
+      "candidate": false,
+      "official_cli": false,
+      "passed": true
+    },
+    {
+      "case": "duplicate-components",
+      "expected": false,
+      "reference": false,
+      "candidate": false,
+      "official_cli": false,
+      "passed": true
+    }
+  ],
+  "timings": [
+    {
+      "density": "sparse",
+      "trial": 1,
+      "reference_ns": 79904333,
+      "candidate_ns": 301491
+    },
+    {
+      "density": "sparse",
+      "trial": 2,
+      "candidate_ns": 253082,
+      "reference_ns": 80787679
+    },
+    {
+      "density": "sparse",
+      "trial": 3,
+      "reference_ns": 81138472,
+      "candidate_ns": 300340
+    },
+    {
+      "density": "sparse",
+      "trial": 4,
+      "candidate_ns": 253422,
+      "reference_ns": 80542241
+    },
+    {
+      "density": "sparse",
+      "trial": 5,
+      "reference_ns": 80758644,
+      "candidate_ns": 272477
+    },
+    {
+      "density": "sparse",
+      "trial": 6,
+      "candidate_ns": 270635,
+      "reference_ns": 81259236
+    },
+    {
+      "density": "sparse",
+      "trial": 7,
+      "reference_ns": 80797026,
+      "candidate_ns": 275513
+    },
+    {
+      "density": "dense",
+      "trial": 1,
+      "reference_ns": 358488300,
+      "candidate_ns": 3401456
+    },
+    {
+      "density": "dense",
+      "trial": 2,
+      "candidate_ns": 2127233,
+      "reference_ns": 360259567
+    },
+    {
+      "density": "dense",
+      "trial": 3,
+      "reference_ns": 364181900,
+      "candidate_ns": 2737972
+    },
+    {
+      "density": "dense",
+      "trial": 4,
+      "candidate_ns": 2088442,
+      "reference_ns": 361388538
+    },
+    {
+      "density": "dense",
+      "trial": 5,
+      "reference_ns": 362347181,
+      "candidate_ns": 4043402
+    },
+    {
+      "density": "dense",
+      "trial": 6,
+      "candidate_ns": 2143914,
+      "reference_ns": 375185588
+    },
+    {
+      "density": "dense",
+      "trial": 7,
+      "reference_ns": 402538623,
+      "candidate_ns": 3545425
+    }
+  ],
+  "median_ns": {
+    "sparse": {
+      "reference": 80787679,
+      "candidate": 272477
+    },
+    "dense": {
+      "reference": 362347181,
+      "candidate": 2737972
+    }
+  },
+  "limitations": "Research only. Same pinned schemas, format checking enabled, no external retrieval. Warm compiled validation only; finite synthetic cases cannot establish general semantic equivalence. No export integration. Official CLI timing excluded. Candidate must not replace the existing validator based solely on these results.",
+  "provenance": {
+    "commit": "72af8d567479ebfb48fcc23b1a9ee2f7fd9c18b2",
+    "workflow_run": 49561158471,
+    "job": 152600913550,
+    "regression_run": 49561158177,
+    "export_run": 49561159091,
+    "structured_run": 49561158413,
+    "performance_run": 49561158369,
+    "audit": "No known vulnerabilities found"
+  }
+}

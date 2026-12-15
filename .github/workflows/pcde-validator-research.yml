@@ -24,6 +24,8 @@ jobs:
           chmod 755 "$RUNNER_TEMP/cyclonedx"
       - name: Differential decisions and validation timings
         run: python -m tools.benchmark_pcde_validators --cli "$RUNNER_TEMP/cyclonedx"
+      - name: Expanded boundary differential probe
+        run: python -m tools.check_pcde_validator_boundaries --cli "$RUNNER_TEMP/cyclonedx"
       - name: Audit candidate dependency
         if: always()
         run: |
