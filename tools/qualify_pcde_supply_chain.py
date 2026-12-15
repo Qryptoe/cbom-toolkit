@@ -1,6 +1,6 @@
-"""Collect a reviewable wheel lock and SBOM for the Linux PCDE candidate.
+"""Verify the retained wheel lock and SBOM for the Linux PCDE candidate.
 
-This is an initial acquisition and offline replay experiment, not signed provenance.
+The historical acquisition is preserved; this replay is not signed provenance.
 No customer inputs, package credentials, or production deployment.
 """
 import argparse
@@ -18,6 +18,9 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 PINS = ROOT / "requirements-pcde-pilot-linux-py312.txt"
+LOCK = ROOT / "requirements-pcde-pilot-linux-py312.lock"
+MANIFEST = ROOT / "docs/evidence/pcde-phase16g-wheels-2026-12-15.json"
+RETAINED_SBOM = ROOT / "docs/evidence/pcde-phase16g-sbom-2026-12-15.cdx.json"
 
 
 def normalized(name):
@@ -43,7 +46,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--cli", required=True, type=Path)
     args = parser.parse_args()
-    require(sys.version_info[:2] == (3, 12) and sys.platform == "linux"
+    require(sys.version_info[:3] == (3, 12, 16) and sys.platform == "linux"
             and platform.machine() == "x86_64", "Unsupported candidate environment")
     pins = {}
     for line in PINS.read_text(encoding="utf-8").splitlines():
@@ -54,13 +57,23 @@ def main():
         require(key not in pins, "Duplicate pin")
         pins[key] = (name, version)
     require(len(pins) == 21, "Unexpected candidate package count")
+    retained = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    expected = {row["name"]: row for row in retained["wheels"]}
+    require(len(retained["wheels"]) == len(expected) == len(pins) and set(expected) == set(pins), "Retained manifest incomplete")
+    lock_lines = [line for line in LOCK.read_text(encoding="utf-8").splitlines() if line and not line.startswith("#")]
+    expected_lines = [f"{pins[k][0]}=={pins[k][1]} --hash=sha256:{expected[k]['sha256']}" for k in sorted(pins)]
+    require(lock_lines == expected_lines, "Retained lock and manifest disagree")
+    require(all(expected[k]["version"] == pins[k][1] and re.fullmatch(r"[0-9a-f]{64}", expected[k]["sha256"]) for k in pins), "Invalid retained wheel metadata")
+    retained_sbom = json.loads(RETAINED_SBOM.read_text(encoding="utf-8"))
+    retained_components = {(normalized(x["name"]), x["version"]) for x in retained_sbom["components"]}
+    require(retained_sbom.get("bomFormat") == "CycloneDX" and len(retained_sbom["components"]) == len(pins) and retained_components == {(k, v[1]) for k, v in pins.items()}, "Retained SBOM inventory mismatch")
     with tempfile.TemporaryDirectory(prefix="pcde-supply-") as tmp:
         directory = Path(tmp)
         wheels = directory / "wheels"
         wheels.mkdir()
         pip(sys.executable, "download", "--index-url", "https://pypi.org/simple",
             "--only-binary=:all:", "--no-deps", "--no-cache-dir",
-            "--dest", wheels, "-r", PINS)
+            "--require-hashes", "--dest", wheels, "-r", LOCK)
         records = {}
         for wheel in sorted(wheels.glob("*.whl")):
             with zipfile.ZipFile(wheel) as archive:
@@ -73,13 +86,9 @@ def main():
             records[key] = {"name": key, "version": info["Version"], "wheel": wheel.name,
                             "sha256": hashlib.sha256(wheel.read_bytes()).hexdigest()}
         require(set(records) == set(pins), "Wheel inventory incomplete")
-        lock = directory / "candidate.lock"
-        lines = [f"{pins[k][0]}=={pins[k][1]} --hash=sha256:{records[k]['sha256']}"
-                 for k in sorted(records)]
-        lock.write_text("\n".join(lines) + "\n", encoding="utf-8")
-        # Print candidate pins before replay; these require independent review
-        # and a subsequent retained-lock replay before the gate can close.
-        print(json.dumps({"candidate_lock": lines, "wheels": list(records.values())}), flush=True)
+        require(records == expected, "Downloaded wheel differs from retained manifest")
+        lock = LOCK
+        print(json.dumps({"retained_lock_verified": True, "wheels": list(records.values())}), flush=True)
         env = directory / "replay"
         run(sys.executable, "-m", "venv", env)
         python = env / "bin" / "python"
@@ -93,6 +102,8 @@ def main():
         run(python, "-m", "unittest", "discover", "-s", "tests", "-p", "test_pcde*.py")
         run(python, "-m", "tools.qualify_pcde_cli", "--cli", args.cli.resolve())
         run(python, "-m", "tools.qualify_pcde_reliability")
+        run(python, "-m", "tools.qualify_pcde_schedule")
+        run(python, "-m", "tools.qualify_pcde_cost")
         # Separate audit tooling from the replayed candidate environment.
         audit = directory / "audit"
         run(sys.executable, "-m", "venv", audit)
@@ -107,18 +118,18 @@ def main():
         document = json.loads(sbom.read_text(encoding="utf-8"))
         require(document.get("bomFormat") == "CycloneDX", "Unexpected SBOM format")
         components = {(normalized(x["name"]), x["version"]) for x in document.get("components", [])}
-        require(components == set(installed.items()), "SBOM package inventory mismatch")
+        require(len(document.get("components", [])) == len(installed) and components == set(installed.items()) == retained_components, "SBOM package inventory mismatch")
         print(json.dumps({"package_sbom": document}), flush=True)
         require(outcome.returncode == 0, "Vulnerability audit did not pass")
         require(not document.get("vulnerabilities"), "SBOM contains reported vulnerabilities")
         print(json.dumps({"passed": True, "source_commit": os.environ.get("GITHUB_SHA"),
                           "run_id": os.environ.get("GITHUB_RUN_ID"),
                           "python": platform.python_version(), "platform": platform.platform(),
-                          "packages": len(installed), "wheel_hash_replay": True,
+                          "packages": len(installed), "wheel_hash_replay": True, "retained_lock_verified": True,
                           "audit": "no known vulnerabilities reported for pinned packages",
                           "sbom_components": len(components), "security_gate": "open",
-                          "supply_chain_gate": "open_pending_retained_lock_and_review",
-                          "limitations": "Initial acquisition only; unsigned wheel hashes, audit tooling and interpreter not locked, OS/native dependencies and research validator excluded."},
+                          "supply_chain_gate": "open_pending_independent_provenance_review",
+                          "limitations": "Retained wheel lock replay only; unsigned wheel hashes, audit tooling and interpreter binary not locked, OS/native dependencies and research validator excluded."},
                          indent=2))
     return 0
 

@@ -1,0 +1,27 @@
+{
+  "source_commit": "5e88b83e04053c76635ef312d85d7e0f2f4f1c61",
+  "workflow_run": 49595776747,
+  "job": 152725229547,
+  "successful_workflows": [
+    49595776747,
+    49595776820,
+    49595776920,
+    49595777001,
+    49595776873
+  ],
+  "package_count": 21,
+  "wheel_hash_count": 21,
+  "offline_install_passed": true,
+  "installed_inventory_matches": true,
+  "known_vulnerabilities_reported": 0,
+  "audit_tool": "pip-audit 2.10.1",
+  "sbom_format": "CycloneDX 1.4",
+  "sbom_components": 21,
+  "retained_lock": "requirements-pcde-pilot-linux-py312.lock",
+  "wheel_manifest": "docs/evidence/pcde-phase16g-wheels-2026-12-15.json",
+  "package_sbom": "docs/evidence/pcde-phase16g-sbom-2026-12-15.cdx.json",
+  "retained_lock_replay": "pending",
+  "security_gate": "open",
+  "supply_chain_gate": "open",
+  "limitations": "Initial acquisition hashes were recorded by same project, not independently authenticated. SBOM enumerates audited Python packages only, not complete application dependencies/relationships, OS/native libraries, interpreter, audit-tool chain, or optional Rust research validator. No enterprise pilot authorization."
+}

@@ -14,9 +14,10 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
-          python-version: "3.12"
+          python-version: "3.12.16"
       - run: |
-          python -m pip install --only-binary=:all: -r requirements-pcde-structured.txt -r requirements-validation.txt
+          python -m pip --isolated install --index-url https://pypi.org/simple --only-binary=:all: --require-hashes -r requirements-pcde-pilot-linux-py312.lock
+          python -m pip check
       - run: python -m unittest discover -s tests -p 'test_pcde*.py' -v
       - name: Verify official CycloneDX CLI
         run: |
@@ -42,5 +43,5 @@ jobs:
       - run: python -m tools.qualify_pcde_schedule
       - run: python -m tools.qualify_pcde_cost
       - run: python -m tools.qualify_pcde_reliability
-      - name: Collect candidate wheel lock, offline replay and SBOM
+      - name: Verify retained wheel lock, offline replay and fresh SBOM
         run: python -m tools.qualify_pcde_supply_chain --cli "$RUNNER_TEMP/cyclonedx"
