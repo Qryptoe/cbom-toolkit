@@ -84,3 +84,15 @@ jobs:
           path: ${{ runner.temp }}/cryptoscan-report.json
           if-no-files-found: warn
           retention-days: 14
+      - name: Compare research evidence layer with frozen baseline
+        env:
+          PYTHONPATH: ${{ github.workspace }}/experiment
+        run: |
+          python experiment/tools/compare_evidence_layer.py --input "$RUNNER_TEMP/cbom-input" --baseline "$GITHUB_WORKSPACE/consumer" --output "$RUNNER_TEMP/evidence-layer-report.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: evidence-layer-comparison
+          path: ${{ runner.temp }}/evidence-layer-report.json
+          if-no-files-found: warn
+          retention-days: 14

@@ -2,14 +2,15 @@
 from collections import Counter
 from .graph import dependency_report
 from .exposure import add_exposure
+from .evidence import producer_evidence, document_evidence, name_candidate
 
-def inspect_bom(bom):
+def inspect_bom(bom, *, evidence_summary=False, include_evidence=False, name_candidates=False):
     if not isinstance(bom, dict) or bom.get("bomFormat") != "CycloneDX":
         raise ValueError("Expected a CycloneDX JSON object")
     if bom.get("specVersion") not in ("1.6", "1.7"):
         raise ValueError("Supported specification versions: 1.6 and 1.7")
     assets = []
-    def visit(component):
+    def visit(component, pointer):
         if not isinstance(component, dict):
             raise ValueError("Component must be an object")
         if component.get("type") == "cryptographic-asset":
@@ -36,24 +37,33 @@ def inspect_bom(bom):
                 "review_status": "level_not_reported" if level is None else
                     "reported_level_zero" if level == 0 else "reported_positive_level",
             })
-        visit_list(component.get("components", []))
-    def visit_list(components):
+            if evidence_summary or include_evidence:
+                assets[-1]["producer_evidence"] = producer_evidence(component, pointer, include_evidence)
+        visit_list(component.get("components", []), pointer + "/components")
+    def visit_list(components, pointer):
         if not isinstance(components, list):
             raise ValueError("components must be an array")
-        for component in components:
-            visit(component)
+        for index, component in enumerate(components):
+            visit(component, pointer + "/" + str(index))
     metadata = bom.get("metadata", {})
     if not isinstance(metadata, dict):
         raise ValueError("metadata must be an object")
     if "component" in metadata:
-        visit(metadata["component"])
-    visit_list(bom.get("components", []))
+        visit(metadata["component"], "/metadata/component")
+    visit_list(bom.get("components", []), "/components")
     # Validate graph structure before resolving combiner members.
     dependency_report(bom, assets)
     exposure_counts = add_exposure(bom, assets)
-    return {"spec_version": bom["specVersion"], "asset_count": len(assets),
+    if name_candidates:
+        for asset in assets:
+            asset["name_candidate"] = name_candidate(asset)
+    result = {"spec_version": bom["specVersion"], "asset_count": len(assets),
             "review_counts": dict(sorted(Counter(a["review_status"] for a in assets).items())),
             "assets": assets,
             "exposure_counts": exposure_counts,
             "dependency_analysis": dependency_report(bom, assets),
             "limitations": "Reported values are not independently verified; absence is not proof of safety."}
+
+    if evidence_summary or include_evidence:
+        result["producer_evidence"] = document_evidence(bom, include_evidence)
+    return result

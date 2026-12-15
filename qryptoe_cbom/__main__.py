@@ -18,6 +18,9 @@ def main():
     parser.add_argument('--forecast', type=Path, help='Optional explicit duration assumptions; requires --plan')
     parser.add_argument('--interventions', type=Path, help='Compare explicit acceleration options; requires --forecast')
     parser.add_argument('--verbose-errors', action='store_true', help='Show diagnostics that may contain sensitive input values')
+    parser.add_argument('--evidence-summary', action='store_true', help='Report counts and input locations of producer evidence; no raw evidence values')
+    parser.add_argument('--include-evidence', action='store_true', help='Include potentially sensitive producer evidence, properties and tool metadata in output')
+    parser.add_argument('--name-candidates', action='store_true', help='Show unverified exact display-name candidates separately from exposure classification')
     args = parser.parse_args()
     if args.interventions is not None and args.forecast is None:
         parser.error('--interventions requires --forecast')
@@ -26,7 +29,8 @@ def main():
     try:
         document = read_document(args.input)
         validation = validate_bom(document) if args.validate else None
-        report = inspect_bom(document)
+        report = inspect_bom(document, evidence_summary=args.evidence_summary,
+                             include_evidence=args.include_evidence, name_candidates=args.name_candidates)
         report["schema_validation"] = validation or {"status": "not_requested"}
         if args.plan is not None:
             plan = read_document(args.plan)
