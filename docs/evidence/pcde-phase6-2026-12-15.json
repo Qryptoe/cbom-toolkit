@@ -1,0 +1,118 @@
+{
+  "trials": [
+    {
+      "trial": 1,
+      "independent_seconds": 0.2171140969999783,
+      "shared_seconds": 0.13273174099998641,
+      "independent": {
+        "mode": "independent",
+        "inventory_passes": 3,
+        "read_attempts": 360,
+        "bytes_read": 28140,
+        "workers_requested": 1
+      },
+      "shared": {
+        "mode": "shared",
+        "inventory_passes": 1,
+        "eligible_files": 240,
+        "read_attempts": 240,
+        "bytes_read": 22260,
+        "routed_file_counts": {
+          "token": 180,
+          "public_object": 60,
+          "library": 120
+        },
+        "workers_requested": 1
+      },
+      "same_output": true,
+      "components": 124,
+      "observations": {
+        "token": 2460,
+        "public_object": 60,
+        "library": 120
+      },
+      "passed": true
+    },
+    {
+      "trial": 2,
+      "independent_seconds": 0.15398200799998563,
+      "shared_seconds": 0.12968044699999837,
+      "independent": {
+        "mode": "independent",
+        "inventory_passes": 3,
+        "read_attempts": 360,
+        "bytes_read": 28140,
+        "workers_requested": 1
+      },
+      "shared": {
+        "mode": "shared",
+        "inventory_passes": 1,
+        "eligible_files": 240,
+        "read_attempts": 240,
+        "bytes_read": 22260,
+        "routed_file_counts": {
+          "token": 180,
+          "public_object": 60,
+          "library": 120
+        },
+        "workers_requested": 1
+      },
+      "same_output": true,
+      "components": 124,
+      "observations": {
+        "token": 2460,
+        "public_object": 60,
+        "library": 120
+      },
+      "passed": true
+    },
+    {
+      "trial": 3,
+      "independent_seconds": 0.1434546600000033,
+      "shared_seconds": 0.1295572330000141,
+      "independent": {
+        "mode": "independent",
+        "inventory_passes": 3,
+        "read_attempts": 360,
+        "bytes_read": 28140,
+        "workers_requested": 1
+      },
+      "shared": {
+        "mode": "shared",
+        "inventory_passes": 1,
+        "eligible_files": 240,
+        "read_attempts": 240,
+        "bytes_read": 22260,
+        "routed_file_counts": {
+          "token": 180,
+          "public_object": 60,
+          "library": 120
+        },
+        "workers_requested": 1
+      },
+      "same_output": true,
+      "components": 124,
+      "observations": {
+        "token": 2460,
+        "public_object": 60,
+        "library": 120
+      },
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "median_seconds": {
+    "independent": 0.15398200799998563,
+    "shared": 0.12968044699999837
+  },
+  "limitations": "Synthetic corpus; serial execution in both modes; includes reconciliation and schema validation. No cache or runtime-use claims.",
+  "provenance": {
+    "commit": "897f04842f342b45633896a60ad60fbab173b9c0",
+    "workflow_run": 49547664690,
+    "job": 152553137503,
+    "regression_run": 49547664601,
+    "performance_run": 49547664587,
+    "structured_run": 49547664634,
+    "pcde_tests_passed": 54
+  }
+}

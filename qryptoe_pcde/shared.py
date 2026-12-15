@@ -31,6 +31,13 @@ def _file(task):
         for channel in targets:
             gaps[channel].append(reason)
         return rel, records, gaps, size
+    return _parse((rel, raw, size))
+
+def _parse(task):
+    rel, raw, size = task
+    targets = routes(rel)
+    records = {channel: [] for channel in targets}
+    gaps = {channel: [] for channel in targets}
     if "public_object" in targets:
         rows, reasons = structured.detect_objects(raw, Path(rel).suffix.lower(), structured._crypto())
         records["public_object"] = [{"path": rel, **row,
@@ -54,11 +61,15 @@ def _file(task):
                 gaps["library"].extend(reasons)
     return rel, records, gaps, size
 
-def discover_shared(root, workers=2):
+def discover_shared(root, workers=2, cache_path=None):
     if type(workers) is not int or not 1 <= workers <= 8:
         raise ValueError("Workers must be an integer from 1 to 8")
     # Fail early when optional parser is missing, even on empty corpora.
     structured._crypto()
+    session = None
+    if cache_path is not None:
+        from .shared_cache import CacheSession
+        session = CacheSession(root, cache_path)
     paths, excluded = engine.inventory(Path(root), engine.EXTENSIONS | structured.EXTENSIONS)
     reports = {k: {"format": v, "observations": [], "coverage_gaps": []} for k,v in FORMATS.items()}
     attempts = total = count = 0
@@ -99,7 +110,9 @@ def discover_shared(root, workers=2):
             for channel, reasons in gaps.items():
                 for reason in reasons:
                     gap(channel, rel, reason)
-    if workers > 1 and paths:
+    if session is not None:
+        consume(session.evaluate(paths, workers, _parse, routes))
+    elif workers > 1 and paths:
         with ProcessPoolExecutor(max_workers=workers) as pool:
             for i in range(0, len(paths), MAX_BATCH_FILES):
                 consume(pool.map(_file, paths[i:i+MAX_BATCH_FILES]))
@@ -110,4 +123,7 @@ def discover_shared(root, workers=2):
     metrics = {"mode": "shared", "inventory_passes": 1, "eligible_files": len(paths),
                "read_attempts": attempts, "bytes_read": total, "routed_file_counts": routed,
                "workers_requested": workers}
+    if session is not None:
+        metrics["mode"] = "shared_incremental"
+        metrics["cache"] = session.finish()
     return tuple(reports.values()), metrics

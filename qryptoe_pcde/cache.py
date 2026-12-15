@@ -45,7 +45,7 @@ def _valid_entry(entry, digest):
         seen.add(key)
     return True
 
-def _load_cache(path, fingerprint, root):
+def _load_cache(path, fingerprint, root, cache_format=CACHE_FORMAT):
     try:
         flags = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0)
         fd = os.open(path, flags)
@@ -60,7 +60,7 @@ def _load_cache(path, fingerprint, root):
         return {}, "new"
     except (OSError, ValueError, RecursionError):
         return {}, "unusable"
-    if not isinstance(doc, dict) or doc.get("format") != CACHE_FORMAT:
+    if not isinstance(doc, dict) or doc.get("format") != cache_format:
         return {}, "unusable"
     if doc.get("rule_fingerprint") != fingerprint or doc.get("root") != str(root):
         return {}, "invalidated"

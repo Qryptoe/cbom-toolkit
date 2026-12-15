@@ -139,10 +139,12 @@ def reconcile(tokens, objects, libraries):
                "limitations": "Local observations only; not an authenticated inventory or evidence of operational use."}
     return bom, sidecar
 
-def discover(root, workers=2, mode="shared"):
+def discover(root, workers=2, mode="shared", cache_path=None):
+    if cache_path is not None and mode != "shared":
+        raise ValueError("Cache requires shared mode")
     if mode == "shared":
         from .shared import discover_shared
-        reports, metrics = discover_shared(root, workers)
+        reports, metrics = discover_shared(root, workers, cache_path)
     elif mode == "independent":
         reports = (scan(root, "parallel" if workers > 1 else "serial", workers),
                    scan_structured(root), scan_dependencies(root))
@@ -163,13 +165,18 @@ def main():
     p.add_argument("--evidence-output", required=True, type=Path)
     p.add_argument("--workers", type=int, default=2)
     p.add_argument("--mode", choices=["shared", "independent"], default="shared")
+    p.add_argument('--cache', type=Path, help='Trusted private incremental cache outside input root')
     a = p.parse_args()
     try:
         root = Path(a.directory).resolve(strict=True)
         targets = [a.output.resolve(), a.evidence_output.resolve()]
         if targets[0] == targets[1] or any(x == root or root in x.parents for x in targets):
             raise ValueError("Use distinct output paths outside scan root")
-        bom, evidence = discover(a.directory, a.workers, a.mode)
+        if a.cache is not None and a.cache.resolve() in targets:
+            raise ValueError('Cache and output paths must be distinct')
+        if any(x.exists() or x.is_symlink() for x in (a.output, a.evidence_output)):
+            raise ValueError('Output already exists')
+        bom, evidence = discover(a.directory, a.workers, a.mode, a.cache)
         # Exclusive creation: never overwrite existing output files.
         if any(x.exists() or x.is_symlink() for x in (a.output, a.evidence_output)):
             raise ValueError("Output already exists")

@@ -25,3 +25,4 @@ jobs:
           chmod 755 "$RUNNER_TEMP/cyclonedx"
       - run: python -m tools.check_pcde_export --cli "$RUNNER_TEMP/cyclonedx"
       - run: python -m tools.benchmark_pcde_shared
+      - run: python -m tools.benchmark_pcde_shared_cache
