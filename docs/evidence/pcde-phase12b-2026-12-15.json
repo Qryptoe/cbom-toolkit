@@ -1,0 +1,399 @@
+{
+  "passed": true,
+  "evaluated_count": 7,
+  "status": "modeled_recovery_found",
+  "minimum_option_count": 3,
+  "portfolios": [
+    {
+      "id": "portfolio-db910f95e06a360ca3dbea3e8b84c3a742abc17e5084b589147f567d2ca0d097",
+      "option_ids": [
+        "approval_expedited",
+        "pilot_faster",
+        "test_faster"
+      ],
+      "completion_days": {
+        "optimistic": 11,
+        "baseline": 19,
+        "pessimistic": 30
+      },
+      "deadline_slack_days": {
+        "optimistic": 19,
+        "baseline": 11,
+        "pessimistic": 0
+      },
+      "days_saved": {
+        "optimistic": 4,
+        "baseline": 11,
+        "pessimistic": 21
+      },
+      "status": "within_deadline_all_modeled_scenarios",
+      "approval_status": "hypothetical_not_approved",
+      "controlling_chains": {
+        "optimistic": [
+          {
+            "gate_for": "pilot",
+            "blocker": "approval"
+          },
+          {
+            "task": "pilot"
+          }
+        ],
+        "baseline": [
+          {
+            "gate_for": "pilot",
+            "blocker": "approval"
+          },
+          {
+            "task": "pilot"
+          }
+        ],
+        "pessimistic": [
+          {
+            "gate_for": "pilot",
+            "blocker": "approval"
+          },
+          {
+            "task": "pilot"
+          }
+        ]
+      }
+    },
+    {
+      "id": "portfolio-5c896264712cadda0ec02f4073de2f2f0cfbf116463e6937ef740320bc2ef663",
+      "option_ids": [
+        "approval_expedited",
+        "pilot_faster"
+      ],
+      "completion_days": {
+        "optimistic": 11,
+        "baseline": 19,
+        "pessimistic": 31
+      },
+      "deadline_slack_days": {
+        "optimistic": 19,
+        "baseline": 11,
+        "pessimistic": -1
+      },
+      "days_saved": {
+        "optimistic": 4,
+        "baseline": 11,
+        "pessimistic": 20
+      },
+      "status": "deadline_overrun_remains",
+      "approval_status": "hypothetical_not_approved",
+      "controlling_chains": {
+        "optimistic": [
+          {
+            "gate_for": "pilot",
+            "blocker": "approval"
+          },
+          {
+            "task": "pilot"
+          }
+        ],
+        "baseline": [
+          {
+            "task": "review"
+          },
+          {
+            "task": "test"
+          },
+          {
+            "task": "pilot"
+          }
+        ],
+        "pessimistic": [
+          {
+            "task": "review"
+          },
+          {
+            "task": "test"
+          },
+          {
+            "task": "pilot"
+          }
+        ]
+      }
+    },
+    {
+      "id": "portfolio-ac1fc6bfe1d006f68eb4e3c55fd5120c2d71b65eb681938c203566b1b7f46f38",
+      "option_ids": [
+        "approval_expedited",
+        "test_faster"
+      ],
+      "completion_days": {
+        "optimistic": 13,
+        "baseline": 22,
+        "pessimistic": 34
+      },
+      "deadline_slack_days": {
+        "optimistic": 17,
+        "baseline": 8,
+        "pessimistic": -4
+      },
+      "days_saved": {
+        "optimistic": 2,
+        "baseline": 8,
+        "pessimistic": 17
+      },
+      "status": "deadline_overrun_remains",
+      "approval_status": "hypothetical_not_approved",
+      "controlling_chains": {
+        "optimistic": [
+          {
+            "gate_for": "pilot",
+            "blocker": "approval"
+          },
+          {
+            "task": "pilot"
+          }
+        ],
+        "baseline": [
+          {
+            "gate_for": "pilot",
+            "blocker": "approval"
+          },
+          {
+            "task": "pilot"
+          }
+        ],
+        "pessimistic": [
+          {
+            "gate_for": "pilot",
+            "blocker": "approval"
+          },
+          {
+            "task": "pilot"
+          }
+        ]
+      }
+    },
+    {
+      "id": "portfolio-4eb080f9e7d4316fc9cb7fa2f64b0c8aa038a8c7c6c2983fecfef012be18c45a",
+      "option_ids": [
+        "approval_expedited"
+      ],
+      "completion_days": {
+        "optimistic": 13,
+        "baseline": 22,
+        "pessimistic": 35
+      },
+      "deadline_slack_days": {
+        "optimistic": 17,
+        "baseline": 8,
+        "pessimistic": -5
+      },
+      "days_saved": {
+        "optimistic": 2,
+        "baseline": 8,
+        "pessimistic": 16
+      },
+      "status": "deadline_overrun_remains",
+      "approval_status": "hypothetical_not_approved",
+      "controlling_chains": {
+        "optimistic": [
+          {
+            "gate_for": "pilot",
+            "blocker": "approval"
+          },
+          {
+            "task": "pilot"
+          }
+        ],
+        "baseline": [
+          {
+            "task": "review"
+          },
+          {
+            "task": "test"
+          },
+          {
+            "task": "pilot"
+          }
+        ],
+        "pessimistic": [
+          {
+            "task": "review"
+          },
+          {
+            "task": "test"
+          },
+          {
+            "task": "pilot"
+          }
+        ]
+      }
+    },
+    {
+      "id": "portfolio-d8f70e3c12e119c71f78eb68d4e45c3eb4a94b91a6c9da69a108e8180bd26877",
+      "option_ids": [
+        "pilot_faster"
+      ],
+      "completion_days": {
+        "optimistic": 13,
+        "baseline": 27,
+        "pessimistic": 47
+      },
+      "deadline_slack_days": {
+        "optimistic": 17,
+        "baseline": 3,
+        "pessimistic": -17
+      },
+      "days_saved": {
+        "optimistic": 2,
+        "baseline": 3,
+        "pessimistic": 4
+      },
+      "status": "deadline_overrun_remains",
+      "approval_status": "hypothetical_not_approved",
+      "controlling_chains": {
+        "optimistic": [
+          {
+            "gate_for": "pilot",
+            "blocker": "approval"
+          },
+          {
+            "task": "pilot"
+          }
+        ],
+        "baseline": [
+          {
+            "gate_for": "pilot",
+            "blocker": "approval"
+          },
+          {
+            "task": "pilot"
+          }
+        ],
+        "pessimistic": [
+          {
+            "gate_for": "pilot",
+            "blocker": "approval"
+          },
+          {
+            "task": "pilot"
+          }
+        ]
+      }
+    },
+    {
+      "id": "portfolio-9cc7261261c0ebc92a25874219219e72adde737fd4407e7d9f2c7ed5aa5c6570",
+      "option_ids": [
+        "pilot_faster",
+        "test_faster"
+      ],
+      "completion_days": {
+        "optimistic": 13,
+        "baseline": 27,
+        "pessimistic": 47
+      },
+      "deadline_slack_days": {
+        "optimistic": 17,
+        "baseline": 3,
+        "pessimistic": -17
+      },
+      "days_saved": {
+        "optimistic": 2,
+        "baseline": 3,
+        "pessimistic": 4
+      },
+      "status": "deadline_overrun_remains",
+      "approval_status": "hypothetical_not_approved",
+      "controlling_chains": {
+        "optimistic": [
+          {
+            "gate_for": "pilot",
+            "blocker": "approval"
+          },
+          {
+            "task": "pilot"
+          }
+        ],
+        "baseline": [
+          {
+            "gate_for": "pilot",
+            "blocker": "approval"
+          },
+          {
+            "task": "pilot"
+          }
+        ],
+        "pessimistic": [
+          {
+            "gate_for": "pilot",
+            "blocker": "approval"
+          },
+          {
+            "task": "pilot"
+          }
+        ]
+      }
+    },
+    {
+      "id": "portfolio-9f0a4a7955568d3342ba859b8b759bbf8471893a8431786d46e0aaf8c1b65e96",
+      "option_ids": [
+        "test_faster"
+      ],
+      "completion_days": {
+        "optimistic": 15,
+        "baseline": 30,
+        "pessimistic": 51
+      },
+      "deadline_slack_days": {
+        "optimistic": 15,
+        "baseline": 0,
+        "pessimistic": -21
+      },
+      "days_saved": {
+        "optimistic": 0,
+        "baseline": 0,
+        "pessimistic": 0
+      },
+      "status": "deadline_overrun_remains",
+      "approval_status": "hypothetical_not_approved",
+      "controlling_chains": {
+        "optimistic": [
+          {
+            "gate_for": "pilot",
+            "blocker": "approval"
+          },
+          {
+            "task": "pilot"
+          }
+        ],
+        "baseline": [
+          {
+            "gate_for": "pilot",
+            "blocker": "approval"
+          },
+          {
+            "task": "pilot"
+          }
+        ],
+        "pessimistic": [
+          {
+            "gate_for": "pilot",
+            "blocker": "approval"
+          },
+          {
+            "task": "pilot"
+          }
+        ]
+      }
+    }
+  ],
+  "baseline_unchanged": true,
+  "limitations": "Synthetic explicitly compatible estimates, no actual approval or feasibility claim.",
+  "provenance": {
+    "commit": "7d5c5073bdd9d6b0ee16912c379645bf781e6105",
+    "workflow_run": 49572157462,
+    "job": 152640324027,
+    "pcde_tests_passed": 121,
+    "other_runs": [
+      49572157426,
+      49572157392,
+      49572157391,
+      49572157366
+    ]
+  }
+}
