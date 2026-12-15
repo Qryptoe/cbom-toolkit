@@ -1,0 +1,18 @@
+{
+  "commit": "696115938ed8130209dc649744c52ab78f6a7c0d",
+  "workflow_run": 49544272209,
+  "job_id": 152541294492,
+  "conclusion": "success",
+  "parser_version": "51.0.1",
+  "tests_passed": 8,
+  "audit": "No known vulnerabilities found",
+  "observed_utc": "2026-12-15T12:52:27Z",
+  "warning": "CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release",
+  "general_ci": {
+    "run": 49544272288,
+    "conclusion": "success",
+    "python_3_12_discovered": 132,
+    "optional_structured_skipped": 8
+  },
+  "limitations": "Synthetic public-object fixtures only; no runtime or trust assurance."
+}
