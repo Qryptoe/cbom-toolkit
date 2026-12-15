@@ -1,0 +1,130 @@
+{
+  "trials": [
+    {
+      "trial": 1,
+      "passed": true,
+      "full_serial_seconds": 0.5358996110000014,
+      "cold_seconds": 0.5427566280000029,
+      "warm_seconds": 0.040979222000000703,
+      "changed_seconds": 0.04609261399999909,
+      "fresh_after_change_seconds": 0.5350444779999997,
+      "cold": {
+        "load_status": "new",
+        "save_status": "saved",
+        "hits": 0,
+        "misses": 600,
+        "removed_entries": 0,
+        "detector_file_evaluations": 600,
+        "rule_fingerprint": "7521edb8bb4e3ad6ed8afb89a946f07e3bb08cb01b6fbf7428d78247200dbe0b"
+      },
+      "warm": {
+        "load_status": "loaded",
+        "save_status": "saved",
+        "hits": 600,
+        "misses": 0,
+        "removed_entries": 0,
+        "detector_file_evaluations": 0,
+        "rule_fingerprint": "7521edb8bb4e3ad6ed8afb89a946f07e3bb08cb01b6fbf7428d78247200dbe0b"
+      },
+      "changed": {
+        "load_status": "loaded",
+        "save_status": "saved",
+        "hits": 594,
+        "misses": 6,
+        "removed_entries": 0,
+        "detector_file_evaluations": 6,
+        "rule_fingerprint": "7521edb8bb4e3ad6ed8afb89a946f07e3bb08cb01b6fbf7428d78247200dbe0b"
+      },
+      "files_read_each_scan": 600,
+      "initial_observations": 600,
+      "changed_observations": 606
+    },
+    {
+      "trial": 2,
+      "passed": true,
+      "full_serial_seconds": 0.5334155030000005,
+      "cold_seconds": 0.5392751159999989,
+      "warm_seconds": 0.04110953500000036,
+      "changed_seconds": 0.04590895000000117,
+      "fresh_after_change_seconds": 0.5462963680000001,
+      "cold": {
+        "load_status": "new",
+        "save_status": "saved",
+        "hits": 0,
+        "misses": 600,
+        "removed_entries": 0,
+        "detector_file_evaluations": 600,
+        "rule_fingerprint": "7521edb8bb4e3ad6ed8afb89a946f07e3bb08cb01b6fbf7428d78247200dbe0b"
+      },
+      "warm": {
+        "load_status": "loaded",
+        "save_status": "saved",
+        "hits": 600,
+        "misses": 0,
+        "removed_entries": 0,
+        "detector_file_evaluations": 0,
+        "rule_fingerprint": "7521edb8bb4e3ad6ed8afb89a946f07e3bb08cb01b6fbf7428d78247200dbe0b"
+      },
+      "changed": {
+        "load_status": "loaded",
+        "save_status": "saved",
+        "hits": 594,
+        "misses": 6,
+        "removed_entries": 0,
+        "detector_file_evaluations": 6,
+        "rule_fingerprint": "7521edb8bb4e3ad6ed8afb89a946f07e3bb08cb01b6fbf7428d78247200dbe0b"
+      },
+      "files_read_each_scan": 600,
+      "initial_observations": 600,
+      "changed_observations": 606
+    },
+    {
+      "trial": 3,
+      "passed": true,
+      "full_serial_seconds": 0.5319255849999998,
+      "cold_seconds": 0.5323700269999989,
+      "warm_seconds": 0.04034492799999967,
+      "changed_seconds": 0.04483507099999784,
+      "fresh_after_change_seconds": 0.5262555849999977,
+      "cold": {
+        "load_status": "new",
+        "save_status": "saved",
+        "hits": 0,
+        "misses": 600,
+        "removed_entries": 0,
+        "detector_file_evaluations": 600,
+        "rule_fingerprint": "7521edb8bb4e3ad6ed8afb89a946f07e3bb08cb01b6fbf7428d78247200dbe0b"
+      },
+      "warm": {
+        "load_status": "loaded",
+        "save_status": "saved",
+        "hits": 600,
+        "misses": 0,
+        "removed_entries": 0,
+        "detector_file_evaluations": 0,
+        "rule_fingerprint": "7521edb8bb4e3ad6ed8afb89a946f07e3bb08cb01b6fbf7428d78247200dbe0b"
+      },
+      "changed": {
+        "load_status": "loaded",
+        "save_status": "saved",
+        "hits": 594,
+        "misses": 6,
+        "removed_entries": 0,
+        "detector_file_evaluations": 6,
+        "rule_fingerprint": "7521edb8bb4e3ad6ed8afb89a946f07e3bb08cb01b6fbf7428d78247200dbe0b"
+      },
+      "files_read_each_scan": 600,
+      "initial_observations": 600,
+      "changed_observations": 606
+    }
+  ],
+  "passed": true,
+  "limitations": "Trusted local cache; in-process timings include hashing and cache read/write, exclude CLI startup. Synthetic token corpus only.",
+  "provenance": {
+    "commit": "effae10b3c17c6701d58873e0b3c2e8f66ec52e6",
+    "workflow_run": 49463139743,
+    "job_id": 152264930382,
+    "regression_run": 49463139749,
+    "source": "Successful CI job emitted JSON"
+  }
+}

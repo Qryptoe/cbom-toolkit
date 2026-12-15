@@ -6,12 +6,15 @@ import stat
 import sys
 import tempfile
 import unicodedata
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 from . import detectors
 from .engine import inventory, read_text, MAX_TOTAL_BYTES, MAX_FINDINGS, MAX_FILES
 
 CACHE_FORMAT = "qryptoe-pcde-cache/0.1"
 MAX_CACHE_BYTES = 16 * 1024 * 1024
+PARALLEL_MIN_FILES = 32
+MAX_BATCH_BYTES = 8 * 1024 * 1024
 
 def rule_fingerprint():
     h = hashlib.sha256()
@@ -83,7 +86,9 @@ def _save_cache(path, data):
         if tmp is not None:
             tmp.unlink(missing_ok=True)
 
-def scan_incremental(root, cache_path):
+def scan_incremental(root, cache_path, workers=1):
+    if type(workers) is not int or not 1 <= workers <= 8:
+        raise ValueError("Workers must be an integer from 1 to 8")
     original_root = Path(root)
     if original_root.is_symlink():
         raise ValueError("Scan root must not be a symlink")
@@ -99,37 +104,73 @@ def scan_incremental(root, cache_path):
     paths, skipped = inventory(root)
     observations, entries = [], {}
     hits = misses = read_attempts = bytes_read = 0
-    for file_path, rel in paths:
-        raw, content, reason, count = read_text(file_path)
-        read_attempts += 1
-        bytes_read += count
-        if bytes_read > MAX_TOTAL_BYTES:
-            raise ValueError("Actual bytes exceed corpus limit")
-        if reason:
-            skipped.append((rel, reason))
-            continue
-        digest = hashlib.sha256(raw).hexdigest()
-        entry = previous.get(rel)
-        if _valid_entry(entry, digest):
-            hits += 1
-            rows = entry["rows"]
-        else:
-            misses += 1
-            rows = [list(row) for row in detectors.detect(content)]
+    pending = []
+    pending_bytes = 0
+    pool = None
+    parallel_batches = serial_batches = 0
+
+    def accept(rel, digest, rows):
         if len(observations) + len(rows) > MAX_FINDINGS:
             raise ValueError("Observation limit exceeded")
+        rows = [list(row) for row in rows]
         entries[rel] = {"sha256": digest, "rows": rows}
         observations.extend((rel, line, col, group, label) for line, col, group, label in rows)
+
+    def flush():
+        nonlocal pool, pending_bytes, parallel_batches, serial_batches
+        if not pending:
+            return
+        if workers > 1 and len(pending) >= PARALLEL_MIN_FILES:
+            if pool is None:
+                pool = ProcessPoolExecutor(max_workers=workers)
+            results = pool.map(detectors.detect, (content for _, _, content, _ in pending), chunksize=4)
+            parallel_batches += 1
+        else:
+            results = map(detectors.detect, (content for _, _, content, _ in pending))
+            serial_batches += 1
+        for (rel, digest, _, _), rows in zip(pending, results, strict=True):
+            accept(rel, digest, rows)
+        pending.clear()
+        pending_bytes = 0
+
+    try:
+        for file_path, rel in paths:
+            raw, content, reason, count = read_text(file_path)
+            read_attempts += 1
+            bytes_read += count
+            if bytes_read > MAX_TOTAL_BYTES:
+                raise ValueError("Actual bytes exceed corpus limit")
+            if reason:
+                skipped.append((rel, reason))
+                continue
+            digest = hashlib.sha256(raw).hexdigest()
+            entry = previous.get(rel)
+            if _valid_entry(entry, digest):
+                hits += 1
+                accept(rel, digest, entry["rows"])
+            else:
+                misses += 1
+                # Use a bounded batch; large files may use serial fallback.
+                if pending and (len(pending) >= 64 or pending_bytes + count > MAX_BATCH_BYTES):
+                    flush()
+                pending.append((rel, digest, content, count))
+                pending_bytes += count
+        flush()
+    finally:
+        if pool is not None:
+            pool.shutdown(wait=True, cancel_futures=True)
     removed = len(set(previous) - set(entries))
     saved = _save_cache(path, {"format": CACHE_FORMAT, "root": str(root),
                                 "rule_fingerprint": fingerprint, "entries": entries})
     return {"format": "qryptoe-pcde-observations/0.1", "ruleset": detectors.RULESET_VERSION,
-            "mode": "incremental", "detector_count": len(detectors.GROUPS),
+            "mode": "incremental" if workers == 1 else "adaptive", "detector_count": len(detectors.GROUPS),
             "eligible_files": len(paths), "scanned_files": hits + misses,
             "read_attempts": read_attempts, "bytes_read": bytes_read,
             "cache": {"load_status": cache_status, "save_status": saved, "hits": hits,
                       "misses": misses, "removed_entries": removed,
                       "detector_file_evaluations": misses,
+                      "workers_requested": workers, "parallel_batches": parallel_batches,
+                      "serial_batches": serial_batches, "pool_started": pool is not None,
                       "rule_fingerprint": fingerprint},
             "observations": [{"path": p, "line": l, "column": c, "detector": g,
                               "label": label, "status": "source_reference_not_verified"}
