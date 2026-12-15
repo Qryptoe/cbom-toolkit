@@ -1,0 +1,53 @@
+{
+  "format": "qryptoe-interventions/0.1",
+  "interventions": [
+    {
+      "id": "faster-testing",
+      "title": "Accelerate compatibility testing",
+      "durations": {
+        "test": {
+          "optimistic": 4,
+          "baseline": 7,
+          "pessimistic": 12,
+          "basis": "Synthetic additional test capacity; feasibility unverified"
+        }
+      }
+    },
+    {
+      "id": "earlier-approval",
+      "title": "Obtain earlier change approval",
+      "gate_release_offsets": {
+        "rollout": {
+          "Change approval not yet received": {
+            "optimistic": 7,
+            "baseline": 15,
+            "pessimistic": 25,
+            "basis": "Synthetic earlier approval scenario; not an approval"
+          }
+        }
+      }
+    },
+    {
+      "id": "combined",
+      "title": "Combine test acceleration and earlier approval",
+      "durations": {
+        "test": {
+          "optimistic": 4,
+          "baseline": 7,
+          "pessimistic": 12,
+          "basis": "Synthetic additional test capacity"
+        }
+      },
+      "gate_release_offsets": {
+        "rollout": {
+          "Change approval not yet received": {
+            "optimistic": 7,
+            "baseline": 15,
+            "pessimistic": 25,
+            "basis": "Synthetic earlier approval scenario"
+          }
+        }
+      }
+    }
+  ]
+}

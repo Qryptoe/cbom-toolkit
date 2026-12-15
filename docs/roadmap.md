@@ -13,7 +13,9 @@
 - [x] Explicit migration prerequisite sequencing, blocked-task propagation and evidence-gap reporting implemented.
 - [x] Sequencing CI passed on Python 3.11, 3.12 and 3.13 (54 tests).
 - [x] Conditional duration scenarios, one controlling chain, gate-release estimates and deadline slack implemented.
-- [ ] Verify duration forecasting CI.
+- [x] Duration forecasting CI passed (70 tests).
+- [x] Explicit migration acceleration comparisons and deadline sensitivity implemented.
+- [ ] Verify intervention analysis CI.
 - [ ] Resource constraints, estimate calibration and uncertainty analysis.
 - [ ] Cross-tool interoperability tests and reproducible upstream contribution proposals.
 
