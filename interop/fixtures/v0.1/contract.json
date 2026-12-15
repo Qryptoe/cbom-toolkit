@@ -1,0 +1,482 @@
+{
+  "format": "qryptoe-cryptoscan-interop-contract/0.1-draft",
+  "status": "proposed_for_mutual_review",
+  "source_issues": {
+    "qryptoe": "https://github.com/Qryptoe/cbom-toolkit/issues/2",
+    "cryptoscan": "https://github.com/munnamihir/cryptoscan-pqc/issues/20"
+  },
+  "baselines": {
+    "qryptoe": "5a6967be8de72b99d887903cdaddd017d81f47a0",
+    "cryptoscan": "112685ec8e8a77c84329c05eb7cef223d3cb452c",
+    "cyclonedx_schema_manifest": "schemas/manifest.json",
+    "official_cli_version": "0.33.1",
+    "official_cli_linux_x64_sha256": "bfc8b2538da86fe239bc53658bbb63c1c8c510a293c1e6891aa5bea5d3c58746",
+    "registry_revision": null,
+    "normative_mapping_review": "pending"
+  },
+  "core": [
+    {
+      "id": "CORE-01",
+      "title": "Classical identity",
+      "qryptoe": [
+        "F01"
+      ],
+      "cryptoscan": [
+        "F01"
+      ],
+      "cases": [
+        {
+          "id": "classical-rsa-ecdsa",
+          "method": "hand_authored",
+          "versions": [
+            "1.6",
+            "1.7"
+          ],
+          "expect": {
+            "asset_count": 2,
+            "logical_assets": [
+              "rsa-2048",
+              "ecdsa-p256"
+            ],
+            "occurrence_count": 2,
+            "operational_usage": "not_verified"
+          },
+          "assertions": [
+            "Retain both logical identities and reported parameters where representable; normalized identity requires evidence and reviewed mapping.",
+            "Do not equate curve size with security category or source occurrence with runtime use."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CORE-02",
+      "title": "Explicit PQC parameter sets",
+      "qryptoe": [
+        "F02",
+        "F03"
+      ],
+      "cryptoscan": [
+        "F02"
+      ],
+      "cases": [
+        {
+          "id": "pqc-parameter-sets",
+          "method": "hand_authored",
+          "versions": [
+            "1.6",
+            "1.7"
+          ],
+          "expect": {
+            "asset_count": 6,
+            "logical_assets": [
+              "ml-kem-512",
+              "ml-kem-768",
+              "ml-kem-1024",
+              "ml-dsa-44",
+              "ml-dsa-65",
+              "ml-dsa-87"
+            ],
+            "occurrence_count": 6,
+            "operational_usage": "not_verified"
+          },
+          "assertions": [
+            "Keep six distinct parameter identities; preserve supported reported identifiers and primitive purpose.",
+            "Exact OIDs, field placement, and category mappings must be jointly reviewed against pinned authoritative references before fixture generation."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CORE-03",
+      "title": "Family-only and unknown parameters",
+      "qryptoe": [
+        "F05"
+      ],
+      "cryptoscan": [
+        "F03"
+      ],
+      "cases": [
+        {
+          "id": "family-only",
+          "method": "hand_authored",
+          "versions": [
+            "1.6",
+            "1.7"
+          ],
+          "expect": {
+            "asset_count": 2,
+            "logical_assets": [
+              "ml-kem-unspecified",
+              "ml-dsa-unspecified"
+            ],
+            "parameter_state": "unknown",
+            "security_category_state": "unknown",
+            "operational_usage": "not_verified"
+          },
+          "assertions": [
+            "No guessed parameter set, OID or category; preserve missing versus explicitly reported values.",
+            "A family-level name candidate remains unverified."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CORE-04",
+      "title": "Hybrid and composite evidence",
+      "qryptoe": [
+        "F04"
+      ],
+      "cryptoscan": [
+        "F04"
+      ],
+      "cases": [
+        {
+          "id": "reported-hybrid",
+          "method": "hand_authored",
+          "versions": [
+            "1.6",
+            "1.7"
+          ],
+          "expect": {
+            "logical_constituents": [
+              "classical-constituent",
+              "pqc-constituent"
+            ],
+            "composition_state": "explicitly_reported",
+            "operational_usage": "not_verified"
+          },
+          "assertions": [
+            "Preserve explicit composition metadata where representable; record schema-version loss, not invented relationship edges.",
+            "No claim of hybrid protection or verified operation."
+          ]
+        },
+        {
+          "id": "adjacent-references",
+          "method": "hand_authored",
+          "versions": [
+            "1.6",
+            "1.7"
+          ],
+          "expect": {
+            "asset_count": 2,
+            "composition_state": "not_reported"
+          },
+          "assertions": [
+            "Adjacent or co-located algorithm references alone do not establish a hybrid construction."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CORE-05",
+      "title": "Occurrence provenance and usage uncertainty",
+      "qryptoe": [
+        "F06"
+      ],
+      "cryptoscan": [
+        "F05"
+      ],
+      "cases": [
+        {
+          "id": "occurrence-preservation",
+          "method": "hand_authored",
+          "versions": [
+            "1.6",
+            "1.7"
+          ],
+          "expect": {
+            "asset_count": 1,
+            "occurrence_count": 3,
+            "distinct_synthetic_paths": 2,
+            "operational_usage": "not_verified"
+          },
+          "assertions": [
+            "Preserve three input occurrence records (two in the first synthetic file and one in the second) and their provenance; do not collapse them solely because they share an algorithm.",
+            "Raw values are opt-in; summary mode must not leak paths or values."
+          ]
+        },
+        {
+          "id": "source-observation-vs-usage",
+          "method": "source_discovery",
+          "versions": [
+            "1.6"
+          ],
+          "expect": {
+            "operational_usage": "not_verified"
+          },
+          "assertions": [
+            "Propose a synthetic source file containing a comment, an unused import and a call/reference; exact expected detector hits and line positions must be agreed before authoring source.",
+            "Compare detection separately from serialization. Report unsupported detectors and false positives/negatives; a hit is not proof of use."
+          ]
+        },
+        {
+          "id": "external-usage-assertion",
+          "method": "hand_authored",
+          "versions": [
+            "1.6",
+            "1.7"
+          ],
+          "expect": {
+            "usage_assertion_origin": "synthetic_external_record",
+            "verification_state": "not_independently_verified_by_consumer"
+          },
+          "assertions": [
+            "Preserve distinction between a heuristic observation and a separately supplied usage assertion; test with fabricated synthetic provenance only.",
+            "No consumer may label the external assertion independently verified without an actual verification boundary."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CORE-06",
+      "title": "Directed graph semantics",
+      "qryptoe": [
+        "F07"
+      ],
+      "cryptoscan": [
+        "F06"
+      ],
+      "cases": [
+        {
+          "id": "depends-provides",
+          "method": "hand_authored",
+          "versions": [
+            "1.6",
+            "1.7"
+          ],
+          "expect": {
+            "logical_nodes": [
+              "application",
+              "crypto-library",
+              "crypto-algorithm"
+            ],
+            "depends_on": [
+              [
+                "application",
+                "crypto-library"
+              ]
+            ],
+            "provides": [
+              [
+                "crypto-library",
+                "crypto-algorithm"
+              ]
+            ],
+            "depends_on_count": 1,
+            "provides_count": 1,
+            "unresolved_count": 0
+          },
+          "assertions": [
+            "Preserve edge direction and type; do not traverse provides as dependsOn or invent an application-to-algorithm dependency.",
+            "Keep references resolvable after any normalization."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CORE-07",
+      "title": "Dependency evidence completeness",
+      "qryptoe": [
+        "F07"
+      ],
+      "cryptoscan": [
+        "F07"
+      ],
+      "cases": [
+        {
+          "id": "missing-vs-empty",
+          "method": "hand_authored",
+          "versions": [
+            "1.6",
+            "1.7"
+          ],
+          "expect": {
+            "logical_nodes": [
+              "reported",
+              "omitted",
+              "empty",
+              "target"
+            ],
+            "depends_on": [
+              [
+                "reported",
+                "target"
+              ]
+            ],
+            "entry_states": {
+              "reported": "reported_nonempty",
+              "omitted": "entry_not_reported",
+              "empty": "explicit_empty_dependsOn",
+              "target": "entry_not_reported"
+            }
+          },
+          "assertions": [
+            "Retain explicit empty array versus omitted entry; the empty claim is limited to the supplied document, not verified real-world absence.",
+            "Distinguish an entry with omitted dependsOn from an explicit empty array in the raw representation; do not infer completeness."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CORE-08",
+      "title": "CycloneDX version compatibility",
+      "qryptoe": [
+        "F08"
+      ],
+      "cryptoscan": [
+        "F08"
+      ],
+      "cases": [
+        {
+          "id": "paired-versions",
+          "method": "hand_authored",
+          "versions": [
+            "1.6",
+            "1.7"
+          ],
+          "expect": {
+            "same_logical_asset_count": 2,
+            "comparison": "representable_semantics_only",
+            "schema_validation": "accepted",
+            "official_cli_validation": "accepted"
+          },
+          "assertions": [
+            "Define an explicit logical-ID crosswalk and version-specific field-loss list; do not require byte-identical output.",
+            "Verify algorithmFamily availability and all mappings against the pinned schemas; use only version-valid fields.",
+            "Compare 1.6 and 1.7 hand-authored fixtures separately from producer capabilities. Published CryptoScan v1.2.0 emits 1.6; 1.7 producer support is not assumed."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CORE-09",
+      "title": "Contradictions, unresolved references and privacy",
+      "qryptoe": [
+        "F05",
+        "F06"
+      ],
+      "cryptoscan": [
+        "F09"
+      ],
+      "cases": [
+        {
+          "id": "identifier-conflict",
+          "method": "hand_authored",
+          "versions": [
+            "1.6",
+            "1.7"
+          ],
+          "expect": {
+            "asset_count": 1,
+            "identifier_state": "conflict",
+            "operational_usage": "not_verified"
+          },
+          "assertions": [
+            "Choose a jointly reviewed contradictory name/identifier or parameter pair; preserve raw values, signal conflict and do not silently classify as safe."
+          ]
+        },
+        {
+          "id": "unresolved-target",
+          "method": "hand_authored",
+          "versions": [
+            "1.6",
+            "1.7"
+          ],
+          "expect": {
+            "unresolved_logical_refs": [
+              "missing-target"
+            ],
+            "depends_on_count": 1
+          },
+          "assertions": [
+            "Retain unresolved target as reported and do not synthesize a node or treat graph as complete. Distinguish schema validity from graph resolution."
+          ]
+        },
+        {
+          "id": "privacy-marker",
+          "method": "hand_authored",
+          "versions": [
+            "1.6",
+            "1.7"
+          ],
+          "expect": {
+            "occurrence_count": 1,
+            "synthetic_marker": "SYNTHETIC_PRIVATE_PATH_MARKER",
+            "summary_marker_present": false,
+            "raw_opt_in_marker_present": true
+          },
+          "assertions": [
+            "Use fabricated relative path only; never real secrets or host paths. Authorized raw opt-in may preserve marker; summaries/public evidence must not contain marker."
+          ]
+        }
+      ]
+    }
+  ],
+  "extensions": [
+    {
+      "id": "EXT-Q01",
+      "title": "Conditional migration intelligence",
+      "qryptoe": [
+        "F09"
+      ],
+      "cryptoscan": [],
+      "owner_scope": "Qryptoe-specific; not a CryptoScan producer acceptance condition",
+      "cases": [
+        {
+          "id": "observations-only",
+          "method": "hand_authored",
+          "versions": [
+            "1.6",
+            "1.7"
+          ],
+          "expect": {
+            "approved_tasks": 0,
+            "forecast": null,
+            "operational_usage": "not_verified"
+          },
+          "assertions": [
+            "Preserve unresolved scope and require human review; no automatic tasks or deadline."
+          ]
+        },
+        {
+          "id": "explicit-planning-input",
+          "method": "hand_authored",
+          "versions": [
+            "1.6",
+            "1.7"
+          ],
+          "expect": {
+            "forecast_scope": "explicit_plan_only",
+            "approval_authenticity": "not_established_by_local_assertion"
+          },
+          "assertions": [
+            "Use separately supplied synthetic plan, dependencies, gates, resource and duration assumptions; expected dates to be independently derived and agreed in extension.",
+            "No enterprise-wide completion or authenticated approval claim."
+          ]
+        }
+      ]
+    }
+  ],
+  "first_batch": [
+    "CORE-01",
+    "CORE-02",
+    "CORE-03",
+    "CORE-05",
+    "CORE-06",
+    "CORE-07",
+    "CORE-08"
+  ],
+  "case_status": "draft_expectations_not_executed",
+  "result_statuses": [
+    "pass",
+    "fail",
+    "unsupported",
+    "not_run",
+    "blocked"
+  ],
+  "limits": [
+    "No scanner recall from hand-authored CBOMs.",
+    "No claim of verified operational usage, standards certification or pilot readiness.",
+    "Exact fixtures, schema placement, normative mappings, comparison assertions, and licenses require mutual approval before execution."
+  ]
+}
