@@ -1,0 +1,121 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "minimum_slack_days": 0,
+      "selected": {
+        "option_ids": [
+          "approval_expedited",
+          "pilot_alternative"
+        ],
+        "cost_minor": 122000,
+        "worst_modeled_slack_days": 1,
+        "completion_days": {
+          "optimistic": 11,
+          "baseline": 18,
+          "pessimistic": 29
+        },
+        "resource_status": "within_modeled_constraints",
+        "authorization": "hypothetical_not_approved"
+      },
+      "status": "lowest_cost_found_under_stated_model",
+      "qualified_count": 3,
+      "frontier": [
+        {
+          "option_ids": [
+            "approval_expedited",
+            "pilot_alternative"
+          ],
+          "cost_minor": 122000,
+          "worst_modeled_slack_days": 1,
+          "completion_days": {
+            "optimistic": 11,
+            "baseline": 18,
+            "pessimistic": 29
+          },
+          "resource_status": "within_modeled_constraints",
+          "authorization": "hypothetical_not_approved"
+        },
+        {
+          "option_ids": [
+            "approval_expedited",
+            "pilot_alternative",
+            "test_faster"
+          ],
+          "cost_minor": 127000,
+          "worst_modeled_slack_days": 2,
+          "completion_days": {
+            "optimistic": 11,
+            "baseline": 18,
+            "pessimistic": 28
+          },
+          "resource_status": "within_modeled_constraints",
+          "authorization": "hypothetical_not_approved"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "minimum_slack_days": 2,
+      "selected": {
+        "option_ids": [
+          "approval_expedited",
+          "pilot_alternative",
+          "test_faster"
+        ],
+        "cost_minor": 127000,
+        "worst_modeled_slack_days": 2,
+        "completion_days": {
+          "optimistic": 11,
+          "baseline": 18,
+          "pessimistic": 28
+        },
+        "resource_status": "within_modeled_constraints",
+        "authorization": "hypothetical_not_approved"
+      },
+      "status": "lowest_cost_found_under_stated_model",
+      "qualified_count": 1,
+      "frontier": [
+        {
+          "option_ids": [
+            "approval_expedited",
+            "pilot_alternative",
+            "test_faster"
+          ],
+          "cost_minor": 127000,
+          "worst_modeled_slack_days": 2,
+          "completion_days": {
+            "optimistic": 11,
+            "baseline": 18,
+            "pessimistic": 28
+          },
+          "resource_status": "within_modeled_constraints",
+          "authorization": "hypothetical_not_approved"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "minimum_slack_days": 3,
+      "selected": null,
+      "status": "no_qualified_portfolio_found",
+      "qualified_count": 0,
+      "frontier": [],
+      "passed": true
+    }
+  ],
+  "baseline_unchanged": true,
+  "limitations": "Synthetic explicit costs, resources and estimates only; not a globally optimal solution.",
+  "provenance": {
+    "commit": "acdd99ac1422665e90e740161b7edb6bdb8cbfac",
+    "workflow_run": 49574335726,
+    "job": 152648124360,
+    "pcde_tests_passed": 139,
+    "other_runs": [
+      49574336349,
+      49574335499,
+      49574335438,
+      49574335352
+    ]
+  }
+}
