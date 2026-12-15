@@ -30,7 +30,7 @@ def inventory(root, extensions=EXTENSIONS, filenames=None):
         for name in sorted(names):
             p = current / name
             rel = p.relative_to(root).as_posix()
-            if name.startswith(".") or p.suffix.lower() not in extensions or (filenames is not None and name not in filenames):
+            if name.startswith(".") or (extensions is not None and p.suffix.lower() not in extensions) or (filenames is not None and name not in filenames):
                 skipped.append((rel, "file_type_excluded"))
                 continue
             info = p.lstat()
