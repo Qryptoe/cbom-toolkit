@@ -7,12 +7,12 @@ Proposed version: 0.1.0 (experimental, not an official release or certified prod
 - [x] Prior 84-test suite passed on Python 3.11, 3.12 and 3.13 ([run](https://github.com/Qryptoe/cbom-toolkit/actions/runs/49446224108)).
 - [x] Apache-2.0 license and contribution/security policies.
 - [x] Local pinned CycloneDX 1.6 and 1.7 schema resources, verified blob identities.
-- [ ] Expanded tests, independent CLI comparison and benchmark job pass on the same release candidate.
-- [ ] Record benchmark output, environment, commit and interpretation.
+- [x] Expanded 87 tests, ten independent CLI comparisons and benchmark job passed on commit 7fc1a8a70f904b0412d1633455405178b1637082.
+- [x] [Recorded CI evidence](evidence/validation-2026-12-14.json): benchmark output, environment, tested commit and interpretation.
 - [ ] Review dependency security, OID/parameter rule provenance, input resource bounds and error handling.
 - [ ] Independent code review, including privacy and malformed inputs.
 - [ ] Review public documentation, select a release commit and publish a tagged release.
-- [ ] Prepare a reproducible, narrowly scoped proposal for CycloneDX maintainers.
+- [x] [Draft community proposal](community-proposal.md) prepared; paired example and upstream submission pending.
 
 ## Independent interoperability
 
@@ -21,6 +21,8 @@ The CI job uses the official [CycloneDX CLI v0.33.1](https://github.com/CycloneD
 ## Benchmark
 
 Run `python -m tools.benchmark_synthetic --sizes 100 1000 5000 --repeats 3`. The deterministic topology uses disjoint application-to-RSA edges. Timing excludes fixture generation and schema validation; peak traced Python allocations exclude the prebuilt input and are not total RSS. Record environment and raw results. These measurements cannot establish performance on dense graphs, malicious input, or real enterprise workloads.
+
+Verified median seconds for 100, 1000 and 5000 assets: 0.001522, 0.015630, 0.100109; peak traced allocations: 301856, 3057732, 13813788 bytes. CI run 49447001301, Python 3.12.16 on Linux x86_64, three timing repetitions. Ten comparisons agreed (four accepted, six rejected). These are one-run measurements, not independent audit or capacity claims.
 
 ## Security review findings (initial review, not an audit)
 

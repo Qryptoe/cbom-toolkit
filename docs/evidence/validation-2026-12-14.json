@@ -1,0 +1,58 @@
+{
+  "tested_commit": "7fc1a8a70f904b0412d1633455405178b1637082",
+  "workflow_run": 49447001301,
+  "run_url": "https://github.com/Qryptoe/cbom-toolkit/actions/runs/49447001301",
+  "recorded_utc": "2026-12-15T02:28:31Z",
+  "regression": {
+    "tests_per_environment": 87,
+    "environments": [
+      "3.11",
+      "3.12",
+      "3.13"
+    ],
+    "conclusion": "success"
+  },
+  "interoperability": {
+    "cli": "v0.33.1",
+    "cases": 10,
+    "accepted": 4,
+    "rejected": 6,
+    "agreements": 10,
+    "job_id": 152210632551
+  },
+  "benchmark": {
+    "job_id": 152210632385,
+    "python": "3.12.16",
+    "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+    "topology": "disjoint application-to-RSA pairs",
+    "measurements": [
+      {
+        "cryptographic_assets": 100,
+        "components": 200,
+        "edges": 100,
+        "repeats": 3,
+        "median_seconds": 0.001522,
+        "max_seconds": 0.002056,
+        "traced_peak_bytes": 301856
+      },
+      {
+        "cryptographic_assets": 1000,
+        "components": 2000,
+        "edges": 1000,
+        "repeats": 3,
+        "median_seconds": 0.01563,
+        "max_seconds": 0.020774,
+        "traced_peak_bytes": 3057732
+      },
+      {
+        "cryptographic_assets": 5000,
+        "components": 10000,
+        "edges": 5000,
+        "repeats": 3,
+        "median_seconds": 0.100109,
+        "max_seconds": 0.103254,
+        "traced_peak_bytes": 13813788
+      }
+    ]
+  }
+}

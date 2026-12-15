@@ -7,7 +7,7 @@
 - [x] Expanded dependency test suite passed CI (18 tests).
 - [x] Version-pinned local schema validation and documented provenance implemented.
 - [x] Schema validation and exposure regression suite passed on Python 3.11, 3.12 and 3.13 (42 tests).
-- [ ] Independent CycloneDX CLI interoperability.
+- [x] Ten synthetic CLI interoperability comparisons passed (four accepted, six rejected).
 - [x] Initial identifier-based exposure rules and mixed combiner review implemented.
 - [ ] Broaden classification coverage.
 - [x] Explicit migration prerequisite sequencing, blocked-task propagation and evidence-gap reporting implemented.
@@ -17,8 +17,10 @@
 - [x] Explicit migration acceleration comparisons and deadline sensitivity implemented.
 - [x] Intervention analysis CI passed across three Python versions (84 tests).
 - [x] Independent CLI comparison and synthetic benchmark CI configured.
-- [ ] Verify expanded release-readiness CI and record results.
+- [x] Expanded CI passed (87 tests on three Python versions plus benchmark and CLI jobs); evidence recorded.
 - [ ] Resource constraints, estimate calibration and uncertainty analysis.
-- [ ] Cross-tool interoperability tests and reproducible upstream contribution proposals.
+- [x] Initial community proposal drafted.
+- [ ] Prepare paired upstream fixture and solicit maintainer feedback.
+- [ ] Independent review and initial tagged release.
 
 No completeness, regulatory compliance or migration deadline claims are inferred from inventory data alone. Synthetic data only.
