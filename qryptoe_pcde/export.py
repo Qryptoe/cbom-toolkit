@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import json
 import sys
+from time import perf_counter_ns
 from pathlib import Path
 from qryptoe_cbom.schema import validate_bom
 from qryptoe_cbom import inspect_bom
@@ -25,8 +26,9 @@ def occurrence(row):
         result["line"] = row["line"]
     return result
 
-def reconcile(tokens, objects, libraries):
+def reconcile(tokens, objects, libraries, timings=None):
     """Accept internal scanner reports from the same authorized stable root."""
+    start = perf_counter_ns()
     channels = {"token": tokens, "public_object": objects, "library": libraries}
     expected = {"token": "qryptoe-pcde-observations/0.1",
                 "public_object": "qryptoe-pcde-public-object-observations/0.1",
@@ -124,8 +126,11 @@ def reconcile(tokens, objects, libraries):
            "components": [components[k] for k in sorted(components)],
            "compositions": [{"aggregate": "incomplete"}]}
     # No dependsOn/provides entries without actual dependency evidence.
+    mapped = perf_counter_ns()
     validation = validate_bom(bom)
+    validated = perf_counter_ns()
     inspected = inspect_bom(bom)
+    inspected_at = perf_counter_ns()
     sidecar = {"format": "qryptoe-pcde-evidence/0.1",
                "cbom_canonical_json_sha256": hashlib.sha256(canonical(bom).encode("ascii")).hexdigest(),
                "by_bom_ref": {k: [evidence[k][x] for x in sorted(evidence[k])] for k in sorted(evidence)},
@@ -137,9 +142,15 @@ def reconcile(tokens, objects, libraries):
                "dependency_edge_count": inspected["dependency_analysis"]["dependency_edge_count"],
                "validation": validation,
                "limitations": "Local observations only; not an authenticated inventory or evidence of operational use."}
+    if timings is not None:
+        timings.update({"reconciliation_ns": mapped-start,
+                        "schema_validation_ns": validated-mapped,
+                        "consumer_analysis_ns": inspected_at-validated,
+                        "sidecar_assembly_ns": perf_counter_ns()-inspected_at})
     return bom, sidecar
 
-def discover(root, workers=2, mode="shared", cache_path=None):
+def discover(root, workers=2, mode="shared", cache_path=None, *, profile=False):
+    start = perf_counter_ns()
     if cache_path is not None and mode != "shared":
         raise ValueError("Cache requires shared mode")
     if mode == "shared":
@@ -154,8 +165,14 @@ def discover(root, workers=2, mode="shared", cache_path=None):
                    "workers_requested": workers}
     else:
         raise ValueError("Unknown discovery mode")
-    bom, evidence = reconcile(*reports)
+    discovered = perf_counter_ns()
+    timings = {} if profile else None
+    bom, evidence = reconcile(*reports, timings=timings)
     evidence["discovery_metrics"] = metrics
+    if timings is not None:
+        timings["discovery_ns"] = discovered-start
+        timings["total_ns"] = perf_counter_ns()-start
+        evidence["pipeline_profile"] = timings
     return bom, evidence
 
 def main():
@@ -166,6 +183,7 @@ def main():
     p.add_argument("--workers", type=int, default=2)
     p.add_argument("--mode", choices=["shared", "independent"], default="shared")
     p.add_argument('--cache', type=Path, help='Trusted private incremental cache outside input root')
+    p.add_argument('--profile', action='store_true', help='Include pipeline stage timings in evidence sidecar')
     a = p.parse_args()
     try:
         root = Path(a.directory).resolve(strict=True)
@@ -176,7 +194,7 @@ def main():
             raise ValueError('Cache and output paths must be distinct')
         if any(x.exists() or x.is_symlink() for x in (a.output, a.evidence_output)):
             raise ValueError('Output already exists')
-        bom, evidence = discover(a.directory, a.workers, a.mode, a.cache)
+        bom, evidence = discover(a.directory, a.workers, a.mode, a.cache, profile=a.profile)
         # Exclusive creation: never overwrite existing output files.
         if any(x.exists() or x.is_symlink() for x in (a.output, a.evidence_output)):
             raise ValueError("Output already exists")

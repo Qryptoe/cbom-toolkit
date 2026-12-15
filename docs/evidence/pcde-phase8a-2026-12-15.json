@@ -1,0 +1,91 @@
+{
+  "cases": [
+    {
+      "case": "modern-nginx/nginx.conf",
+      "expected": 1,
+      "observed": 1,
+      "gaps": [],
+      "passed": true
+    },
+    {
+      "case": "legacy-nginx/nginx.conf",
+      "expected": 1,
+      "observed": 1,
+      "gaps": [
+        "nginx_include_not_resolved"
+      ],
+      "passed": true
+    },
+    {
+      "case": "default-nginx/nginx.conf",
+      "expected": 0,
+      "observed": 0,
+      "gaps": [],
+      "passed": true
+    },
+    {
+      "case": "quoted-nginx/nginx.conf",
+      "expected": 0,
+      "observed": 0,
+      "gaps": [
+        "unsupported_nginx_lexical_syntax"
+      ],
+      "passed": true
+    },
+    {
+      "case": "modern-ssh/sshd_config",
+      "expected": 2,
+      "observed": 2,
+      "gaps": [],
+      "passed": true
+    },
+    {
+      "case": "modifier-ssh/sshd_config",
+      "expected": 1,
+      "observed": 1,
+      "gaps": [
+        "sshd_include_not_resolved"
+      ],
+      "passed": true
+    },
+    {
+      "case": "context-ssh/sshd_config",
+      "expected": 1,
+      "observed": 1,
+      "gaps": [
+        "sshd_match_not_evaluated"
+      ],
+      "passed": true
+    },
+    {
+      "case": "unsupported-ssh/sshd_config",
+      "expected": 0,
+      "observed": 0,
+      "gaps": [
+        "unsupported_ssh_algorithm_list"
+      ],
+      "passed": true
+    },
+    {
+      "case": "default-ssh/sshd_config",
+      "expected": 0,
+      "observed": 0,
+      "gaps": [],
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "expected_observations": 6,
+  "observed": 6,
+  "read_attempts": 9,
+  "limitations": "Hand-authored synthetic cases for narrow static declaration grammar; no real-world coverage or effective configuration assurance.",
+  "provenance": {
+    "commit": "69403a790120a302b776d9d79e193bd305865eb5",
+    "workflow_run": 49557996449,
+    "job": 152589676628,
+    "pcde_tests_passed": 71,
+    "regression_run": 49557996400,
+    "performance_run": 49557996545,
+    "structured_run": 49557996458
+  }
+}
