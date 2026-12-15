@@ -20,6 +20,9 @@ FAULTS=("none","altered_ciphertext","altered_message")
 ID=re.compile(r"[A-Za-z0-9_.-]{1,80}")
 MAX_APPLICATIONS=1000
 
+class UnsupportedParameterSet(ValueError):
+    """Requested parameter set unavailable in the installed API."""
+
 def digest(value):
     return hashlib.sha256(json.dumps(value,sort_keys=True,separators=(",",":"),
                        ensure_ascii=True,allow_nan=False).encode("ascii")).hexdigest()
@@ -47,12 +50,11 @@ def qualify(spec):
         raise ValueError("Unsupported recipe or incomplete checks")
     # Optional cryptography dependency imported only when invoked.
     from cryptography.hazmat.primitives.asymmetric import mlkem,mldsa
-    kem_types={"ML-KEM-512":mlkem.MLKEM512PrivateKey,"ML-KEM-768":mlkem.MLKEM768PrivateKey,
-               "ML-KEM-1024":mlkem.MLKEM1024PrivateKey}
-    sig_types={"ML-DSA-44":mldsa.MLDSA44PrivateKey,"ML-DSA-65":mldsa.MLDSA65PrivateKey,
-               "ML-DSA-87":mldsa.MLDSA87PrivateKey}
-    return PreparedRecipe(spec["kem"],spec["signature"],digest(spec),
-                          kem_types[spec["kem"]],sig_types[spec["signature"]])
+    kem_type=getattr(mlkem,spec["kem"].replace("-","")+"PrivateKey",None)
+    signature_type=getattr(mldsa,spec["signature"].replace("-","")+"PrivateKey",None)
+    if kem_type is None or signature_type is None:
+        raise UnsupportedParameterSet("Requested parameter set unavailable; no substitution")
+    return PreparedRecipe(spec["kem"],spec["signature"],digest(spec),kem_type,signature_type)
 
 
 def validate_context(row):

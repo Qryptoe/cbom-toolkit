@@ -1,0 +1,19 @@
+{
+  "format": "qm50-primitive-qualification-failure/0.1",
+  "source_commit": "9030aba75698d028d7012d86928a27e3fbb18331",
+  "date": "2026-12-15",
+  "workflow_run": 49649362581,
+  "job_id": 152917562712,
+  "conclusion": "failure",
+  "tests_attempted": 83,
+  "errors": 6,
+  "general_tests_run": 49649362698,
+  "general_tests_status": "success",
+  "root_cause": "AttributeError: module cryptography.hazmat.primitives.asymmetric.mlkem has no attribute MLKEM512PrivateKey",
+  "benchmark_executed": false,
+  "docs": [
+    "https://cryptography.io/en/51.0.1/hazmat/primitives/asymmetric/mlkem/",
+    "https://cryptography.io/en/51.0.1/hazmat/primitives/asymmetric/mldsa/"
+  ],
+  "correction": "Resolve only requested class, explicitly record unsupported API without substitution; qualify supported variants; no claim until rerun."
+}

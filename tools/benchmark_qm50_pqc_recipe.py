@@ -4,7 +4,7 @@ import json
 import statistics
 import time
 import cryptography
-from qryptoe_pcde.qm50_pqc_recipe import recipe,run_batch,semantic_projection,CHECKS,KEMS,SIGNATURES
+from qryptoe_pcde.qm50_pqc_recipe import recipe,run_batch,semantic_projection,CHECKS,qualify,UnsupportedParameterSet
 
 
 def contexts(n):
@@ -53,10 +53,17 @@ def compare(n,spec,trials=3):
 
 def benchmark():
     from cryptography.hazmat.backends.openssl.backend import backend
-    rows=[compare(100,recipe(k,s)) for k,s in zip(KEMS,SIGNATURES,strict=True)]
+    rows=[compare(100,recipe(k,s)) for k,s in (("ML-KEM-768","ML-DSA-44"),("ML-KEM-768","ML-DSA-65"),("ML-KEM-1024","ML-DSA-87"))]
+    try:
+        qualify(recipe("ML-KEM-512","ML-DSA-44"))
+    except UnsupportedParameterSet:
+        unsupported=[{"parameter_set":"ML-KEM-512","status":"unsupported_api","executed":False}]
+    else:
+        rows.append(compare(100,recipe("ML-KEM-512","ML-DSA-44")))
+        unsupported=[]
     rows.append(compare(1000,recipe()))
     return {"format":"qm50-pqc-primitive-reuse-benchmark/0.1","cryptography_version":cryptography.__version__,
-            "backend":backend.openssl_version_text(),"results":rows,
+            "backend":backend.openssl_version_text(),"results":rows,"unsupported":unsupported,
             "limitations":["Real local ML-KEM and ML-DSA library operations with ephemeral synthetic inputs.",
                            "Same backend performs both sides; not independent implementation interoperability, KAT or FIPS validation.",
                            "No actual TLS negotiation, peer trust, rollback, deployment, or application migration.",

@@ -1,7 +1,7 @@
 import importlib.util
 import unittest
 from qryptoe_pcde.qm50_pqc_recipe import (recipe,qualify,execute,run_batch,semantic_projection,
-                                         KEMS,SIGNATURES,CHECKS)
+                                         KEMS,SIGNATURES,CHECKS,UnsupportedParameterSet)
 
 def has_pqc():
     try:
@@ -15,12 +15,22 @@ class QM50PQCRecipeTests(unittest.TestCase):
     def row(self,fault="none"):
         return {"application_id":"synthetic-app","deployment_revision":"r1","fault":fault}
 
-    def test_all_six_parameter_sets(self):
-        for k,s in zip(KEMS,SIGNATURES,strict=True):
+    def test_supported_parameter_sets(self):
+        for k,s in (("ML-KEM-768","ML-DSA-44"),("ML-KEM-768","ML-DSA-65"),("ML-KEM-1024","ML-DSA-87")):
             r=execute(qualify(recipe(k,s)),self.row(),"run-1")
             self.assertEqual(r["kem"],k)
             self.assertEqual(r["signature_algorithm"],s)
             self.assertEqual(r["checks"],{i:True for i in CHECKS})
+
+    def test_mlkem512_explicit_capability(self):
+        from cryptography.hazmat.primitives.asymmetric import mlkem
+        if hasattr(mlkem,"MLKEM512PrivateKey"):
+            r=execute(qualify(recipe("ML-KEM-512")),self.row(),"run-1")
+            self.assertEqual(r["kem"],"ML-KEM-512")
+            self.assertEqual(r["checks"],{i:True for i in CHECKS})
+        else:
+            with self.assertRaises(UnsupportedParameterSet):
+                qualify(recipe("ML-KEM-512"))
 
     def test_ciphertext_alteration_blocks_acceptance(self):
         r=execute(qualify(recipe()),self.row("altered_ciphertext"),"run-1")
