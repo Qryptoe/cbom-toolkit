@@ -13,7 +13,7 @@ EXTENSIONS = {".py", ".js", ".ts", ".java", ".go", ".c", ".h", ".cpp", ".cs",
               ".json", ".yaml", ".yml", ".toml", ".conf", ".txt"}
 SKIP_DIRS = {".git", ".venv", "node_modules", "__pycache__", "vendor", "build", "dist"}
 
-def inventory(root):
+def inventory(root, extensions=EXTENSIONS):
     if root.is_symlink() or not root.is_dir():
         raise ValueError("Expected a non-symlink local directory")
     paths, skipped = [], []
@@ -30,7 +30,7 @@ def inventory(root):
         for name in sorted(names):
             p = current / name
             rel = p.relative_to(root).as_posix()
-            if name.startswith(".") or p.suffix.lower() not in EXTENSIONS:
+            if name.startswith(".") or p.suffix.lower() not in extensions:
                 skipped.append((rel, "file_type_excluded"))
                 continue
             info = p.lstat()

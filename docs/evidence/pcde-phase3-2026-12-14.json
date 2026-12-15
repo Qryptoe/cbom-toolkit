@@ -1,0 +1,547 @@
+{
+  "trials": [
+    {
+      "trial": 1,
+      "phase": "cold",
+      "changed": 0,
+      "observations": 600,
+      "modes": {
+        "adaptive": {
+          "seconds": 0.3783655039999978,
+          "cache": {
+            "load_status": "new",
+            "save_status": "saved",
+            "hits": 0,
+            "misses": 600,
+            "removed_entries": 0,
+            "detector_file_evaluations": 600,
+            "workers_requested": 2,
+            "parallel_batches": 9,
+            "serial_batches": 1,
+            "pool_started": true,
+            "rule_fingerprint": "87b6295b7cd6fc9cfc9758150f72fee56e172541f0d395db75605e1b281778ae"
+          },
+          "correct": true
+        },
+        "serial_incremental": {
+          "seconds": 0.5426454920000019,
+          "cache": {
+            "load_status": "new",
+            "save_status": "saved",
+            "hits": 0,
+            "misses": 600,
+            "removed_entries": 0,
+            "detector_file_evaluations": 600,
+            "workers_requested": 1,
+            "parallel_batches": 0,
+            "serial_batches": 10,
+            "pool_started": false,
+            "rule_fingerprint": "87b6295b7cd6fc9cfc9758150f72fee56e172541f0d395db75605e1b281778ae"
+          },
+          "correct": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "trial": 1,
+      "phase": "warm",
+      "changed": 0,
+      "observations": 600,
+      "modes": {
+        "adaptive": {
+          "seconds": 0.04136040999999935,
+          "cache": {
+            "load_status": "loaded",
+            "save_status": "saved",
+            "hits": 600,
+            "misses": 0,
+            "removed_entries": 0,
+            "detector_file_evaluations": 0,
+            "workers_requested": 2,
+            "parallel_batches": 0,
+            "serial_batches": 0,
+            "pool_started": false,
+            "rule_fingerprint": "87b6295b7cd6fc9cfc9758150f72fee56e172541f0d395db75605e1b281778ae"
+          },
+          "correct": true
+        },
+        "serial_incremental": {
+          "seconds": 0.04038072200000187,
+          "cache": {
+            "load_status": "loaded",
+            "save_status": "saved",
+            "hits": 600,
+            "misses": 0,
+            "removed_entries": 0,
+            "detector_file_evaluations": 0,
+            "workers_requested": 1,
+            "parallel_batches": 0,
+            "serial_batches": 0,
+            "pool_started": false,
+            "rule_fingerprint": "87b6295b7cd6fc9cfc9758150f72fee56e172541f0d395db75605e1b281778ae"
+          },
+          "correct": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "trial": 1,
+      "phase": "delta_1pct",
+      "changed": 6,
+      "observations": 606,
+      "modes": {
+        "adaptive": {
+          "seconds": 0.04699839099999892,
+          "cache": {
+            "load_status": "loaded",
+            "save_status": "saved",
+            "hits": 594,
+            "misses": 6,
+            "removed_entries": 0,
+            "detector_file_evaluations": 6,
+            "workers_requested": 2,
+            "parallel_batches": 0,
+            "serial_batches": 1,
+            "pool_started": false,
+            "rule_fingerprint": "87b6295b7cd6fc9cfc9758150f72fee56e172541f0d395db75605e1b281778ae"
+          },
+          "correct": true
+        },
+        "serial_incremental": {
+          "seconds": 0.044573180999996964,
+          "cache": {
+            "load_status": "loaded",
+            "save_status": "saved",
+            "hits": 594,
+            "misses": 6,
+            "removed_entries": 0,
+            "detector_file_evaluations": 6,
+            "workers_requested": 1,
+            "parallel_batches": 0,
+            "serial_batches": 1,
+            "pool_started": false,
+            "rule_fingerprint": "87b6295b7cd6fc9cfc9758150f72fee56e172541f0d395db75605e1b281778ae"
+          },
+          "correct": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "trial": 1,
+      "phase": "delta_20pct",
+      "changed": 120,
+      "observations": 726,
+      "modes": {
+        "adaptive": {
+          "seconds": 0.11239893600000173,
+          "cache": {
+            "load_status": "loaded",
+            "save_status": "saved",
+            "hits": 480,
+            "misses": 120,
+            "removed_entries": 0,
+            "detector_file_evaluations": 120,
+            "workers_requested": 2,
+            "parallel_batches": 2,
+            "serial_batches": 0,
+            "pool_started": true,
+            "rule_fingerprint": "87b6295b7cd6fc9cfc9758150f72fee56e172541f0d395db75605e1b281778ae"
+          },
+          "correct": true
+        },
+        "serial_incremental": {
+          "seconds": 0.14075300000000013,
+          "cache": {
+            "load_status": "loaded",
+            "save_status": "saved",
+            "hits": 480,
+            "misses": 120,
+            "removed_entries": 0,
+            "detector_file_evaluations": 120,
+            "workers_requested": 1,
+            "parallel_batches": 0,
+            "serial_batches": 2,
+            "pool_started": false,
+            "rule_fingerprint": "87b6295b7cd6fc9cfc9758150f72fee56e172541f0d395db75605e1b281778ae"
+          },
+          "correct": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "trial": 2,
+      "phase": "cold",
+      "changed": 0,
+      "observations": 600,
+      "modes": {
+        "serial_incremental": {
+          "seconds": 0.5320626530000006,
+          "cache": {
+            "load_status": "new",
+            "save_status": "saved",
+            "hits": 0,
+            "misses": 600,
+            "removed_entries": 0,
+            "detector_file_evaluations": 600,
+            "workers_requested": 1,
+            "parallel_batches": 0,
+            "serial_batches": 10,
+            "pool_started": false,
+            "rule_fingerprint": "87b6295b7cd6fc9cfc9758150f72fee56e172541f0d395db75605e1b281778ae"
+          },
+          "correct": true
+        },
+        "adaptive": {
+          "seconds": 0.37126526899999845,
+          "cache": {
+            "load_status": "new",
+            "save_status": "saved",
+            "hits": 0,
+            "misses": 600,
+            "removed_entries": 0,
+            "detector_file_evaluations": 600,
+            "workers_requested": 2,
+            "parallel_batches": 9,
+            "serial_batches": 1,
+            "pool_started": true,
+            "rule_fingerprint": "87b6295b7cd6fc9cfc9758150f72fee56e172541f0d395db75605e1b281778ae"
+          },
+          "correct": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "trial": 2,
+      "phase": "warm",
+      "changed": 0,
+      "observations": 600,
+      "modes": {
+        "serial_incremental": {
+          "seconds": 0.061123930999997356,
+          "cache": {
+            "load_status": "loaded",
+            "save_status": "saved",
+            "hits": 600,
+            "misses": 0,
+            "removed_entries": 0,
+            "detector_file_evaluations": 0,
+            "workers_requested": 1,
+            "parallel_batches": 0,
+            "serial_batches": 0,
+            "pool_started": false,
+            "rule_fingerprint": "87b6295b7cd6fc9cfc9758150f72fee56e172541f0d395db75605e1b281778ae"
+          },
+          "correct": true
+        },
+        "adaptive": {
+          "seconds": 0.040566294999997865,
+          "cache": {
+            "load_status": "loaded",
+            "save_status": "saved",
+            "hits": 600,
+            "misses": 0,
+            "removed_entries": 0,
+            "detector_file_evaluations": 0,
+            "workers_requested": 2,
+            "parallel_batches": 0,
+            "serial_batches": 0,
+            "pool_started": false,
+            "rule_fingerprint": "87b6295b7cd6fc9cfc9758150f72fee56e172541f0d395db75605e1b281778ae"
+          },
+          "correct": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "trial": 2,
+      "phase": "delta_1pct",
+      "changed": 6,
+      "observations": 606,
+      "modes": {
+        "serial_incremental": {
+          "seconds": 0.044761185999995234,
+          "cache": {
+            "load_status": "loaded",
+            "save_status": "saved",
+            "hits": 594,
+            "misses": 6,
+            "removed_entries": 0,
+            "detector_file_evaluations": 6,
+            "workers_requested": 1,
+            "parallel_batches": 0,
+            "serial_batches": 1,
+            "pool_started": false,
+            "rule_fingerprint": "87b6295b7cd6fc9cfc9758150f72fee56e172541f0d395db75605e1b281778ae"
+          },
+          "correct": true
+        },
+        "adaptive": {
+          "seconds": 0.04500136800000121,
+          "cache": {
+            "load_status": "loaded",
+            "save_status": "saved",
+            "hits": 594,
+            "misses": 6,
+            "removed_entries": 0,
+            "detector_file_evaluations": 6,
+            "workers_requested": 2,
+            "parallel_batches": 0,
+            "serial_batches": 1,
+            "pool_started": false,
+            "rule_fingerprint": "87b6295b7cd6fc9cfc9758150f72fee56e172541f0d395db75605e1b281778ae"
+          },
+          "correct": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "trial": 2,
+      "phase": "delta_20pct",
+      "changed": 120,
+      "observations": 726,
+      "modes": {
+        "serial_incremental": {
+          "seconds": 0.14114846799999725,
+          "cache": {
+            "load_status": "loaded",
+            "save_status": "saved",
+            "hits": 480,
+            "misses": 120,
+            "removed_entries": 0,
+            "detector_file_evaluations": 120,
+            "workers_requested": 1,
+            "parallel_batches": 0,
+            "serial_batches": 2,
+            "pool_started": false,
+            "rule_fingerprint": "87b6295b7cd6fc9cfc9758150f72fee56e172541f0d395db75605e1b281778ae"
+          },
+          "correct": true
+        },
+        "adaptive": {
+          "seconds": 0.10672192299999494,
+          "cache": {
+            "load_status": "loaded",
+            "save_status": "saved",
+            "hits": 480,
+            "misses": 120,
+            "removed_entries": 0,
+            "detector_file_evaluations": 120,
+            "workers_requested": 2,
+            "parallel_batches": 2,
+            "serial_batches": 0,
+            "pool_started": true,
+            "rule_fingerprint": "87b6295b7cd6fc9cfc9758150f72fee56e172541f0d395db75605e1b281778ae"
+          },
+          "correct": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "trial": 3,
+      "phase": "cold",
+      "changed": 0,
+      "observations": 600,
+      "modes": {
+        "adaptive": {
+          "seconds": 0.33972586800000215,
+          "cache": {
+            "load_status": "new",
+            "save_status": "saved",
+            "hits": 0,
+            "misses": 600,
+            "removed_entries": 0,
+            "detector_file_evaluations": 600,
+            "workers_requested": 2,
+            "parallel_batches": 9,
+            "serial_batches": 1,
+            "pool_started": true,
+            "rule_fingerprint": "87b6295b7cd6fc9cfc9758150f72fee56e172541f0d395db75605e1b281778ae"
+          },
+          "correct": true
+        },
+        "serial_incremental": {
+          "seconds": 0.5419629689999965,
+          "cache": {
+            "load_status": "new",
+            "save_status": "saved",
+            "hits": 0,
+            "misses": 600,
+            "removed_entries": 0,
+            "detector_file_evaluations": 600,
+            "workers_requested": 1,
+            "parallel_batches": 0,
+            "serial_batches": 10,
+            "pool_started": false,
+            "rule_fingerprint": "87b6295b7cd6fc9cfc9758150f72fee56e172541f0d395db75605e1b281778ae"
+          },
+          "correct": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "trial": 3,
+      "phase": "warm",
+      "changed": 0,
+      "observations": 600,
+      "modes": {
+        "adaptive": {
+          "seconds": 0.04041880700000178,
+          "cache": {
+            "load_status": "loaded",
+            "save_status": "saved",
+            "hits": 600,
+            "misses": 0,
+            "removed_entries": 0,
+            "detector_file_evaluations": 0,
+            "workers_requested": 2,
+            "parallel_batches": 0,
+            "serial_batches": 0,
+            "pool_started": false,
+            "rule_fingerprint": "87b6295b7cd6fc9cfc9758150f72fee56e172541f0d395db75605e1b281778ae"
+          },
+          "correct": true
+        },
+        "serial_incremental": {
+          "seconds": 0.040103618000003394,
+          "cache": {
+            "load_status": "loaded",
+            "save_status": "saved",
+            "hits": 600,
+            "misses": 0,
+            "removed_entries": 0,
+            "detector_file_evaluations": 0,
+            "workers_requested": 1,
+            "parallel_batches": 0,
+            "serial_batches": 0,
+            "pool_started": false,
+            "rule_fingerprint": "87b6295b7cd6fc9cfc9758150f72fee56e172541f0d395db75605e1b281778ae"
+          },
+          "correct": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "trial": 3,
+      "phase": "delta_1pct",
+      "changed": 6,
+      "observations": 606,
+      "modes": {
+        "adaptive": {
+          "seconds": 0.04509891099999663,
+          "cache": {
+            "load_status": "loaded",
+            "save_status": "saved",
+            "hits": 594,
+            "misses": 6,
+            "removed_entries": 0,
+            "detector_file_evaluations": 6,
+            "workers_requested": 2,
+            "parallel_batches": 0,
+            "serial_batches": 1,
+            "pool_started": false,
+            "rule_fingerprint": "87b6295b7cd6fc9cfc9758150f72fee56e172541f0d395db75605e1b281778ae"
+          },
+          "correct": true
+        },
+        "serial_incremental": {
+          "seconds": 0.04378051899999491,
+          "cache": {
+            "load_status": "loaded",
+            "save_status": "saved",
+            "hits": 594,
+            "misses": 6,
+            "removed_entries": 0,
+            "detector_file_evaluations": 6,
+            "workers_requested": 1,
+            "parallel_batches": 0,
+            "serial_batches": 1,
+            "pool_started": false,
+            "rule_fingerprint": "87b6295b7cd6fc9cfc9758150f72fee56e172541f0d395db75605e1b281778ae"
+          },
+          "correct": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "trial": 3,
+      "phase": "delta_20pct",
+      "changed": 120,
+      "observations": 726,
+      "modes": {
+        "adaptive": {
+          "seconds": 0.09840679799999918,
+          "cache": {
+            "load_status": "loaded",
+            "save_status": "saved",
+            "hits": 480,
+            "misses": 120,
+            "removed_entries": 0,
+            "detector_file_evaluations": 120,
+            "workers_requested": 2,
+            "parallel_batches": 2,
+            "serial_batches": 0,
+            "pool_started": true,
+            "rule_fingerprint": "87b6295b7cd6fc9cfc9758150f72fee56e172541f0d395db75605e1b281778ae"
+          },
+          "correct": true
+        },
+        "serial_incremental": {
+          "seconds": 0.14024801099999706,
+          "cache": {
+            "load_status": "loaded",
+            "save_status": "saved",
+            "hits": 480,
+            "misses": 120,
+            "removed_entries": 0,
+            "detector_file_evaluations": 120,
+            "workers_requested": 1,
+            "parallel_batches": 0,
+            "serial_batches": 2,
+            "pool_started": false,
+            "rule_fingerprint": "87b6295b7cd6fc9cfc9758150f72fee56e172541f0d395db75605e1b281778ae"
+          },
+          "correct": true
+        }
+      },
+      "passed": true
+    }
+  ],
+  "median_seconds": {
+    "cold": {
+      "adaptive": 0.37126526899999845,
+      "serial_incremental": 0.5419629689999965
+    },
+    "warm": {
+      "adaptive": 0.040566294999997865,
+      "serial_incremental": 0.04038072200000187
+    },
+    "delta_1pct": {
+      "adaptive": 0.04509891099999663,
+      "serial_incremental": 0.044573180999996964
+    },
+    "delta_20pct": {
+      "adaptive": 0.10672192299999494,
+      "serial_incremental": 0.14075300000000013
+    }
+  },
+  "passed": true,
+  "limitations": "Synthetic stable local corpus; in-process wall time. No enterprise, adversarial or real-world detection claims.",
+  "provenance": {
+    "commit": "f8684b1bd357dbee1a3cba617491f0a156c59893",
+    "workflow_run": 49464789879,
+    "job_id": 152270467964,
+    "regression_run": 49464789734,
+    "source": "Successful CI job emitted JSON"
+  }
+}

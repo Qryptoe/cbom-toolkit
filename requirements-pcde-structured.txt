@@ -1,0 +1,2 @@
+# Optional structured research parser; separate from frozen CBOM requirements.
+cryptography==51.0.1
