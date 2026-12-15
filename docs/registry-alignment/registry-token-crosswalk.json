@@ -1,0 +1,350 @@
+{
+  "format": "qryptoe-pcde-registry-crosswalk-proposal/0.1",
+  "date": "2026-12-15",
+  "source_commit": "b028180fd514a1fd22f650443a6c3c97a524f149",
+  "registry": {
+    "release": "1.7.2",
+    "path": "schema/cryptography-defs.json",
+    "git_blob_sha1": "5e0d204800b1c48e68238b33a887733b6a140705",
+    "lastUpdated": "2026-02-24T00:00:00Z",
+    "url": "https://github.com/CycloneDX/specification/blob/1.7.2/schema/cryptography-defs.json",
+    "schema_blob_sha1": "e1781505723ce0c706291f146d24546d1cb6a02e"
+  },
+  "status": "review_proposal_not_implemented",
+  "rows": [
+    {
+      "detector": "rsa",
+      "label": "RSA",
+      "candidate_registry_family": null,
+      "candidate_variant": null,
+      "candidate_primitive": null,
+      "status": "ambiguous_family",
+      "note": "Generic RSA does not identify a signature or encryption scheme.",
+      "parameter_set_identifier": null,
+      "registry_patterns": []
+    },
+    {
+      "detector": "rsa",
+      "label": "RSA-PSS",
+      "candidate_registry_family": "RSASSA-PSS",
+      "candidate_variant": "RSA-PSS",
+      "candidate_primitive": "signature",
+      "status": "named_variant",
+      "note": "No hash, mask generation function, salt length or key length inferred.",
+      "parameter_set_identifier": null,
+      "registry_patterns": [
+        {
+          "pattern": "RSA-PSS[-{hashAlgorithm}][-{maskGenAlgorithm}][-{saltLength}][-{keyLength}]",
+          "primitive": "signature"
+        }
+      ]
+    },
+    {
+      "detector": "elliptic_curve",
+      "label": "ECDSA",
+      "candidate_registry_family": "ECDSA",
+      "candidate_variant": "ECDSA",
+      "candidate_primitive": "signature",
+      "status": "named_variant",
+      "note": "No curve or hash inferred.",
+      "parameter_set_identifier": null,
+      "registry_patterns": [
+        {
+          "pattern": "ECDSA[-{ellipticCurve}][-{hashAlgorithm}]",
+          "primitive": "signature"
+        }
+      ]
+    },
+    {
+      "detector": "elliptic_curve",
+      "label": "ECDH",
+      "candidate_registry_family": "ECDH",
+      "candidate_variant": "ECDH",
+      "candidate_primitive": "key-agree",
+      "status": "named_variant",
+      "note": "No curve or ephemeral/static configuration inferred.",
+      "parameter_set_identifier": null,
+      "registry_patterns": [
+        {
+          "pattern": "ECDH[E][-{ellipticCurve}]",
+          "primitive": "key-agree"
+        },
+        {
+          "pattern": "x25519|x448",
+          "primitive": "key-agree"
+        }
+      ]
+    },
+    {
+      "detector": "curve25519",
+      "label": "Ed25519",
+      "candidate_registry_family": "EdDSA",
+      "candidate_variant": "Ed25519",
+      "candidate_primitive": "signature",
+      "status": "named_variant",
+      "note": "No operational use or implementation assurance inferred.",
+      "parameter_set_identifier": null,
+      "registry_patterns": [
+        {
+          "pattern": "Ed(25519|448)[(ph|ctx)]",
+          "primitive": "signature"
+        }
+      ]
+    },
+    {
+      "detector": "curve25519",
+      "label": "X25519",
+      "candidate_registry_family": "ECDH",
+      "candidate_variant": "x25519",
+      "candidate_primitive": "key-agree",
+      "status": "named_variant",
+      "note": "Canonical registry variant spelling is lowercase.",
+      "parameter_set_identifier": null,
+      "registry_patterns": [
+        {
+          "pattern": "ECDH[E][-{ellipticCurve}]",
+          "primitive": "key-agree"
+        },
+        {
+          "pattern": "x25519|x448",
+          "primitive": "key-agree"
+        }
+      ]
+    },
+    {
+      "detector": "block_cipher",
+      "label": "AES",
+      "candidate_registry_family": "AES",
+      "candidate_variant": null,
+      "candidate_primitive": null,
+      "status": "family_only",
+      "note": "Registry has multiple primitives for AES constructions; mode, strength and primitive not selected from this token.",
+      "parameter_set_identifier": null,
+      "registry_patterns": [
+        {
+          "pattern": "AES[-(128|192|256)][-(ECB|CBC|CFB(1|8|64|128)|OFB|CTR|XTS|CTS)][-{padding}][-{ivlen}]",
+          "primitive": "block-cipher"
+        },
+        {
+          "pattern": "AES[-(128|192|256)][-(GCM|CCM)][-{tagLength}][-{ivLength}]",
+          "primitive": "ae"
+        },
+        {
+          "pattern": "AES[-(128|192|256)]-GCM-SIV[-{tagLength}][-{ivLength}]",
+          "primitive": "ae"
+        },
+        {
+          "pattern": "AES[-(128|192|256)]-OCB[-{tagLength}]",
+          "primitive": "ae"
+        },
+        {
+          "pattern": "AES[-(128|192|256)]-CTR-HMAC-SHA1[-96]",
+          "primitive": "ae"
+        },
+        {
+          "pattern": "AES[-(128|192|256)]-SIV",
+          "primitive": "ae"
+        },
+        {
+          "pattern": "AES[-(128|192|256)][-(KW|KWP)]",
+          "primitive": "key-wrap"
+        },
+        {
+          "pattern": "AES[-(128|192|256)]-Wrap[-PKCS7]",
+          "primitive": "key-wrap"
+        },
+        {
+          "pattern": "AES[-(128|192|256)][-(GMAC|CMAC)]",
+          "primitive": "mac"
+        },
+        {
+          "pattern": "AES-CMAC-PRF-128",
+          "primitive": "mac"
+        },
+        {
+          "pattern": "AES[-(128|192|256)][-(XCBC_MAC[_96])]",
+          "primitive": "mac"
+        }
+      ]
+    },
+    {
+      "detector": "block_cipher",
+      "label": "3DES",
+      "candidate_registry_family": "3DES",
+      "candidate_variant": "3DES",
+      "candidate_primitive": "block-cipher",
+      "status": "named_variant",
+      "note": "No key length, mode or deployment inferred.",
+      "parameter_set_identifier": null,
+      "registry_patterns": [
+        {
+          "pattern": "3DES[-{keyLength}][-{mode}]",
+          "primitive": "block-cipher"
+        }
+      ]
+    },
+    {
+      "detector": "hash",
+      "label": "SHA-256",
+      "candidate_registry_family": "SHA-2",
+      "candidate_variant": "SHA-256",
+      "candidate_primitive": "hash",
+      "status": "named_variant",
+      "note": "SHA-256 is a variant, not a registry family.",
+      "parameter_set_identifier": null,
+      "registry_patterns": [
+        {
+          "pattern": "SHA-(224|256|384|512|512/224|512/256)",
+          "primitive": "hash"
+        }
+      ]
+    },
+    {
+      "detector": "hash",
+      "label": "MD5",
+      "candidate_registry_family": "MD5",
+      "candidate_variant": "MD5",
+      "candidate_primitive": "hash",
+      "status": "named_variant",
+      "note": "Identifier only; security and use require separate assessment.",
+      "parameter_set_identifier": null,
+      "registry_patterns": [
+        {
+          "pattern": "MD5",
+          "primitive": "hash"
+        }
+      ]
+    },
+    {
+      "detector": "ml_kem",
+      "label": "ML-KEM",
+      "candidate_registry_family": "ML-KEM",
+      "candidate_variant": null,
+      "candidate_primitive": "kem",
+      "status": "family_only",
+      "note": "No parameter set, OID or category inferred.",
+      "parameter_set_identifier": null,
+      "registry_patterns": [
+        {
+          "pattern": "ML-KEM-(512|768|1024)",
+          "primitive": "kem"
+        }
+      ]
+    },
+    {
+      "detector": "ml_kem",
+      "label": "ML-KEM-768",
+      "candidate_registry_family": "ML-KEM",
+      "candidate_variant": "ML-KEM-768",
+      "candidate_primitive": "kem",
+      "status": "named_variant",
+      "note": "Explicit parameter-set token; parameter identifier 768 is candidate metadata, not deployment evidence.",
+      "parameter_set_identifier": "768",
+      "registry_patterns": [
+        {
+          "pattern": "ML-KEM-(512|768|1024)",
+          "primitive": "kem"
+        }
+      ]
+    },
+    {
+      "detector": "ml_dsa",
+      "label": "ML-DSA",
+      "candidate_registry_family": "ML-DSA",
+      "candidate_variant": null,
+      "candidate_primitive": "signature",
+      "status": "family_only",
+      "note": "No parameter set, OID or category inferred.",
+      "parameter_set_identifier": null,
+      "registry_patterns": [
+        {
+          "pattern": "ML-DSA-(44|65|87)",
+          "primitive": "signature"
+        },
+        {
+          "pattern": "HashML-DSA-(44|65|87)[-{hashAlgorithm}]",
+          "primitive": "signature"
+        }
+      ]
+    },
+    {
+      "detector": "ml_dsa",
+      "label": "ML-DSA-65",
+      "candidate_registry_family": "ML-DSA",
+      "candidate_variant": "ML-DSA-65",
+      "candidate_primitive": "signature",
+      "status": "named_variant",
+      "note": "Explicit parameter-set token; parameter identifier 65 is candidate metadata, not deployment evidence.",
+      "parameter_set_identifier": "65",
+      "registry_patterns": [
+        {
+          "pattern": "ML-DSA-(44|65|87)",
+          "primitive": "signature"
+        },
+        {
+          "pattern": "HashML-DSA-(44|65|87)[-{hashAlgorithm}]",
+          "primitive": "signature"
+        }
+      ]
+    },
+    {
+      "detector": "hash_signature",
+      "label": "SLH-DSA",
+      "candidate_registry_family": "SLH-DSA",
+      "candidate_variant": null,
+      "candidate_primitive": "signature",
+      "status": "family_only",
+      "note": "No SHA2/SHAKE or parameter set inferred.",
+      "parameter_set_identifier": null,
+      "registry_patterns": [
+        {
+          "pattern": "SLH-DSA-(SHA2|SHAKE)-(128s|128f|192s|192f|256s|256f)",
+          "primitive": "signature"
+        },
+        {
+          "pattern": "HashSLH-DSA-(SHA2|SHAKE)-(128s|128f|192s|192f|256s|256f)[-{hashAlgorithm}]",
+          "primitive": "signature"
+        }
+      ]
+    },
+    {
+      "detector": "protocol",
+      "label": "TLS",
+      "candidate_registry_family": null,
+      "candidate_variant": null,
+      "candidate_primitive": null,
+      "status": "non_algorithm",
+      "note": "Protocol classification; no algorithm family inferred.",
+      "parameter_set_identifier": null,
+      "registry_patterns": []
+    },
+    {
+      "detector": "protocol",
+      "label": "SSH",
+      "candidate_registry_family": null,
+      "candidate_variant": null,
+      "candidate_primitive": null,
+      "status": "non_algorithm",
+      "note": "Protocol classification; no algorithm family inferred.",
+      "parameter_set_identifier": null,
+      "registry_patterns": []
+    },
+    {
+      "detector": "certificate",
+      "label": "X.509",
+      "candidate_registry_family": null,
+      "candidate_variant": null,
+      "candidate_primitive": null,
+      "status": "non_algorithm",
+      "note": "Certificate reference only; not a parsed certificate.",
+      "parameter_set_identifier": null,
+      "registry_patterns": []
+    }
+  ],
+  "limitations": [
+    "Candidate name matches, not verified operational use.",
+    "All nonnull family candidates checked against pinned schema enum and registry rows; variant patterns manually interpreted, not a general registry grammar validator.",
+    "No new risk classification, parameter inference, dependency, OID or security category claims.",
+    "CycloneDX 2.0 compatibility not verified."
+  ]
+}

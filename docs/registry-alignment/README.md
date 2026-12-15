@@ -1,0 +1,47 @@
+# Registry alignment — PCDE review proposal
+
+Status: draft source audit, no implementation changes. Motivated by Steve Springett's recommendation to use the CycloneDX Cryptography Registry structure. Target source: `b028180fd514a1fd22f650443a6c3c97a524f149`. Use the pinned CycloneDX 1.7.2 registry, blob `5e0d204800b1c48e68238b33a887733b6a140705`, lastUpdated 2026-02-24T00:00:00Z; locally pinned schema enum blob `e1781505723ce0c706291f146d24546d1cb6a02e`. [Registry](https://cyclonedx.org/registry/cryptography/) · [Pinned registry](https://github.com/CycloneDX/specification/blob/1.7.2/schema/cryptography-defs.json).
+
+## Scope
+
+The shared CryptoScan fixture draft already uses registry-backed names, family, primitive and parameter sets for six ML-KEM and ML-DSA variants. PCDE currently emits token labels with a source-reference suffix and omits structured algorithm family metadata deliberately. Neither is complete registry conformance. Preserve the raw evidence/status independently of any standardized identifier. Do not change the current strict consumer classification or synthesize operational usage.
+
+## Proposed token crosswalk
+
+| Detector label | Candidate family | Candidate variant | Status |
+| --- | --- | --- | --- |
+| RSA | — | — | ambiguous_family |
+| RSA-PSS | RSASSA-PSS | RSA-PSS | named_variant |
+| ECDSA | ECDSA | ECDSA | named_variant |
+| ECDH | ECDH | ECDH | named_variant |
+| Ed25519 | EdDSA | Ed25519 | named_variant |
+| X25519 | ECDH | x25519 | named_variant |
+| AES | AES | — | family_only |
+| 3DES | 3DES | 3DES | named_variant |
+| SHA-256 | SHA-2 | SHA-256 | named_variant |
+| MD5 | MD5 | MD5 | named_variant |
+| ML-KEM | ML-KEM | — | family_only |
+| ML-KEM-768 | ML-KEM | ML-KEM-768 | named_variant |
+| ML-DSA | ML-DSA | — | family_only |
+| ML-DSA-65 | ML-DSA | ML-DSA-65 | named_variant |
+| SLH-DSA | SLH-DSA | — | family_only |
+| TLS | — | — | non_algorithm |
+| SSH | — | — | non_algorithm |
+| X.509 | — | — | non_algorithm |
+
+The machine-readable [crosswalk](registry-token-crosswalk.json) records exact source patterns, scope limits and candidate primitive. Every non-null family is present in the pinned schema enum; the variant pattern interpretations need review and executable fixtures. Generic RSA is ambiguous because the registry differentiates signature and encryption schemes. Do not emit RSA as a 1.7 algorithmFamily. AES alone does not establish a particular construction or primitive; family-only PQC must remain unknown at parameter/category level. X25519 spelling differs from the registry's lowercase variant; raw observations must survive unchanged.
+
+## Proposed implementation sequence
+
+1. Establish a registry identity layer separate from token discovery, evidence status and migration classification. Preserve original label, provenance, and explicit ambiguity.
+2. Implement only reviewed finite mapping rows; do not interpret the entire registry pattern notation as raw regex. Distinguish family-only reference, named variant and ambiguous reference.
+3. Add versioned opt-in export mapping; preserve stable observation IDs and evidence binding. Test effects on downstream review IDs, generation hashes and signed approval bindings; old approvals must not silently authorize changed content.
+4. For CBOM 1.7 validate exact variant/family/primitive semantics separately from local JSON Schema and pinned official CLI. For 1.6 preserve only representable supported fields and disclose loss of algorithmFamily. Never promote lexical candidate to verified deployment, assign missing category, or infer edges.
+5. Review the strict consumer: SHA-2, MD5 and 3DES are not currently classified by its symmetric/hash allowlist; evaluate separately, rather than automatically changing exposure results. Require conflict handling and negative tests. No broad registry coverage or 2.0 compatibility claims.
+6. Coordinate the shared fixture semantic contract with Mihir before changing producer or consumer behavior. Keep the existing six-variant draft, source evidence and licensing gates unchanged. Assess upcoming 2.0 against a released/pinned schema when available, not speculative fields.
+
+## Acceptance
+
+Every supported detector label is accounted for in the crosswalk, with explicit unknowns. Tests must demonstrate canonical family/variant recognition, no unsupported fields, raw provenance retention, no inferred operational usage or security levels, stable deterministic outputs within each version, schema/CLI and separate registry semantics checks, and regression of legacy paths. Review this draft before implementation.
+
+No scanner changes, fixture edits, schema upgrades, deployment or security approval in this branch. The PCDE authorization work remains separate. 
