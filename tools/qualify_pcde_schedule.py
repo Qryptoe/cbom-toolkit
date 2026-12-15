@@ -120,14 +120,14 @@ def check_case(label,seq,assum,capacity,rules,horizon):
                      "heuristic_days":observed,"classification":classification})
     return rows
 
-def main():
+def main(case_checker=check_case):
     horizon=8
     cap={"staff":[1]*horizon}
     # Lexical first-fit chooses flexible a before b, blocking b's narrow window.
     seq=sequence([task("a"),task("b")])
     a=assumptions({"a":estimate(3,3,3),"b":estimate(2,2,2)})
     rules={"a":({"staff":1},[(0,horizon)]),"b":({"staff":1},[(0,2)])}
-    rows=check_case("narrow_window",seq,a,cap,rules,horizon)
+    rows=case_checker("narrow_window",seq,a,cap,rules,horizon)
     require(all(r["oracle_days"]==5 and r["heuristic_days"] is None for r in rows),"known missed schedule")
     # Prioritizing b enables c to overlap a, reducing makespan from eight to five.
     seq=sequence([task("a"),task("b"),task("c",["b"])])
@@ -135,7 +135,7 @@ def main():
     cap2={"staff":[1]*horizon,"other":[1]*horizon}
     rules={"a":({"staff":1},[(0,horizon)]),"b":({"staff":1},[(0,horizon)]),
            "c":({"other":1},[(0,horizon)])}
-    suboptimal=check_case("resource_order",seq,a,cap2,rules,horizon)
+    suboptimal=case_checker("resource_order",seq,a,cap2,rules,horizon)
     require(all(r["oracle_days"]==5 and r["heuristic_days"]==8 for r in suboptimal),"known suboptimal schedule")
     rows+=suboptimal
     # Explicit gate, zero-duration milestone, completed predecessor, blackout.
@@ -144,7 +144,7 @@ def main():
                   {"milestone":{"vendor":estimate(1,2,3)}})
     cap3={"staff":[1,1,0,1,1,1,1,1]}
     rules={"milestone":({},[(0,horizon)]),"work":({"staff":1},[(0,horizon)])}
-    rows+=check_case("completed_gate_zero_blackout",seq,a,cap3,rules,horizon)
+    rows+=case_checker("completed_gate_zero_blackout",seq,a,cap3,rules,horizon)
     rng=random.Random(20261215)
     for case in range(48):
         ids=list("abcd"[:rng.choice([3,4])])
@@ -162,7 +162,7 @@ def main():
                 demand["vendor"]=1
             window=(0,horizon) if rng.random()<0.65 else (rng.randrange(3),rng.randrange(5,horizon+1))
             rules[i]=(demand,[window])
-        rows+=check_case("seeded-"+str(case),seq,a,cap,rules,horizon)
+        rows+=case_checker("seeded-"+str(case),seq,a,cap,rules,horizon)
     # Missing estimates must remain unknown rather than zero.
     seq=sequence([task("a",gate=True),task("b",["a"])])
     a=assumptions({"a":estimate(1,2,3),"b":estimate(1,2,3)})
