@@ -1,0 +1,885 @@
+{
+  "format": "qryptoe-validator-boundaries/0.1",
+  "total": 90,
+  "agreement_count": 84,
+  "labeled_count": 52,
+  "adoption_gate": "blocked",
+  "disagreements": [
+    {
+      "case": "1.6/serialNumber-2",
+      "expected": null,
+      "reference": true,
+      "candidate": false,
+      "official_cli": true,
+      "agreement": false,
+      "expected_ok": true
+    },
+    {
+      "case": "1.6/timestamp-7",
+      "expected": null,
+      "reference": false,
+      "candidate": true,
+      "official_cli": true,
+      "agreement": false,
+      "expected_ok": true
+    },
+    {
+      "case": "1.6/hash-4",
+      "expected": null,
+      "reference": true,
+      "candidate": false,
+      "official_cli": true,
+      "agreement": false,
+      "expected_ok": true
+    },
+    {
+      "case": "1.7/serialNumber-2",
+      "expected": null,
+      "reference": true,
+      "candidate": false,
+      "official_cli": true,
+      "agreement": false,
+      "expected_ok": true
+    },
+    {
+      "case": "1.7/timestamp-7",
+      "expected": null,
+      "reference": false,
+      "candidate": true,
+      "official_cli": true,
+      "agreement": false,
+      "expected_ok": true
+    },
+    {
+      "case": "1.7/hash-4",
+      "expected": null,
+      "reference": true,
+      "candidate": false,
+      "official_cli": true,
+      "agreement": false,
+      "expected_ok": true
+    }
+  ],
+  "cases": [
+    {
+      "case": "1.6/positive",
+      "expected": true,
+      "reference": true,
+      "candidate": true,
+      "official_cli": true,
+      "agreement": true,
+      "expected_ok": true
+    },
+    {
+      "case": "1.6/version-0",
+      "expected": false,
+      "reference": false,
+      "candidate": false,
+      "official_cli": false,
+      "agreement": true,
+      "expected_ok": true
+    },
+    {
+      "case": "1.6/version-1",
+      "expected": false,
+      "reference": false,
+      "candidate": false,
+      "official_cli": false,
+      "agreement": true,
+      "expected_ok": true
+    },
+    {
+      "case": "1.6/version-2",
+      "expected": null,
+      "reference": true,
+      "candidate": true,
+      "official_cli": true,
+      "agreement": true,
+      "expected_ok": true
+    },
+    {
+      "case": "1.6/version-3",
+      "expected": false,
+      "reference": false,
+      "candidate": false,
+      "official_cli": false,
+      "agreement": true,
+      "expected_ok": true
+    },
+    {
+      "case": "1.6/version-4",
+      "expected": null,
+      "reference": true,
+      "candidate": true,
+      "official_cli": true,
+      "agreement": true,
+      "expected_ok": true
+    },
+    {
+      "case": "1.6/version-5",
+      "expected": null,
+      "reference": true,
+      "candidate": true,
+      "official_cli": true,
+      "agreement": true,
+      "expected_ok": true
+    },
+    {
+      "case": "1.6/version-6",
+      "expected": null,
+      "reference": true,
+      "candidate": true,
+      "official_cli": true,
+      "agreement": true,
+      "expected_ok": true
+    },
+    {
+      "case": "1.6/version-7",
+      "expected": null,
+      "reference": true,
+      "candidate": true,
+      "official_cli": true,
+      "agreement": true,
+      "expected_ok": true
+    },
+    {
+      "case": "1.6/version-8",
+      "expected": false,
+      "reference": false,
+      "candidate": false,
+      "official_cli": false,
+      "agreement": true,
+      "expected_ok": true
+    },
+    {
+      "case": "1.6/serialNumber-0",
+      "expected": true,
+      "reference": true,
+      "candidate": true,
+      "official_cli": true,
+      "agreement": true,
+      "expected_ok": true
+    },
+    {
+      "case": "1.6/serialNumber-1",
+      "expected": null,
+      "reference": false,
+      "candidate": false,
+      "official_cli": false,
+      "agreement": true,
+      "expected_ok": true
+    },
+    {
+      "case": "1.6/serialNumber-2",
+      "expected": null,
+      "reference": true,
+      "candidate": false,
+      "official_cli": true,
+      "agreement": false,
+      "expected_ok": true
+    },
+    {
+      "case": "1.6/serialNumber-3",
+      "expected": false,
+      "reference": false,
+      "candidate": false,
+      "official_cli": false,
+      "agreement": true,
+      "expected_ok": true
+    },
+    {
+      "case": "1.6/line-0",
+      "expected": true,
+      "reference": true,
+      "candidate": true,
+      "official_cli": true,
+      "agreement": true,
+      "expected_ok": true
+    },
+    {
+      "case": "1.6/line-1",
+      "expected": false,
+      "reference": false,
+      "candidate": false,
+      "official_cli": false,
+      "agreement": true,
+      "expected_ok": true
+    },
+    {
+      "case": "1.6/line-2",
+      "expected": null,
+      "reference": true,
+      "candidate": true,
+      "official_cli": true,
+      "agreement": true,
+      "expected_ok": true
+    },
+    {
+      "case": "1.6/line-3",
+      "expected": false,
+      "reference": false,
+      "candidate": false,
+      "official_cli": false,
+      "agreement": true,
+      "expected_ok": true
+    },
+    {
+      "case": "1.6/line-4",
+      "expected": null,
+      "reference": true,
+      "candidate": true,
+      "official_cli": true,
+      "agreement": true,
+      "expected_ok": true
+    },
+    {
+      "case": "1.6/line-5",
+      "expected": null,
+      "reference": true,
+      "candidate": true,
+      "official_cli": true,
+      "agreement": true,
+      "expected_ok": true
+    },
+    {
+      "case": "1.6/line-6",
+      "expected": false,
+      "reference": false,
+      "candidate": false,
+      "official_cli": false,
+      "agreement": true,
+      "expected_ok": true
+    },
+    {
+      "case": "1.6/line-7",
+      "expected": false,
+      "reference": false,
+      "candidate": false,
+      "official_cli": false,
+      "agreement": true,
+      "expected_ok": true
+    },
+    {
+      "case": "1.6/timestamp-0",
+      "expected": true,
+      "reference": true,
+      "candidate": true,
+      "official_cli": true,
+      "agreement": true,
+      "expected_ok": true
+    },
+    {
+      "case": "1.6/timestamp-1",
+      "expected": true,
+      "reference": true,
+      "candidate": true,
+      "official_cli": true,
+      "agreement": true,
+      "expected_ok": true
+    },
+    {
+      "case": "1.6/timestamp-2",
+      "expected": false,
+      "reference": false,
+      "candidate": false,
+      "official_cli": false,
+      "agreement": true,
+      "expected_ok": true
+    },
+    {
+      "case": "1.6/timestamp-3",
+      "expected": false,
+      "reference": false,
+      "candidate": false,
+      "official_cli": false,
+      "agreement": true,
+      "expected_ok": true
+    },
+    {
+      "case": "1.6/timestamp-4",
+      "expected": false,
+      "reference": false,
+      "candidate": false,
+      "official_cli": false,
+      "agreement": true,
+      "expected_ok": true
+    },
+    {
+      "case": "1.6/timestamp-5",
+      "expected": null,
+      "reference": true,
+      "candidate": true,
+      "official_cli": true,
+      "agreement": true,
+      "expected_ok": true
+    },
+    {
+      "case": "1.6/timestamp-6",
+      "expected": true,
+      "reference": true,
+      "candidate": true,
+      "official_cli": true,
+      "agreement": true,
+      "expected_ok": true
+    },
+    {
+      "case": "1.6/timestamp-7",
+      "expected": null,
+      "reference": false,
+      "candidate": true,
+      "official_cli": true,
+      "agreement": false,
+      "expected_ok": true
+    },
+    {
+      "case": "1.6/hash-0",
+      "expected": true,
+      "reference": true,
+      "candidate": true,
+      "official_cli": true,
+      "agreement": true,
+      "expected_ok": true
+    },
+    {
+      "case": "1.6/hash-1",
+      "expected": true,
+      "reference": true,
+      "candidate": true,
+      "official_cli": true,
+      "agreement": true,
+      "expected_ok": true
+    },
+    {
+      "case": "1.6/hash-2",
+      "expected": false,
+      "reference": false,
+      "candidate": false,
+      "official_cli": false,
+      "agreement": true,
+      "expected_ok": true
+    },
+    {
+      "case": "1.6/hash-3",
+      "expected": false,
+      "reference": false,
+      "candidate": false,
+      "official_cli": false,
+      "agreement": true,
+      "expected_ok": true
+    },
+    {
+      "case": "1.6/hash-4",
+      "expected": null,
+      "reference": true,
+      "candidate": false,
+      "official_cli": true,
+      "agreement": false,
+      "expected_ok": true
+    },
+    {
+      "case": "1.6/name-0",
+      "expected": null,
+      "reference": true,
+      "candidate": true,
+      "official_cli": true,
+      "agreement": true,
+      "expected_ok": true
+    },
+    {
+      "case": "1.6/name-1",
+      "expected": null,
+      "reference": true,
+      "candidate": true,
+      "official_cli": true,
+      "agreement": true,
+      "expected_ok": true
+    },
+    {
+      "case": "1.6/name-2",
+      "expected": null,
+      "reference": true,
+      "candidate": true,
+      "official_cli": true,
+      "agreement": true,
+      "expected_ok": true
+    },
+    {
+      "case": "1.6/name-3",
+      "expected": null,
+      "reference": true,
+      "candidate": true,
+      "official_cli": true,
+      "agreement": true,
+      "expected_ok": true
+    },
+    {
+      "case": "1.6/name-4",
+      "expected": null,
+      "reference": true,
+      "candidate": true,
+      "official_cli": true,
+      "agreement": true,
+      "expected_ok": true
+    },
+    {
+      "case": "1.6/duplicate-component",
+      "expected": false,
+      "reference": false,
+      "candidate": false,
+      "official_cli": false,
+      "agreement": true,
+      "expected_ok": true
+    },
+    {
+      "case": "1.6/duplicate-occurrence",
+      "expected": null,
+      "reference": true,
+      "candidate": true,
+      "official_cli": true,
+      "agreement": true,
+      "expected_ok": true
+    },
+    {
+      "case": "1.6/unexpected-field",
+      "expected": false,
+      "reference": false,
+      "candidate": false,
+      "official_cli": false,
+      "agreement": true,
+      "expected_ok": true
+    },
+    {
+      "case": "1.6/enum-invalid",
+      "expected": false,
+      "reference": false,
+      "candidate": false,
+      "official_cli": false,
+      "agreement": true,
+      "expected_ok": true
+    },
+    {
+      "case": "1.6/null-name",
+      "expected": false,
+      "reference": false,
+      "candidate": false,
+      "official_cli": false,
+      "agreement": true,
+      "expected_ok": true
+    },
+    {
+      "case": "1.7/positive",
+      "expected": true,
+      "reference": true,
+      "candidate": true,
+      "official_cli": true,
+      "agreement": true,
+      "expected_ok": true
+    },
+    {
+      "case": "1.7/version-0",
+      "expected": false,
+      "reference": false,
+      "candidate": false,
+      "official_cli": false,
+      "agreement": true,
+      "expected_ok": true
+    },
+    {
+      "case": "1.7/version-1",
+      "expected": false,
+      "reference": false,
+      "candidate": false,
+      "official_cli": false,
+      "agreement": true,
+      "expected_ok": true
+    },
+    {
+      "case": "1.7/version-2",
+      "expected": null,
+      "reference": true,
+      "candidate": true,
+      "official_cli": true,
+      "agreement": true,
+      "expected_ok": true
+    },
+    {
+      "case": "1.7/version-3",
+      "expected": false,
+      "reference": false,
+      "candidate": false,
+      "official_cli": false,
+      "agreement": true,
+      "expected_ok": true
+    },
+    {
+      "case": "1.7/version-4",
+      "expected": null,
+      "reference": true,
+      "candidate": true,
+      "official_cli": true,
+      "agreement": true,
+      "expected_ok": true
+    },
+    {
+      "case": "1.7/version-5",
+      "expected": null,
+      "reference": true,
+      "candidate": true,
+      "official_cli": true,
+      "agreement": true,
+      "expected_ok": true
+    },
+    {
+      "case": "1.7/version-6",
+      "expected": null,
+      "reference": true,
+      "candidate": true,
+      "official_cli": true,
+      "agreement": true,
+      "expected_ok": true
+    },
+    {
+      "case": "1.7/version-7",
+      "expected": null,
+      "reference": true,
+      "candidate": true,
+      "official_cli": true,
+      "agreement": true,
+      "expected_ok": true
+    },
+    {
+      "case": "1.7/version-8",
+      "expected": false,
+      "reference": false,
+      "candidate": false,
+      "official_cli": false,
+      "agreement": true,
+      "expected_ok": true
+    },
+    {
+      "case": "1.7/serialNumber-0",
+      "expected": true,
+      "reference": true,
+      "candidate": true,
+      "official_cli": true,
+      "agreement": true,
+      "expected_ok": true
+    },
+    {
+      "case": "1.7/serialNumber-1",
+      "expected": null,
+      "reference": false,
+      "candidate": false,
+      "official_cli": false,
+      "agreement": true,
+      "expected_ok": true
+    },
+    {
+      "case": "1.7/serialNumber-2",
+      "expected": null,
+      "reference": true,
+      "candidate": false,
+      "official_cli": true,
+      "agreement": false,
+      "expected_ok": true
+    },
+    {
+      "case": "1.7/serialNumber-3",
+      "expected": false,
+      "reference": false,
+      "candidate": false,
+      "official_cli": false,
+      "agreement": true,
+      "expected_ok": true
+    },
+    {
+      "case": "1.7/line-0",
+      "expected": true,
+      "reference": true,
+      "candidate": true,
+      "official_cli": true,
+      "agreement": true,
+      "expected_ok": true
+    },
+    {
+      "case": "1.7/line-1",
+      "expected": false,
+      "reference": false,
+      "candidate": false,
+      "official_cli": false,
+      "agreement": true,
+      "expected_ok": true
+    },
+    {
+      "case": "1.7/line-2",
+      "expected": null,
+      "reference": true,
+      "candidate": true,
+      "official_cli": true,
+      "agreement": true,
+      "expected_ok": true
+    },
+    {
+      "case": "1.7/line-3",
+      "expected": false,
+      "reference": false,
+      "candidate": false,
+      "official_cli": false,
+      "agreement": true,
+      "expected_ok": true
+    },
+    {
+      "case": "1.7/line-4",
+      "expected": null,
+      "reference": true,
+      "candidate": true,
+      "official_cli": true,
+      "agreement": true,
+      "expected_ok": true
+    },
+    {
+      "case": "1.7/line-5",
+      "expected": null,
+      "reference": true,
+      "candidate": true,
+      "official_cli": true,
+      "agreement": true,
+      "expected_ok": true
+    },
+    {
+      "case": "1.7/line-6",
+      "expected": false,
+      "reference": false,
+      "candidate": false,
+      "official_cli": false,
+      "agreement": true,
+      "expected_ok": true
+    },
+    {
+      "case": "1.7/line-7",
+      "expected": false,
+      "reference": false,
+      "candidate": false,
+      "official_cli": false,
+      "agreement": true,
+      "expected_ok": true
+    },
+    {
+      "case": "1.7/timestamp-0",
+      "expected": true,
+      "reference": true,
+      "candidate": true,
+      "official_cli": true,
+      "agreement": true,
+      "expected_ok": true
+    },
+    {
+      "case": "1.7/timestamp-1",
+      "expected": true,
+      "reference": true,
+      "candidate": true,
+      "official_cli": true,
+      "agreement": true,
+      "expected_ok": true
+    },
+    {
+      "case": "1.7/timestamp-2",
+      "expected": false,
+      "reference": false,
+      "candidate": false,
+      "official_cli": false,
+      "agreement": true,
+      "expected_ok": true
+    },
+    {
+      "case": "1.7/timestamp-3",
+      "expected": false,
+      "reference": false,
+      "candidate": false,
+      "official_cli": false,
+      "agreement": true,
+      "expected_ok": true
+    },
+    {
+      "case": "1.7/timestamp-4",
+      "expected": false,
+      "reference": false,
+      "candidate": false,
+      "official_cli": false,
+      "agreement": true,
+      "expected_ok": true
+    },
+    {
+      "case": "1.7/timestamp-5",
+      "expected": null,
+      "reference": true,
+      "candidate": true,
+      "official_cli": true,
+      "agreement": true,
+      "expected_ok": true
+    },
+    {
+      "case": "1.7/timestamp-6",
+      "expected": true,
+      "reference": true,
+      "candidate": true,
+      "official_cli": true,
+      "agreement": true,
+      "expected_ok": true
+    },
+    {
+      "case": "1.7/timestamp-7",
+      "expected": null,
+      "reference": false,
+      "candidate": true,
+      "official_cli": true,
+      "agreement": false,
+      "expected_ok": true
+    },
+    {
+      "case": "1.7/hash-0",
+      "expected": true,
+      "reference": true,
+      "candidate": true,
+      "official_cli": true,
+      "agreement": true,
+      "expected_ok": true
+    },
+    {
+      "case": "1.7/hash-1",
+      "expected": true,
+      "reference": true,
+      "candidate": true,
+      "official_cli": true,
+      "agreement": true,
+      "expected_ok": true
+    },
+    {
+      "case": "1.7/hash-2",
+      "expected": false,
+      "reference": false,
+      "candidate": false,
+      "official_cli": false,
+      "agreement": true,
+      "expected_ok": true
+    },
+    {
+      "case": "1.7/hash-3",
+      "expected": false,
+      "reference": false,
+      "candidate": false,
+      "official_cli": false,
+      "agreement": true,
+      "expected_ok": true
+    },
+    {
+      "case": "1.7/hash-4",
+      "expected": null,
+      "reference": true,
+      "candidate": false,
+      "official_cli": true,
+      "agreement": false,
+      "expected_ok": true
+    },
+    {
+      "case": "1.7/name-0",
+      "expected": null,
+      "reference": true,
+      "candidate": true,
+      "official_cli": true,
+      "agreement": true,
+      "expected_ok": true
+    },
+    {
+      "case": "1.7/name-1",
+      "expected": null,
+      "reference": true,
+      "candidate": true,
+      "official_cli": true,
+      "agreement": true,
+      "expected_ok": true
+    },
+    {
+      "case": "1.7/name-2",
+      "expected": null,
+      "reference": true,
+      "candidate": true,
+      "official_cli": true,
+      "agreement": true,
+      "expected_ok": true
+    },
+    {
+      "case": "1.7/name-3",
+      "expected": null,
+      "reference": true,
+      "candidate": true,
+      "official_cli": true,
+      "agreement": true,
+      "expected_ok": true
+    },
+    {
+      "case": "1.7/name-4",
+      "expected": null,
+      "reference": true,
+      "candidate": true,
+      "official_cli": true,
+      "agreement": true,
+      "expected_ok": true
+    },
+    {
+      "case": "1.7/duplicate-component",
+      "expected": false,
+      "reference": false,
+      "candidate": false,
+      "official_cli": false,
+      "agreement": true,
+      "expected_ok": true
+    },
+    {
+      "case": "1.7/duplicate-occurrence",
+      "expected": null,
+      "reference": true,
+      "candidate": true,
+      "official_cli": true,
+      "agreement": true,
+      "expected_ok": true
+    },
+    {
+      "case": "1.7/unexpected-field",
+      "expected": false,
+      "reference": false,
+      "candidate": false,
+      "official_cli": false,
+      "agreement": true,
+      "expected_ok": true
+    },
+    {
+      "case": "1.7/enum-invalid",
+      "expected": false,
+      "reference": false,
+      "candidate": false,
+      "official_cli": false,
+      "agreement": true,
+      "expected_ok": true
+    },
+    {
+      "case": "1.7/null-name",
+      "expected": false,
+      "reference": false,
+      "candidate": false,
+      "official_cli": false,
+      "agreement": true,
+      "expected_ok": true
+    }
+  ],
+  "limitations": "Finite synthetic differential probe; unlabeled cases measure agreement, not correctness. CLI nonzero exit is recorded as rejection by its existing helper. A successful research execution is not adoption approval.",
+  "provenance": {
+    "commit": "a176f51095501839624e321566b00536b579f4cd",
+    "workflow_run": 49562878784,
+    "job": 152607112623,
+    "regression_run": 49562879031,
+    "export_run": 49562878984,
+    "structured_run": 49562878901,
+    "performance_run": 49562878779
+  }
+}

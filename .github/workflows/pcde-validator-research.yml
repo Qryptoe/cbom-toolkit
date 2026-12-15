@@ -26,6 +26,10 @@ jobs:
         run: python -m tools.benchmark_pcde_validators --cli "$RUNNER_TEMP/cyclonedx"
       - name: Expanded boundary differential probe
         run: python -m tools.check_pcde_validator_boundaries --cli "$RUNNER_TEMP/cyclonedx"
+      - name: Generated CBOM dual-engine shadow and diagnostics
+        run: |
+          python -m unittest discover -s tests -p test_pcde_validator_shadow.py -v
+          python -m tools.check_pcde_validator_shadow
       - name: Audit candidate dependency
         if: always()
         run: |

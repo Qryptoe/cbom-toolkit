@@ -157,7 +157,7 @@ def reconcile(tokens, objects, libraries, timings=None, *, optimize_tokens=True)
                         "sidecar_assembly_ns": perf_counter_ns()-inspected_at})
     return bom, sidecar
 
-def discover(root, workers=2, mode="shared", cache_path=None, *, profile=False):
+def discover(root, workers=2, mode="shared", cache_path=None, *, profile=False, validator_shadow=False):
     start = perf_counter_ns()
     if cache_path is not None and mode != "shared":
         raise ValueError("Cache requires shared mode")
@@ -177,6 +177,9 @@ def discover(root, workers=2, mode="shared", cache_path=None, *, profile=False):
     timings = {} if profile else None
     bom, evidence = reconcile(*reports, timings=timings)
     evidence["discovery_metrics"] = metrics
+    if validator_shadow:
+        from .validator_shadow import check_shadow
+        evidence["validator_shadow"] = check_shadow(bom)
     if timings is not None:
         timings["discovery_ns"] = discovered-start
         timings["total_ns"] = perf_counter_ns()-start
@@ -192,6 +195,7 @@ def main():
     p.add_argument("--mode", choices=["shared", "independent"], default="shared")
     p.add_argument('--cache', type=Path, help='Trusted private incremental cache outside input root')
     p.add_argument('--profile', action='store_true', help='Include pipeline stage timings in evidence sidecar')
+    p.add_argument('--validator-shadow', action='store_true', help='Research only: additionally require Rust validator agreement')
     a = p.parse_args()
     try:
         root = Path(a.directory).resolve(strict=True)
@@ -202,7 +206,7 @@ def main():
             raise ValueError('Cache and output paths must be distinct')
         if any(x.exists() or x.is_symlink() for x in (a.output, a.evidence_output)):
             raise ValueError('Output already exists')
-        bom, evidence = discover(a.directory, a.workers, a.mode, a.cache, profile=a.profile)
+        bom, evidence = discover(a.directory, a.workers, a.mode, a.cache, profile=a.profile, validator_shadow=a.validator_shadow)
         # Exclusive creation: never overwrite existing output files.
         if any(x.exists() or x.is_symlink() for x in (a.output, a.evidence_output)):
             raise ValueError("Output already exists")
