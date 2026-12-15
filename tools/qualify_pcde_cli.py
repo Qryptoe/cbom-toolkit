@@ -4,6 +4,8 @@ from copy import deepcopy
 from datetime import datetime, timedelta, timezone
 import hashlib
 import json
+import os
+import stat
 from pathlib import Path
 import subprocess
 import sys
@@ -26,6 +28,11 @@ def require(condition,label):
 def run(cli,root,out):
     records=[]
     paths={}
+    private_outputs=[]
+    def check_private(path):
+        if os.name == 'posix':
+            require(stat.S_IMODE(path.stat().st_mode) == 0o600, path.name + ' not owner-only')
+            private_outputs.append(path.name)
     def save(name,value):
         p=out/(name+".json")
         with p.open("x",encoding="utf-8") as f:
@@ -49,6 +56,7 @@ def run(cli,root,out):
         if expected:
             require(not p.exists(),name+" created output on rejection")
             return None
+        check_private(p)
         paths[name]=p
         return read(p)
 
@@ -69,6 +77,7 @@ def run(cli,root,out):
     command=[sys.executable,"-m","qryptoe_pcde.export",root,"--workers","1","--include-configuration",
              "--output",b,"--evidence-output",e]
     execute("export",command)
+    check_private(b); check_private(e)
     paths.update(bom=b,evidence=e)
     bom=read(b); evidence=read(e)
     require(evidence["cbom_canonical_json_sha256"]==digest(bom),"CBOM digest")
@@ -187,6 +196,7 @@ def run(cli,root,out):
             "observations":evidence["channel_observation_counts"],"review_count":review["review_count"],
             "initial_selection_cost_minor":selected["selected"]["cost_minor"],"current_selection_cost_minor":final["selected"]["cost_minor"],
             "current_selection_worst_slack_days":final["selected"]["worst_slack_days"],
+            "private_output_checks":private_outputs,
             "repeat_selection_byte_identical":True,"scope_status":final["scope_status"],
             "limitations":"Synthetic local CLI qualification only. Independent review, broader coverage and real-world pilot outstanding."}
 
@@ -197,7 +207,11 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         root=Path(tmp)/"input";out=Path(tmp)/"private-output"
         root.mkdir();out.mkdir()
-        print(json.dumps(run(a.cli.resolve(),root,out),indent=2))
+        old_umask=os.umask(0o022)
+        try:
+            print(json.dumps(run(a.cli.resolve(),root,out),indent=2))
+        finally:
+            os.umask(old_umask)
     return 0
 if __name__=="__main__":
     raise SystemExit(main())

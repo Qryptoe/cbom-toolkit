@@ -4,6 +4,7 @@ import hashlib
 import json
 import sys
 from pathlib import Path
+from .private_io import open_private_output
 from qryptoe_cbom import inspect_bom
 from qryptoe_cbom.schema import validate_bom
 from qryptoe_cbom.input import read_document
@@ -131,7 +132,7 @@ def main():
         result=build_review(read_document(a.bom),read_document(a.evidence))
         if a.output.resolve() in (a.bom.resolve(),a.evidence.resolve()) or a.output.is_symlink():
             raise ValueError("Output must be distinct and not a symlink")
-        with a.output.open("x",encoding="utf-8") as f:
+        with open_private_output(a.output) as f:
             json.dump(result,f,indent=2,sort_keys=True,allow_nan=False)
             f.write("\n")
     except (ValueError,OSError,TypeError,KeyError,RecursionError) as exc:

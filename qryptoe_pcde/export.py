@@ -5,6 +5,7 @@ import json
 import sys
 from time import perf_counter_ns
 from pathlib import Path
+from .private_io import open_private_output
 from qryptoe_cbom.schema import validate_bom
 from qryptoe_cbom import inspect_bom
 from .engine import scan, MAX_FINDINGS
@@ -224,7 +225,7 @@ def main():
         created = []
         try:
             for path, value in ((a.output, bom), (a.evidence_output, evidence)):
-                with path.open("x", encoding="utf-8") as f:
+                with open_private_output(path) as f:
                     created.append(path)
                     json.dump(value, f, indent=2, sort_keys=True, allow_nan=False)
                     f.write("\n")

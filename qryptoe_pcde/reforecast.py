@@ -4,6 +4,7 @@ import json
 import sys
 from copy import deepcopy
 from pathlib import Path
+from .private_io import open_private_output
 from qryptoe_cbom import inspect_bom
 from qryptoe_cbom.input import read_document
 from qryptoe_cbom.planning import sequence_plan
@@ -154,7 +155,7 @@ def main():
         if a.output.is_symlink() or a.output.resolve() in {x.resolve() for x in paths}:
             raise ValueError("Output must be distinct")
         result=reforecast(*(read_document(x) for x in paths))
-        with a.output.open("x",encoding="utf-8") as f:
+        with open_private_output(a.output) as f:
             json.dump(result,f,indent=2,sort_keys=True,allow_nan=False)
             f.write("\n")
     except (ValueError,OSError,TypeError,KeyError,RecursionError) as exc:

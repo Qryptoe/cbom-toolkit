@@ -5,6 +5,7 @@ import sys
 from copy import deepcopy
 from datetime import timedelta
 from pathlib import Path
+from .private_io import open_private_output
 from qryptoe_cbom.input import read_document
 from qryptoe_cbom.forecast import SCENARIOS, _date
 from .current_recovery import recover_current
@@ -110,7 +111,7 @@ def main():
         if a.output.is_symlink() or a.output.resolve() in {x.resolve() for x in inputs}:
             raise ValueError("Output must be distinct")
         result=select_current(*(read_document(x) for x in paths),previous=read_document(a.previous) if a.previous else None)
-        with a.output.open("x",encoding="utf-8") as f:
+        with open_private_output(a.output) as f:
             json.dump(result,f,indent=2,sort_keys=True,allow_nan=False)
             f.write("\n")
     except (ValueError,OSError,TypeError,KeyError,RecursionError,OverflowError) as exc:
