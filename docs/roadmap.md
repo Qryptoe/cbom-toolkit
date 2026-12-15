@@ -6,8 +6,9 @@
 - [x] Reported dependency traversal, separate implementation relationships, missing entries and unresolved references.
 - [x] Expanded dependency test suite passed CI (18 tests).
 - [x] Version-pinned local schema validation and documented provenance implemented.
-- [ ] Verify schema validation CI and independent CycloneDX CLI interoperability.
-- [ ] Evidence-backed algorithm classification, including hybrid configurations.
+- [ ] Verify schema validation CI after correcting the 1.6 fixture (algorithmFamily is 1.7-only); independent CLI interoperability pending.
+- [x] Initial identifier-based exposure rules and mixed combiner review implemented.
+- [ ] Verify expanded CI and broaden classification coverage.
 - [ ] Migration sequencing with explicit evidence and planning assumptions.
 - [ ] Cross-tool interoperability tests and reproducible upstream contribution proposals.
 

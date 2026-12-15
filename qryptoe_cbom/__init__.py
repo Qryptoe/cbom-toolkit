@@ -1,6 +1,7 @@
 """Local structural inspection of CycloneDX CBOM documents."""
 from collections import Counter
 from .graph import dependency_report
+from .exposure import add_exposure
 
 def inspect_bom(bom):
     if not isinstance(bom, dict) or bom.get("bomFormat") != "CycloneDX":
@@ -28,6 +29,9 @@ def inspect_bom(bom):
             assets.append({
                 "name": name, "bom_ref": component.get("bom-ref"),
                 "asset_type": kind, "algorithm_family": alg.get("algorithmFamily"),
+                "parameter_set": alg.get("parameterSetIdentifier"),
+                "primitive": alg.get("primitive"),
+                "oid": props.get("oid"),
                 "reported_quantum_security_level": level,
                 "review_status": "level_not_reported" if level is None else
                     "reported_level_zero" if level == 0 else "reported_positive_level",
@@ -44,8 +48,12 @@ def inspect_bom(bom):
     if "component" in metadata:
         visit(metadata["component"])
     visit_list(bom.get("components", []))
+    # Validate graph structure before resolving combiner members.
+    dependency_report(bom, assets)
+    exposure_counts = add_exposure(bom, assets)
     return {"spec_version": bom["specVersion"], "asset_count": len(assets),
             "review_counts": dict(sorted(Counter(a["review_status"] for a in assets).items())),
             "assets": assets,
+            "exposure_counts": exposure_counts,
             "dependency_analysis": dependency_report(bom, assets),
             "limitations": "Reported values are not independently verified; absence is not proof of safety."}

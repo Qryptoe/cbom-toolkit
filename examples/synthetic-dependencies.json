@@ -43,7 +43,8 @@
         "algorithmProperties": {
           "algorithmFamily": "ML-KEM",
           "primitive": "kem",
-          "nistQuantumSecurityLevel": 3
+          "nistQuantumSecurityLevel": 3,
+          "parameterSetIdentifier": "768"
         }
       }
     }

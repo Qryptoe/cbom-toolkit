@@ -17,6 +17,9 @@ class SchemaTests(unittest.TestCase):
                 with self.subTest(name=name, version=version):
                     doc = json.loads((ROOT / "examples" / name).read_text())
                     doc["specVersion"] = version
+                    if version == "1.6":
+                        for component in doc["components"]:
+                            component.get("cryptoProperties", {}).get("algorithmProperties", {}).pop("algorithmFamily", None)
                     self.assertEqual(validate_bom(doc)["status"], "passed")
 
     def test_invalid_family_17(self):
@@ -65,3 +68,9 @@ class SchemaTests(unittest.TestCase):
     def test_nonfinite_json_constant(self):
         with self.assertRaises(ValueError):
             json.loads('{"value":NaN}', parse_constant=_reject_constant)
+
+    def test_16_rejects_17_algorithm_family(self):
+        doc = sample()
+        doc["specVersion"] = "1.6"
+        with self.assertRaisesRegex(ValueError, "algorithmFamily"):
+            validate_bom(doc)

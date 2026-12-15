@@ -72,11 +72,12 @@ def dependency_report(bom, assets):
         return sorted(found, key=lambda entry: (entry["distance"], entry["ref"]))
     review = []
     for asset in assets:
-        if asset["review_status"] == "reported_positive_level":
+        if asset["review_status"] == "reported_positive_level" and asset.get("exposure", {}).get("classification", "standardized_pqc_identifier") == "standardized_pqc_identifier" and not asset.get("exposure", {}).get("issues"):
             continue
         ref = asset["bom_ref"]
         review.append({
             "asset_ref": ref, "asset_name": asset["name"], "reason": asset["review_status"],
+            "exposure_classification": asset.get("exposure", {}).get("classification"),
             "graph_status": "no_bom_ref" if ref is None else
                 "entry_reported" if ref in declared else "entry_not_reported",
             "reported_dependents": upstream(ref) if ref in nodes else [],
