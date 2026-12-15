@@ -1,0 +1,70 @@
+{
+  "format": "qm50-multi-priority-qualification-evidence/0.1",
+  "date": "2026-12-15",
+  "source_commit": "c89dd927dbdf494cd6eb2e20af4c8f2ff6eb4d69",
+  "workflow_run": 49645617655,
+  "job_id": 152904132931,
+  "general_tests_run": 49645617581,
+  "tests_passed": 56,
+  "results": [
+    {
+      "case": "resource_chain_5",
+      "tasks": 15,
+      "baseline_days": 40,
+      "optimized_days": 25,
+      "lower_bound_days": 25,
+      "optimality_proven": true,
+      "reduction_percent": 37.5
+    },
+    {
+      "case": "resource_chain_15",
+      "tasks": 45,
+      "baseline_days": 120,
+      "optimized_days": 75,
+      "lower_bound_days": 75,
+      "optimality_proven": true,
+      "reduction_percent": 37.5
+    },
+    {
+      "case": "resource_chain_30",
+      "tasks": 90,
+      "baseline_days": 240,
+      "optimized_days": 150,
+      "lower_bound_days": 150,
+      "optimality_proven": true,
+      "reduction_percent": 37.5
+    },
+    {
+      "case": "narrow_windows_10",
+      "tasks": 20,
+      "baseline_days": null,
+      "optimized_days": 50,
+      "lower_bound_days": 50,
+      "optimality_proven": true,
+      "reduction_percent": null
+    },
+    {
+      "case": "narrow_windows_25",
+      "tasks": 50,
+      "baseline_days": null,
+      "optimized_days": 125,
+      "lower_bound_days": 125,
+      "optimality_proven": true,
+      "reduction_percent": null
+    },
+    {
+      "case": "narrow_windows_50",
+      "tasks": 100,
+      "baseline_days": null,
+      "optimized_days": 250,
+      "lower_bound_days": 250,
+      "optimality_proven": true,
+      "reduction_percent": null
+    }
+  ],
+  "integrated_baseline_sum_days": 523,
+  "integrated_previous_sum_days": 407,
+  "integrated_new_sum_days": 407,
+  "integrated_reduction_percent": 22.179732313575524,
+  "limitations": "Constructed graphs only; no enterprise-scale or field validation."
+}
