@@ -1,0 +1,16 @@
+{
+  "commit": "b969c27f8de7afe9ac1a0fc49202c05a737a47f0",
+  "workflow_run": 49566406130,
+  "job": 152619723940,
+  "pcde_tests_passed": 86,
+  "configuration_integration_tests_passed": 5,
+  "official_cli_exit": 0,
+  "all_workflows_success": true,
+  "other_runs": [
+    49566405850,
+    49566405717,
+    49566405681,
+    49566405645
+  ],
+  "limitations": "16 detector opt-in integration; synthetic tests, no runtime assurance."
+}
