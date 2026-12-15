@@ -44,4 +44,8 @@ The machine-readable [crosswalk](registry-token-crosswalk.json) records exact so
 
 Every supported detector label is accounted for in the crosswalk, with explicit unknowns. Tests must demonstrate canonical family/variant recognition, no unsupported fields, raw provenance retention, no inferred operational usage or security levels, stable deterministic outputs within each version, schema/CLI and separate registry semantics checks, and regression of legacy paths. Review this draft before implementation.
 
-No scanner changes, fixture edits, schema upgrades, deployment or security approval in this branch. The PCDE authorization work remains separate. 
+No scanner changes, fixture edits, schema upgrades, deployment or security approval in this branch. The PCDE authorization work remains separate.
+
+## Phase R1 — opt-in candidate naming implementation
+
+Implemented a finite mapping table for all 18 existing detector labels, with explicit unknown and non-algorithm cases. `python -m qryptoe_pcde.export SOURCE --output BOM.json --evidence-output EVIDENCE.json --registry-names` opts in to canonical variant or family-only component names and namespaced candidate metadata. Raw observations, token references, evidence status, CBOM schema version and strict exposure classifications remain unchanged; authoritative algorithmProperties, OIDs, security category and dependency edges are not inferred from source references. Non-algorithm components retain their existing handling. Default export is unchanged. Candidate name normalization is not full registry conformance, and new content hashes require new approval binding. Seven regression tests and a separate official CLI workflow were added; CI pending. No 1.6 or 2.0 exporter changes; no registry grammar parser; no scanner changes, PCDE mainline merge, producer agreement or pilot authorization. Structured algorithmProperties mapping requires further semantic review.

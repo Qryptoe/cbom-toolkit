@@ -11,6 +11,7 @@ from qryptoe_cbom import inspect_bom
 from .engine import scan, MAX_FINDINGS
 from .structured import scan_structured
 from .dependencies import scan_dependencies
+from .registry_identity import naming_fields, PROFILE, REGISTRY_BLOB
 
 def canonical(value):
     return json.dumps(value, sort_keys=True, ensure_ascii=True, separators=(",", ":"), allow_nan=False)
@@ -27,7 +28,7 @@ def occurrence(row):
         result["line"] = row["line"]
     return result
 
-def reconcile(tokens, objects, libraries, timings=None, *, optimize_tokens=True, configuration_report=None):
+def reconcile(tokens, objects, libraries, timings=None, *, optimize_tokens=True, configuration_report=None, registry_names=False):
     """Accept internal scanner reports from the same authorized stable root."""
     start = perf_counter_ns()
     channels = {"token": tokens, "public_object": objects, "library": libraries}
@@ -67,10 +68,14 @@ def reconcile(tokens, objects, libraries, timings=None, *, optimize_tokens=True,
         else:
             # Do not synthesize family/OID/parameter/security-category evidence from a token.
             crypto = {"assetType": "algorithm"}
+        name = label + " (source reference)"
+        properties = [prop("evidence_status", "source_reference_not_verified")]
+        if registry_names and row["detector"] != "protocol":
+            name, candidates = naming_fields(row["detector"], label)
+            properties.extend(candidates)
         key = add("token", [row["detector"], label],
-                  {"type": "cryptographic-asset", "name": label + " (source reference)",
-                   "cryptoProperties": crypto,
-                   "properties": [prop("evidence_status", "source_reference_not_verified")]},
+                  {"type": "cryptographic-asset", "name": name,
+                   "cryptoProperties": crypto, "properties": properties},
                   "token", row)
         if optimize_tokens:
             token_refs[identity] = key
@@ -141,6 +146,9 @@ def reconcile(tokens, objects, libraries, timings=None, *, optimize_tokens=True,
                                        prop("dependency_graph", "not_established")]},
            "components": [components[k] for k in sorted(components)],
            "compositions": [{"aggregate": "incomplete"}]}
+    if registry_names:
+        bom['metadata']['properties'].extend([prop('registry_profile', PROFILE),
+                                              prop('registry_blob_sha1', REGISTRY_BLOB)])
     # No dependsOn/provides entries without actual dependency evidence.
     mapped = perf_counter_ns()
     validation = validate_bom(bom)
@@ -165,7 +173,7 @@ def reconcile(tokens, objects, libraries, timings=None, *, optimize_tokens=True,
                         "sidecar_assembly_ns": perf_counter_ns()-inspected_at})
     return bom, sidecar
 
-def discover(root, workers=2, mode="shared", cache_path=None, *, profile=False, validator_shadow=False, include_configuration=False):
+def discover(root, workers=2, mode="shared", cache_path=None, *, profile=False, validator_shadow=False, include_configuration=False, registry_names=False):
     start = perf_counter_ns()
     if include_configuration and mode != 'shared':
         raise ValueError('Configuration integration requires shared mode')
@@ -186,7 +194,8 @@ def discover(root, workers=2, mode="shared", cache_path=None, *, profile=False, 
     discovered = perf_counter_ns()
     timings = {} if profile else None
     bom, evidence = reconcile(*reports[:3], timings=timings,
-                              configuration_report=reports[3] if include_configuration else None)
+                              configuration_report=reports[3] if include_configuration else None,
+                              registry_names=registry_names)
     evidence["discovery_metrics"] = metrics
     if validator_shadow:
         from .validator_shadow import check_shadow
@@ -208,6 +217,7 @@ def main():
     p.add_argument('--profile', action='store_true', help='Include pipeline stage timings in evidence sidecar')
     p.add_argument('--validator-shadow', action='store_true', help='Research only: additionally require Rust validator agreement')
     p.add_argument('--include-configuration', action='store_true', help='Include experimental TLS/SSH configuration evidence in sidecar')
+    p.add_argument('--registry-names', action='store_true', help='Opt-in pinned registry naming candidates; no operational-use inference')
     a = p.parse_args()
     try:
         root = Path(a.directory).resolve(strict=True)
@@ -218,7 +228,7 @@ def main():
             raise ValueError('Cache and output paths must be distinct')
         if any(x.exists() or x.is_symlink() for x in (a.output, a.evidence_output)):
             raise ValueError('Output already exists')
-        bom, evidence = discover(a.directory, a.workers, a.mode, a.cache, profile=a.profile, validator_shadow=a.validator_shadow, include_configuration=a.include_configuration)
+        bom, evidence = discover(a.directory, a.workers, a.mode, a.cache, profile=a.profile, validator_shadow=a.validator_shadow, include_configuration=a.include_configuration, registry_names=a.registry_names)
         # Exclusive creation: never overwrite existing output files.
         if any(x.exists() or x.is_symlink() for x in (a.output, a.evidence_output)):
             raise ValueError("Output already exists")
