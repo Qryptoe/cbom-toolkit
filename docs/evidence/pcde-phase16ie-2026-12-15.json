@@ -1,0 +1,28 @@
+{
+  "source_commit": "b31029310c9e4737f02486e36003b6b7cdc5824b",
+  "successful_workflows": [
+    49611315175,
+    49611314069,
+    49611313994,
+    49611313935,
+    49611314020,
+    49611313947
+  ],
+  "storage_workflow": {
+    "run_id": 49611314317,
+    "job_id": 152781089194,
+    "conclusion": "failure",
+    "status": "blocked_before_mount",
+    "diagnostic": "unshare: write failed /proc/self/uid_map: Operation not permitted",
+    "probe_executed": false,
+    "storage_enforcement_verified": false
+  },
+  "aggregate_job": 152781088606,
+  "export_job": 152781088873,
+  "pcde_tests_passed": 209,
+  "reliability_controls_passed": 34,
+  "runtime_controls_passed": 7,
+  "retained_lock_verified": true,
+  "security_gate": "open",
+  "pilot_gate": "blocked"
+}
