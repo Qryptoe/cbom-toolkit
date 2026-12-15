@@ -1,0 +1,140 @@
+{
+  "format": "qryptoe-pcde-review-register/0.1",
+  "target_commit": "a64ad8517060a0961267cbd7a3f43770e7a56370",
+  "review_status": "awaiting_independent_reviewer",
+  "classification": "Maintainer source-review questions and documented limitations; not externally validated findings or severity assignments.",
+  "verified_findings": [
+    {
+      "id": "REL-001",
+      "status": "remediated_in_test_scope"
+    },
+    {
+      "id": "REL-002",
+      "status": "remediated_in_test_scope"
+    }
+  ],
+  "review_items": [
+    {
+      "id": "SR-01",
+      "area": "Filesystem scope and concurrent mutation",
+      "status": "open",
+      "basis": "Bounded traversal and final-component checks verified; stable trusted source assumption, ancestor races, hardlinks and write confinement not qualified.",
+      "paths": [
+        "qryptoe_pcde/engine.py",
+        "qryptoe_cbom/input.py",
+        "qryptoe_pcde/private_io.py",
+        "qryptoe_pcde/generation.py"
+      ],
+      "acceptance": "Demonstrate confinement for the supported execution boundary or enforce a read-only isolated snapshot and private single-writer output; reject ambiguous or changing scope. Explicitly exclude unsupported platforms and threat models.",
+      "remaining": [
+        "Enforce read-only authorized snapshot and isolated private writable area; verify scope and detect concurrent mutation."
+      ],
+      "independent_disposition": "not_assessed"
+    },
+    {
+      "id": "SR-02",
+      "area": "Interrupted output and artifact lifecycle",
+      "status": "open",
+      "basis": "Bounded staging and opt-in completion manifest verified; SIGKILL before first pair completion or before manifest rejected, fresh retry succeeds. Legacy CLI bypasses protocol.",
+      "paths": [
+        "qryptoe_pcde/private_io.py",
+        "qryptoe_pcde/generation.py",
+        "tests/test_pcde_generation.py"
+      ],
+      "acceptance": "Interrupted/failed run cannot be accepted as a completed generation. Verify no overwrite, private permissions, cleanup or quarantine, and all-or-nothing consumer acceptance of a bound output set.",
+      "remaining": [
+        "Require completion verifier for supervised pilot use; qualify ENOSPC, interruption during staging and power-loss/retention controls; review manifest authenticity separately."
+      ],
+      "independent_disposition": "not_assessed"
+    },
+    {
+      "id": "SR-03",
+      "area": "Enumeration and resource exhaustion",
+      "status": "open",
+      "basis": "Visited-entry, path/depth, observation, input/output and cache limits verified in test scope. Seven process controls and cgroup controller readback/task rejection verified. Storage namespace creation denied before probe.",
+      "paths": [
+        "qryptoe_pcde/engine.py",
+        "qryptoe_pcde/shared.py",
+        "qryptoe_cbom/input.py",
+        "tools/qualify_pcde_runtime.py",
+        "tools/qualify_pcde_cgroup.py",
+        "tools/qualify_pcde_storage.py"
+      ],
+      "acceptance": "Bound visited entries, retained gaps, actual bytes, workers, output size and parser/graph workload; demonstrate deterministic rejection under synthetic over-limit cases and explicit CPU/memory/time caps.",
+      "remaining": [
+        "Use authorized disposable environment with namespace delegation; qualify storage byte/inode enforcement and combined envelope, CPU throttling and memory exhaustion; assess parser/graph complexity, aggregate storage and workload sizing."
+      ],
+      "independent_disposition": "not_assessed"
+    },
+    {
+      "id": "SR-04",
+      "area": "Evidence integrity and approval authenticity",
+      "status": "open",
+      "basis": "Local canonical content digest, bound review and completion marker tests passed; not authenticated approval, source provenance or replay prevention.",
+      "paths": [
+        "qryptoe_pcde/generation.py",
+        "qryptoe_pcde/readiness.py",
+        "qryptoe_pcde/handoff.py",
+        "qryptoe_pcde/shared_cache.py"
+      ],
+      "acceptance": "Verify digest binding and stale/replay rejection; require external authenticated authorization, scope, identity and immutable evidence records for any pilot. No local assertion treated as an authenticated approval.",
+      "remaining": [
+        "External identity and authorization, immutable evidence retention, authenticated signed decisions, replay and stale-scope checks."
+      ],
+      "independent_disposition": "not_assessed"
+    },
+    {
+      "id": "SR-05",
+      "area": "Dependency provenance and platform scope",
+      "status": "open",
+      "basis": "Retained 21-wheel lock replay and point-in-time package advisory audit passed at frozen target; no independent publisher or platform provenance assessment.",
+      "paths": [
+        "requirements-pcde-pilot-linux-py312.lock",
+        "tools/qualify_pcde_supply_chain.py",
+        ".github/workflows/pcde-export.yml"
+      ],
+      "acceptance": "Independent review of wheel origin, upstream attestations where available, pinned tools/schema and CI trust; inventory interpreter/OS/native dependencies, audit scope and exceptions. Record dated decision.",
+      "remaining": [
+        "Review signed provenance where available; OS/interpreter/native and audit-tool inventory; CI trust."
+      ],
+      "independent_disposition": "not_assessed"
+    },
+    {
+      "id": "SR-06",
+      "area": "Confidentiality and tenant isolation",
+      "status": "open",
+      "basis": "Private files and directories, bounded local artifacts and logs; no tenant or network isolation, retention/deletion process or customer data processing approval.",
+      "paths": [
+        "qryptoe_pcde/private_io.py",
+        "qryptoe_pcde/cache.py",
+        "SECURITY.md"
+      ],
+      "acceptance": "Demonstrate synthetic data minimization, private artifact/cache retention, diagnostic review and deletion process. No shared mutable cache, customer data in public CI, or multi-tenant deployment.",
+      "remaining": [
+        "Enforce private isolated storage and access, controlled retention, no public customer data; review logs and deletion evidence."
+      ],
+      "independent_disposition": "not_assessed"
+    },
+    {
+      "id": "SR-07",
+      "area": "Model correctness and interoperability",
+      "status": "open",
+      "basis": "Internal historical schedule/cost qualification and current regression passed. The separately maintained interoperability draft is not joint implementation validation.",
+      "paths": [
+        "docs/pcde-qualification.md",
+        "qryptoe_pcde/resources.py",
+        "qryptoe_pcde/selection.py"
+      ],
+      "acceptance": "Independent fixtures validate evidence relationships, unknown handling, constraints, costs, date arithmetic and documented non-optimal/missed schedules. No inferred operational use or deadline guarantee.",
+      "remaining": [
+        "Independent model oracle, uncertainty and empirical calibration, producer-neutral fixture validation."
+      ],
+      "independent_disposition": "not_assessed"
+    }
+  ],
+  "acceptance_policy": "Every item requires reviewer disposition with evidence, remediation and retest or documented residual-risk decision by authorized owner. No unresolved release-blocking issue; independent sign-off and pilot-specific authorization required. Storage and combined envelope are blocked, not waived; only an authorized environment may qualify them. No customer or production workload may be run under this research qualification.",
+  "security_gate": "open",
+  "pilot_gate": "blocked",
+  "previous_review_target": "b93c3eb81f8ddd0b0e1e355450bb6b58b03f413f",
+  "evidence": "pcde-phase16ig-2026-12-15.json"
+}

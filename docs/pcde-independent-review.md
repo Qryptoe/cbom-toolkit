@@ -122,3 +122,7 @@ These are maintainer review questions, not independently confirmed vulnerabiliti
 Reviewer response fields: reviewer identity/affiliation; independence and conflicts; reviewed commit; review date and method; test environment; evidence references; per-ID disposition; findings and severity; remediation and retest; residual risks and exclusions; decision (changes required / unable to conclude / acceptable for specifically scoped non-production pilot); decision scope and authenticated sign-off.
 
 **No external review has been performed or accepted.** Even an acceptable review does not authorize a pilot without customer scope approval, data protection controls, operational owner acceptance and separate release decisions.
+
+## Subsequent target
+
+See the [consolidated Phase 16I-G review handoff](pcde-independent-review-phase16ig.md) for the newer frozen target. This document remains the historical Phase 16H scope.

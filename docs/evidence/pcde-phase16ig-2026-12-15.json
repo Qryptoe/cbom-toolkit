@@ -1,0 +1,60 @@
+{
+  "format": "qryptoe-pcde-qualification-consolidation/0.1",
+  "source_commit": "a64ad8517060a0961267cbd7a3f43770e7a56370",
+  "date": "2026-12-15",
+  "successful_workflows": [
+    49613680831,
+    49613680852,
+    49613680903,
+    49613680955,
+    49613680769,
+    49613680868
+  ],
+  "export_job": 152789610778,
+  "regression": {
+    "integrated": 218,
+    "locked_replay": 218,
+    "generation_tests_passed": 9,
+    "reliability_controls_each": 34,
+    "runtime_controls_each": 7
+  },
+  "retained_lock": {
+    "verified": true,
+    "wheel_count": 21,
+    "advisory": "no known vulnerabilities reported in audited scope"
+  },
+  "aggregate": {
+    "run_id": 49613680769,
+    "job_id": 152789609892,
+    "status": "passed_scoped",
+    "limits": {
+      "memory_max": 536870912,
+      "swap_max": 0,
+      "tasks_max": 8,
+      "cpu_quota_usec": 50000,
+      "cpu_period_usec": 100000
+    },
+    "worker_count": 7,
+    "same_group": true,
+    "task_limit_rejected": true,
+    "pids_current": 8,
+    "pids_max_events_delta": 2,
+    "baseline_memory_bytes": 6287360,
+    "memory_with_workers_bytes": 80736256,
+    "memory_exhaustion_tested": false,
+    "cpu_throttling_tested": false,
+    "export_and_readiness": "passed_under_transient_units"
+  },
+  "storage": {
+    "run_id": 49613680783,
+    "job_id": 152789610042,
+    "conclusion": "failure",
+    "status": "environment_blocked_before_mount",
+    "diagnostic": "unshare: write failed /proc/self/uid_map: Operation not permitted",
+    "probe_executed": false
+  },
+  "combined_envelope": "not_tested",
+  "review_status": "awaiting_independent_reviewer",
+  "security_gate": "open",
+  "pilot_gate": "blocked"
+}
