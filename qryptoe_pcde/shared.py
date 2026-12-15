@@ -69,13 +69,20 @@ def _parse(task, include_configuration=False):
                 gaps["configuration"].extend(reasons)
     return rel, records, gaps, size
 
-def discover_shared(root, workers=2, cache_path=None, *, include_configuration=False):
+def discover_shared(root, workers=2, cache_path=None, *, include_configuration=False, experiment_content_reuse=False):
     if type(workers) is not int or not 1 <= workers <= 8:
         raise ValueError("Workers must be an integer from 1 to 8")
+    if type(experiment_content_reuse) is not bool:
+        raise ValueError("Content reuse flag must be boolean")
+    if experiment_content_reuse and (workers!=1 or cache_path is not None):
+        raise ValueError("Experimental reuse requires serial mode without persistent cache")
     # Fail early when optional parser is missing, even on empty corpora.
     structured._crypto()
     session = None
-    if cache_path is not None:
+    if experiment_content_reuse:
+        from .qm50_file_reuse import ContentReuseSession
+        session = ContentReuseSession()
+    elif cache_path is not None:
         from .shared_cache import CacheSession
         session = CacheSession(root, cache_path)
     formats = dict(FORMATS)
@@ -139,6 +146,10 @@ def discover_shared(root, workers=2, cache_path=None, *, include_configuration=F
                "read_attempts": attempts, "bytes_read": total, "routed_file_counts": routed,
                "workers_requested": workers}
     if session is not None:
-        metrics["mode"] = "shared_incremental"
-        metrics["cache"] = session.finish()
+        if experiment_content_reuse:
+            metrics["mode"] = "shared_experimental_content_reuse"
+            metrics["content_reuse"] = session.finish()
+        else:
+            metrics["mode"] = "shared_incremental"
+            metrics["cache"] = session.finish()
     return tuple(reports.values()), metrics

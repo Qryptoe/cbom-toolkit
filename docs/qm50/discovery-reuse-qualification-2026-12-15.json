@@ -1,0 +1,72 @@
+{
+  "format": "qm50-content-reuse-qualification-evidence/0.1",
+  "date": "2026-12-15",
+  "source_commit": "2d5fb9d953ab1a6371bf5cb69d6e4f5a92098b9a",
+  "workflow_run": 49640136245,
+  "job_id": 152884535499,
+  "general_tests_run": 49640136257,
+  "tests_passed": 32,
+  "results": [
+    {
+      "installations": 100,
+      "unique_contents": 5,
+      "baseline_median_seconds": 0.007331097000001563,
+      "reuse_median_seconds": 0.0008260570000011569,
+      "analysis_call_reduction_percent": 95,
+      "observed_wall_time_reduction_percent": 88.73215018160337,
+      "trials": 3,
+      "same_inventory_observations_and_gaps": true
+    },
+    {
+      "installations": 100,
+      "unique_contents": 100,
+      "baseline_median_seconds": 0.008216014999998578,
+      "reuse_median_seconds": 0.007627959999997103,
+      "analysis_call_reduction_percent": 0,
+      "observed_wall_time_reduction_percent": 7.157423641529097,
+      "trials": 3,
+      "same_inventory_observations_and_gaps": true
+    },
+    {
+      "installations": 1000,
+      "unique_contents": 50,
+      "baseline_median_seconds": 0.07226478799999825,
+      "reuse_median_seconds": 0.008083758999998025,
+      "analysis_call_reduction_percent": 95,
+      "observed_wall_time_reduction_percent": 88.81369582098792,
+      "trials": 3,
+      "same_inventory_observations_and_gaps": true
+    },
+    {
+      "installations": 1000,
+      "unique_contents": 1000,
+      "baseline_median_seconds": 0.07490380099999783,
+      "reuse_median_seconds": 0.07564069300000043,
+      "analysis_call_reduction_percent": 0,
+      "observed_wall_time_reduction_percent": -0.9837845211655138,
+      "trials": 3,
+      "same_inventory_observations_and_gaps": true
+    },
+    {
+      "installations": 10000,
+      "unique_contents": 500,
+      "baseline_median_seconds": 0.7277278269999989,
+      "reuse_median_seconds": 0.08501426299999792,
+      "analysis_call_reduction_percent": 95,
+      "observed_wall_time_reduction_percent": 88.31784908508136,
+      "trials": 3,
+      "same_inventory_observations_and_gaps": true
+    },
+    {
+      "installations": 10000,
+      "unique_contents": 10000,
+      "baseline_median_seconds": 0.7510604739999991,
+      "reuse_median_seconds": 0.778869432999997,
+      "analysis_call_reduction_percent": 0,
+      "observed_wall_time_reduction_percent": -3.7026258154543688,
+      "trials": 3,
+      "same_inventory_observations_and_gaps": true
+    }
+  ],
+  "limitations": "Synthetic in-memory source token detector processing only; no actual endpoint scanning or migration duration claim."
+}

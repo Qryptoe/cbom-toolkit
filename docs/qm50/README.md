@@ -41,3 +41,5 @@ Run python -m tools.benchmark_qm50_portfolio. Next: larger bounded scenarios, ev
 ## QM50 portfolio qualification and endpoint discovery
 
 [Portfolio qualification](portfolio-qualification-2026-12-15.json): 24 tests passed. Single shared upgrade 31 to 13 days; split shared upgrades 31 to 14; retain baseline 31 days. Synthetic assumptions only. [QEDA research](endpoint-discovery.md) references independent SignalScan architecture and starts actual PCDE token content reuse experiments. No real endpoint access or migration savings claimed. Reproduce with python -m tools.benchmark_qm50_discovery_reuse.
+
+QEDA-01 qualified; QEDA-02 adds opt-in serial mixed-file reuse. See [endpoint discovery](endpoint-discovery.md) for evidence, controls and limitations.
