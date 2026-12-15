@@ -1,0 +1,51 @@
+{
+  "format": "qm50-synthetic-recipe-qualification/0.1",
+  "date": "2026-12-15",
+  "source_commit": "72b4fa666bbf40cbd17c0ad274b30d139bb33581",
+  "workflow_run": 49648383413,
+  "job_id": 152914042577,
+  "general_tests_run": 49648383409,
+  "tests_passed": 74,
+  "results": [
+    {
+      "applications": 100,
+      "baseline_qualification_calls": 100,
+      "reuse_qualification_calls": 1,
+      "checks_per_arm": 400,
+      "passed": 70,
+      "not_accepted": 30,
+      "baseline_median_seconds": 0.0018052860000352666,
+      "reuse_median_seconds": 0.0010324120000859693,
+      "observed_wall_time_reduction_percent": 42.81172068770262,
+      "exact_evidence_agreement": true,
+      "trials": 3
+    },
+    {
+      "applications": 1000,
+      "baseline_qualification_calls": 1000,
+      "reuse_qualification_calls": 1,
+      "checks_per_arm": 4000,
+      "passed": 700,
+      "not_accepted": 300,
+      "baseline_median_seconds": 0.018324965000033444,
+      "reuse_median_seconds": 0.01046474899999339,
+      "observed_wall_time_reduction_percent": 42.89348438060159,
+      "exact_evidence_agreement": true,
+      "trials": 3
+    },
+    {
+      "applications": 10000,
+      "baseline_qualification_calls": 10000,
+      "reuse_qualification_calls": 1,
+      "checks_per_arm": 40000,
+      "passed": 7000,
+      "not_accepted": 3000,
+      "baseline_median_seconds": 0.1965731269999651,
+      "reuse_median_seconds": 0.11352503099999467,
+      "observed_wall_time_reduction_percent": 42.24793961790371,
+      "exact_evidence_agreement": true,
+      "trials": 3
+    }
+  ],
+  "limitations": "Synthetic dictionary checks only; no actual primitive or protocol validation."
+}

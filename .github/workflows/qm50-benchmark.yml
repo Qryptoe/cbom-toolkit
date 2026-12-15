@@ -28,3 +28,4 @@ jobs:
       - run: python -m tools.benchmark_qm50_scalable
       - run: python -m tools.benchmark_qm50_validation
       - run: python -m tools.benchmark_qm50_recipe
+      - run: python -m tools.benchmark_qm50_pqc_recipe
