@@ -1,0 +1,119 @@
+{
+  "format": "qm50-native-hybrid-static-local-qualification/0.1",
+  "date": "2026-12-15",
+  "parent_commit": "14c747ee4cea601bc46843647444bdcd4041b210",
+  "prior_ci": {
+    "general": 49657610510,
+    "qm50": 49657610478,
+    "conclusion": "success",
+    "native_in_ci": false
+  },
+  "local_environment": "existing isolated research container",
+  "compiler": "cc (Debian 14.2.0-19) 14.2.0",
+  "header_version": "OpenSSL 3.5.7 9 Jun 2026",
+  "linked_runtime": "OpenSSL 3.5.7 9 Jun 2026",
+  "static_archives": [
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/libssl.a",
+      "sha256": "9d1d69b7b7e1692825ec5f112e0532ac080fb4c9bc498204635cba29a2fa4e5f"
+    },
+    {
+      "path": "/usr/lib/x86_64-linux-gnu/libcrypto.a",
+      "sha256": "bc01e7cfc60c88588271db729212c0ec16c38f9738513a292131b49e01c0e480"
+    }
+  ],
+  "source_sha256": "f296a98f5dafc5c4952f760101d0f431831de899e83ad475607c899909a4bd79",
+  "source_git_blob": "1fa6346499a0538f284b442dac036420ac626336",
+  "wrapper_sha256": "993e5aee7c9656ac413bfb15b72e3083163b7b53dc337797d6b6decc90c4a008",
+  "wrapper_git_blob": "d31f1db491447b1fa0202b115c4f66d05de415be",
+  "binary_sha256": "e68bf3fe67f556aa017d9f3efe4062db0012b0a87f5130c2d3ccd92e6bfcb616",
+  "same_environment_rebuild_sha256": "e68bf3fe67f556aa017d9f3efe4062db0012b0a87f5130c2d3ccd92e6bfcb616",
+  "original_harness_static_sha256": "68b82b409cb50844e368d6a9ea3b2d6779b8a959fe10ef6c0fa822572dd0c900",
+  "original_harness_static_exit_code": 0,
+  "build_command": "cc -std=c11 -Wall -Wextra -Werror -O2 hybrid_tls_observed.c -o hybrid_tls_observed /usr/lib/x86_64-linux-gnu/libssl.a /usr/lib/x86_64-linux-gnu/libcrypto.a -lz -lzstd -ldl -pthread",
+  "dynamic_dependencies": [
+    "libz.so.1",
+    "libzstd.so.1",
+    "libc.so.6",
+    "ld-linux-x86-64.so.2"
+  ],
+  "trials": 3,
+  "exit_code": 0,
+  "successful_expected_outcomes": 15,
+  "observed_message_digests": [
+    {
+      "trial": 1,
+      "classical": {
+        "group_code": 29,
+        "server_share_bytes": 32,
+        "server_hello_sha256": "e686f031aa67f3cb0b456998be4e482dc229d8931d04c96b4b54a9b73bfcaad8",
+        "retry_seen": false,
+        "native_api_and_message_agree": true
+      },
+      "hybrid": {
+        "group_code": 4588,
+        "server_share_bytes": 1120,
+        "server_hello_sha256": "61e3b8c188793dcf48de8ebe90843ed8cef2b487b5d7fb4d9a4186b2c65b38e3",
+        "retry_seen": false,
+        "native_api_and_message_agree": true
+      },
+      "rejections": [
+        "classical_client_hybrid_server:no_suitable_key_share",
+        "hybrid_client_classical_server:no_suitable_key_share",
+        "hybrid_wrong_hostname:hostname_mismatch"
+      ]
+    },
+    {
+      "trial": 2,
+      "classical": {
+        "group_code": 29,
+        "server_share_bytes": 32,
+        "server_hello_sha256": "6c9ee118a6fd8c883196ee8b846b0b7c1ab81ceb248fb40b31fa3a44370c8c2d",
+        "retry_seen": false,
+        "native_api_and_message_agree": true
+      },
+      "hybrid": {
+        "group_code": 4588,
+        "server_share_bytes": 1120,
+        "server_hello_sha256": "aedfc99284099c0982ebb16537ab6b68f3c721d4e9b09a04faf70ad3decc8a26",
+        "retry_seen": false,
+        "native_api_and_message_agree": true
+      },
+      "rejections": [
+        "classical_client_hybrid_server:no_suitable_key_share",
+        "hybrid_client_classical_server:no_suitable_key_share",
+        "hybrid_wrong_hostname:hostname_mismatch"
+      ]
+    },
+    {
+      "trial": 3,
+      "classical": {
+        "group_code": 29,
+        "server_share_bytes": 32,
+        "server_hello_sha256": "9d3991dc28dee8f93770f0a1084755ec7b52379407d28732372cc8d0257d8ba5",
+        "retry_seen": false,
+        "native_api_and_message_agree": true
+      },
+      "hybrid": {
+        "group_code": 4588,
+        "server_share_bytes": 1120,
+        "server_hello_sha256": "132e740d007b821d06546f90c74a9d6c7a2c37ad2d47d792d396cb365a11d2e8",
+        "retry_seen": false,
+        "native_api_and_message_agree": true
+      },
+      "rejections": [
+        "classical_client_hybrid_server:no_suitable_key_share",
+        "hybrid_client_classical_server:no_suitable_key_share",
+        "hybrid_wrong_hostname:hostname_mismatch"
+      ]
+    }
+  ],
+  "local_report_sha256": "c1abb1f144c86a8fb65b3412ebae65e0e5880fb0d22a9e6bc64b79c177eed970",
+  "limitations": [
+    "Same existing static archives and compiler, not upstream reproducible build or validated publisher provenance.",
+    "Same implementation on both peers, message callback is not independent raw packet capture.",
+    "No rollback or migration execution; no production assurance; native harness not in CI."
+  ],
+  "execution_authorized": false,
+  "operational_security_verified": false
+}
