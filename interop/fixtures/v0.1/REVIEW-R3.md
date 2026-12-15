@@ -17,3 +17,9 @@ Remaining gates: review official CLI evidence, mutual licensing decision, agree 
 ## Recorded structural validation
 
 All six probes passed both validators on frozen commit `8a643bfeb2189c094b2ef6ade6724727bd6cbbc4` ([CI run](https://github.com/Qryptoe/cbom-toolkit/actions/runs/49614477907/job/152792482599)). [Retained report](evidence/draft-probe-validation-2026-12-15.json) preserves input hashes, exit codes and diagnostics. This closes the requested draft structural validation task only; it is not scanner execution or registry conformance, license agreement or joint approval.
+
+## CORE-05 collaborator CI evidence (December 15, 2026)
+
+Inspected [CryptoScan draft PR #21](https://github.com/munnamihir/cryptoscan-pqc/pull/21) at exact producer commit `25ce2e48870b0da3709ddc11d3c2c394b97839c6` and [successful producer-consumer job](https://github.com/munnamihir/cryptoscan-pqc/actions/runs/49620024749/job/152812459596). Both repositories contain the same seven-line source blob `985112d8555fa8adab0827dac46aaec0d98f6698`. The job checks out Qryptoe `a3830a6ba7d0b218479e4b90cd9cf5228c394e36`, scans the source to 1.6 and 1.7 JSON, invokes the Qryptoe validation/evidence-summary CLI and reports one RSA asset with four preserved occurrences for each version. The producer's Python 3.9/3.12 jobs also pass the exact source and lexical discovery tests. See [retained CI evidence](evidence/core05-producer-consumer-ci-2026-12-15.json).
+
+Status: collaborator CI independently inspected; end-to-end pass on these exact draft commits. Not a separately executed Qryptoe test, pinned release rerun, or official CLI validation of the actual generated CORE-05 outputs. No inference of operational use. The prior six hand-authored CLI probes are a different scope. Licensing and final joint fixture approval remain open; each project remains independent, with no commitments or requirements imposed on the other maintainer. No change to the shared contract or fixture source.
