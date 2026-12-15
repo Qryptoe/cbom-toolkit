@@ -1,0 +1,184 @@
+"""Conservative evidence reconciliation and CycloneDX 1.7 export."""
+import argparse
+import hashlib
+import json
+import sys
+from pathlib import Path
+from qryptoe_cbom.schema import validate_bom
+from qryptoe_cbom import inspect_bom
+from .engine import scan, MAX_FINDINGS
+from .structured import scan_structured
+from .dependencies import scan_dependencies
+
+def canonical(value):
+    return json.dumps(value, sort_keys=True, ensure_ascii=True, separators=(",", ":"), allow_nan=False)
+
+def ref(kind, identity):
+    return "pcde:" + kind + ":" + hashlib.sha256(canonical(identity).encode("ascii")).hexdigest()
+
+def prop(name, value):
+    return {"name": "qryptoe:pcde:" + name, "value": str(value)}
+
+def occurrence(row):
+    result = {"location": row["path"]}
+    if row.get("line") is not None:
+        result["line"] = row["line"]
+    return result
+
+def reconcile(tokens, objects, libraries):
+    """Accept internal scanner reports from the same authorized stable root."""
+    channels = {"token": tokens, "public_object": objects, "library": libraries}
+    expected = {"token": "qryptoe-pcde-observations/0.1",
+                "public_object": "qryptoe-pcde-public-object-observations/0.1",
+                "library": "qryptoe-pcde-library-observations/0.1"}
+    if any(report.get("format") != expected[channel] for channel, report in channels.items()):
+        raise ValueError("Unexpected discovery format")
+    components, evidence, unexported = {}, {}, []
+    def add(kind, identity, component, channel, row):
+        key = ref(kind, identity)
+        component = {"bom-ref": key, **component}
+        if key in components and components[key] != component:
+            raise ValueError("Conflicting metadata for same object identity")
+        components[key] = component
+        # Preserve exact observations while removing byte-identical duplicates.
+        evidence.setdefault(key, {})[canonical([channel, row])] = {"channel": channel, "observation": row}
+        return key
+
+    for row in tokens["observations"]:
+        label = row["label"]
+        if row["detector"] == "certificate":
+            # A certificate-name token is not a certificate object.
+            unexported.append({"channel": "token", "observation": row, "reason": "certificate_reference_only"})
+            continue
+        if row["detector"] == "protocol":
+            crypto = {"assetType": "protocol", "protocolProperties": {"type": label.lower()}}
+        else:
+            # Do not synthesize family/OID/parameter/security-category evidence from a token.
+            crypto = {"assetType": "algorithm"}
+        add("token", [row["detector"], label],
+            {"type": "cryptographic-asset", "name": label + " (source reference)",
+             "cryptoProperties": crypto,
+             "properties": [prop("evidence_status", "source_reference_not_verified")]},
+            "token", row)
+
+    for row in objects["observations"]:
+        cert = row["asset_type"] == "certificate"
+        key_ref = None
+        if row.get("spki_sha256"):
+            key_props = {"type": "public-key", "id": row["spki_sha256"],
+                         "format": "SubjectPublicKeyInfo"}
+            if row.get("key_size_bits") is not None:
+                key_props["size"] = row["key_size_bits"]
+            props = [prop("evidence_status", "parsed_public_object_not_operationally_verified"),
+                     prop("spki_sha256", row["spki_sha256"]),
+                     prop("public_key_family", row["public_key_family"])]
+            if row.get("parameter_set") is not None:
+                props.append(prop("parameter_set", row["parameter_set"]))
+            key_ref = add("spki", row["spki_sha256"],
+                          {"type": "cryptographic-asset", "name": "Public key " + row["spki_sha256"][:12],
+                           "cryptoProperties": {"assetType": "related-crypto-material",
+                                                "relatedCryptoMaterialProperties": key_props},
+                           "properties": props}, "public_object", row)
+        if cert:
+            # Full DER SHA-256 is not the schema's signature-excluding certificate fingerprint.
+            cp = {"notValidBefore": row["not_before"], "notValidAfter": row["not_after"],
+                  "certificateFormat": "X.509"}
+            if key_ref is not None:
+                cp["relatedCryptographicAssets"] = [{"type": "publicKey", "ref": key_ref}]
+            add("certificate", row["certificate_sha256"],
+                {"type": "cryptographic-asset", "name": "X.509 certificate " + row["certificate_sha256"][:12],
+                 "cryptoProperties": {"assetType": "certificate", "certificateProperties": cp},
+                 "properties": [prop("evidence_status", "parsed_public_object_not_operationally_verified"),
+                                prop("certificate_der_sha256", row["certificate_sha256"]),
+                                prop("signature_algorithm_oid", row["signature_algorithm_oid"]),
+                                prop("subject_public_key_algorithm_oid", row["subject_public_key_algorithm_oid"]),
+                                prop("trust_validation", "not_performed")]},
+                "public_object", row)
+        elif key_ref is None:
+            raise ValueError("Public key missing fingerprint")
+
+    for row in libraries["observations"]:
+        # Each manifest/lock occurrence is a separate candidate, not a resolved package instance.
+        identity = [row["detector"], row["path"], row["source_pointer"], row["package"]]
+        component = {"type": "library", "name": row["package"],
+                     "properties": [prop("evidence_status", row["status"]),
+                                    prop("source_format", row["source_format"]),
+                                    prop("scope", row["scope"]),
+                                    prop("installation", "not_verified")]}
+        if row.get("exact_version_reported") is not None:
+            component["version"] = row["exact_version_reported"]
+            component["properties"].append(prop("version_status", "reported_not_installed_verified"))
+        add("library", identity, component, "library", row)
+
+    if len(components) > MAX_FINDINGS:
+        raise ValueError("Component limit exceeded")
+    for key, component in components.items():
+        locations = {canonical(occurrence(item["observation"])): occurrence(item["observation"])
+                     for item in evidence[key].values()}
+        component["evidence"] = {"occurrences": [locations[k] for k in sorted(locations)]}
+    bom = {"bomFormat": "CycloneDX", "specVersion": "1.7", "version": 1,
+           "metadata": {"tools": {"components": [{"type": "application", "name": "Qryptoe PCDE research"}]},
+                        "properties": [prop("scope", "limited_local_observations"),
+                                       prop("operational_usage", "not_verified"),
+                                       prop("dependency_graph", "not_established")]},
+           "components": [components[k] for k in sorted(components)],
+           "compositions": [{"aggregate": "incomplete"}]}
+    # No dependsOn/provides entries without actual dependency evidence.
+    validation = validate_bom(bom)
+    inspected = inspect_bom(bom)
+    sidecar = {"format": "qryptoe-pcde-evidence/0.1",
+               "cbom_canonical_json_sha256": hashlib.sha256(canonical(bom).encode("ascii")).hexdigest(),
+               "by_bom_ref": {k: [evidence[k][x] for x in sorted(evidence[k])] for k in sorted(evidence)},
+               "unexported_observations": sorted(unexported, key=canonical),
+               "coverage_gaps": {channel: report.get("coverage_gaps", report.get("skipped", []))
+                                 for channel, report in channels.items()},
+               "channel_observation_counts": {k: len(v["observations"]) for k, v in channels.items()},
+               "component_count": len(components), "cryptographic_asset_count": inspected["asset_count"],
+               "dependency_edge_count": inspected["dependency_analysis"]["dependency_edge_count"],
+               "validation": validation,
+               "limitations": "Local observations only; not an authenticated inventory or evidence of operational use."}
+    return bom, sidecar
+
+def discover(root, workers=2):
+    # Independent discovery passes for now; no all-channel single-read claim.
+    return reconcile(scan(root, "parallel" if workers > 1 else "serial", workers),
+                     scan_structured(root), scan_dependencies(root))
+
+def main():
+    p = argparse.ArgumentParser(description="Experimental PCDE CycloneDX evidence export")
+    p.add_argument("directory")
+    p.add_argument("--output", required=True, type=Path)
+    p.add_argument("--evidence-output", required=True, type=Path)
+    p.add_argument("--workers", type=int, default=2)
+    a = p.parse_args()
+    try:
+        root = Path(a.directory).resolve(strict=True)
+        targets = [a.output.resolve(), a.evidence_output.resolve()]
+        if targets[0] == targets[1] or any(x == root or root in x.parents for x in targets):
+            raise ValueError("Use distinct output paths outside scan root")
+        bom, evidence = discover(a.directory, a.workers)
+        # Exclusive creation: never overwrite existing output files.
+        if any(x.exists() or x.is_symlink() for x in (a.output, a.evidence_output)):
+            raise ValueError("Output already exists")
+        created = []
+        try:
+            for path, value in ((a.output, bom), (a.evidence_output, evidence)):
+                with path.open("x", encoding="utf-8") as f:
+                    created.append(path)
+                    json.dump(value, f, indent=2, sort_keys=True, allow_nan=False)
+                    f.write("\n")
+        except (OSError, ValueError):
+            for path in created:
+                path.unlink(missing_ok=True)
+            raise
+    except (ImportError, OSError, ValueError, RuntimeError, TypeError, RecursionError) as exc:
+        print("Export error: " + type(exc).__name__, file=sys.stderr)
+        return 2
+    print(json.dumps({"components": evidence["component_count"],
+                      "crypto_assets": evidence["cryptographic_asset_count"],
+                      "dependency_edges": evidence["dependency_edge_count"],
+                      "validation": evidence["validation"]["status"]}))
+    return 0
+
+if __name__ == "__main__":
+    raise SystemExit(main())

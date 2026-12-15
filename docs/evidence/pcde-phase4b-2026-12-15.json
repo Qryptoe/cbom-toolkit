@@ -1,0 +1,14 @@
+{
+  "commit": "f90765c116c1c000bb1b2b143c1855a7c04609dd",
+  "workflow_run": 49545384137,
+  "job_id": 152545167567,
+  "conclusion": "success",
+  "library_tests_passed": 10,
+  "tests_discovered": 142,
+  "optional_structured_skipped": 8,
+  "structured_workflow": 49545384186,
+  "structured_conclusion": "success",
+  "benchmark_workflow": 49545384139,
+  "benchmark_conclusion": "success",
+  "limitations": "Synthetic manifest fixtures only; no package resolution or operational use."
+}

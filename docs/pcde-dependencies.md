@@ -1,6 +1,6 @@
 # Phase 4B — cryptographic library evidence
 
-Research only, verification pending. Two new narrow detectors: Python (cryptography and pycryptodome) and npm (jose and node-forge). Each has exactly two package identities. They share the bounded local file inventory and read each eligible manifest once. No package installation, subprocess package-manager invocation, network resolution or project execution.
+Research only; all ten library tests passed in [CI run 49545384137](https://github.com/Qryptoe/cbom-toolkit/actions/runs/49545384137), job 152545167567, commit f90765c116c1c000bb1b2b143c1855a7c04609dd. General suite discovered 142 tests (8 optional structured tests skipped there and separately verified). Two new narrow detectors: Python (cryptography and pycryptodome) and npm (jose and node-forge). Each has exactly two package identities. They share the bounded local file inventory and read each eligible manifest once. No package installation, subprocess package-manager invocation, network resolution or project execution.
 
 ```sh
 python -m qryptoe_pcde.dependencies ./authorized-synthetic-project
@@ -14,3 +14,5 @@ npm supports package.json dependency, dev, optional and peer declarations and pa
 Separate observations retain provenance and verification status. No automatic CBOM edges or runtime-use claims. The next milestone will reconcile token, parsed public-object and library observations without promoting weak evidence, then validate a CBOM export.
 
 Synthetic tests cover declaration scopes, exact pins, nested lock entries, alias/link exclusions, malformed/duplicate JSON, privacy and symlinks. All new source remains on research/pcde; no merge into frozen release candidate.
+
+See [Phase 5 export](pcde-export.md).
