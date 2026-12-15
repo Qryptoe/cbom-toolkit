@@ -1,0 +1,1303 @@
+{
+  "passed": true,
+  "seed": 20261215,
+  "small_cases": 51,
+  "scenario_checks": 153,
+  "classification_counts": {
+    "heuristic_missed_feasible_schedule": 7,
+    "feasible_but_suboptimal": 14,
+    "optimal_in_small_model": 81,
+    "no_schedule_in_oracle_horizon": 51
+  },
+  "missing_gate_check": true,
+  "known_counterexamples": [
+    {
+      "case": "narrow_window",
+      "scenario": "optimistic",
+      "precedence_days": 3,
+      "oracle_days": 5,
+      "heuristic_days": null,
+      "classification": "heuristic_missed_feasible_schedule"
+    },
+    {
+      "case": "narrow_window",
+      "scenario": "baseline",
+      "precedence_days": 3,
+      "oracle_days": 5,
+      "heuristic_days": null,
+      "classification": "heuristic_missed_feasible_schedule"
+    },
+    {
+      "case": "narrow_window",
+      "scenario": "pessimistic",
+      "precedence_days": 3,
+      "oracle_days": 5,
+      "heuristic_days": null,
+      "classification": "heuristic_missed_feasible_schedule"
+    },
+    {
+      "case": "resource_order",
+      "scenario": "optimistic",
+      "precedence_days": 5,
+      "oracle_days": 5,
+      "heuristic_days": 8,
+      "classification": "feasible_but_suboptimal"
+    },
+    {
+      "case": "resource_order",
+      "scenario": "baseline",
+      "precedence_days": 5,
+      "oracle_days": 5,
+      "heuristic_days": 8,
+      "classification": "feasible_but_suboptimal"
+    },
+    {
+      "case": "resource_order",
+      "scenario": "pessimistic",
+      "precedence_days": 5,
+      "oracle_days": 5,
+      "heuristic_days": 8,
+      "classification": "feasible_but_suboptimal"
+    }
+  ],
+  "results": [
+    {
+      "case": "narrow_window",
+      "scenario": "optimistic",
+      "precedence_days": 3,
+      "oracle_days": 5,
+      "heuristic_days": null,
+      "classification": "heuristic_missed_feasible_schedule"
+    },
+    {
+      "case": "narrow_window",
+      "scenario": "baseline",
+      "precedence_days": 3,
+      "oracle_days": 5,
+      "heuristic_days": null,
+      "classification": "heuristic_missed_feasible_schedule"
+    },
+    {
+      "case": "narrow_window",
+      "scenario": "pessimistic",
+      "precedence_days": 3,
+      "oracle_days": 5,
+      "heuristic_days": null,
+      "classification": "heuristic_missed_feasible_schedule"
+    },
+    {
+      "case": "resource_order",
+      "scenario": "optimistic",
+      "precedence_days": 5,
+      "oracle_days": 5,
+      "heuristic_days": 8,
+      "classification": "feasible_but_suboptimal"
+    },
+    {
+      "case": "resource_order",
+      "scenario": "baseline",
+      "precedence_days": 5,
+      "oracle_days": 5,
+      "heuristic_days": 8,
+      "classification": "feasible_but_suboptimal"
+    },
+    {
+      "case": "resource_order",
+      "scenario": "pessimistic",
+      "precedence_days": 5,
+      "oracle_days": 5,
+      "heuristic_days": 8,
+      "classification": "feasible_but_suboptimal"
+    },
+    {
+      "case": "completed_gate_zero_blackout",
+      "scenario": "optimistic",
+      "precedence_days": 2,
+      "oracle_days": 2,
+      "heuristic_days": 2,
+      "classification": "optimal_in_small_model"
+    },
+    {
+      "case": "completed_gate_zero_blackout",
+      "scenario": "baseline",
+      "precedence_days": 4,
+      "oracle_days": 5,
+      "heuristic_days": 5,
+      "classification": "optimal_in_small_model"
+    },
+    {
+      "case": "completed_gate_zero_blackout",
+      "scenario": "pessimistic",
+      "precedence_days": 6,
+      "oracle_days": 6,
+      "heuristic_days": 6,
+      "classification": "optimal_in_small_model"
+    },
+    {
+      "case": "seeded-0",
+      "scenario": "optimistic",
+      "precedence_days": 3,
+      "oracle_days": 4,
+      "heuristic_days": 4,
+      "classification": "optimal_in_small_model"
+    },
+    {
+      "case": "seeded-0",
+      "scenario": "baseline",
+      "precedence_days": 5,
+      "oracle_days": 5,
+      "heuristic_days": 5,
+      "classification": "optimal_in_small_model"
+    },
+    {
+      "case": "seeded-0",
+      "scenario": "pessimistic",
+      "precedence_days": 11,
+      "oracle_days": null,
+      "heuristic_days": null,
+      "classification": "no_schedule_in_oracle_horizon"
+    },
+    {
+      "case": "seeded-1",
+      "scenario": "optimistic",
+      "precedence_days": 3,
+      "oracle_days": 3,
+      "heuristic_days": 3,
+      "classification": "optimal_in_small_model"
+    },
+    {
+      "case": "seeded-1",
+      "scenario": "baseline",
+      "precedence_days": 5,
+      "oracle_days": 5,
+      "heuristic_days": 5,
+      "classification": "optimal_in_small_model"
+    },
+    {
+      "case": "seeded-1",
+      "scenario": "pessimistic",
+      "precedence_days": 9,
+      "oracle_days": null,
+      "heuristic_days": null,
+      "classification": "no_schedule_in_oracle_horizon"
+    },
+    {
+      "case": "seeded-2",
+      "scenario": "optimistic",
+      "precedence_days": 1,
+      "oracle_days": 3,
+      "heuristic_days": 4,
+      "classification": "feasible_but_suboptimal"
+    },
+    {
+      "case": "seeded-2",
+      "scenario": "baseline",
+      "precedence_days": 3,
+      "oracle_days": 4,
+      "heuristic_days": 4,
+      "classification": "optimal_in_small_model"
+    },
+    {
+      "case": "seeded-2",
+      "scenario": "pessimistic",
+      "precedence_days": 5,
+      "oracle_days": null,
+      "heuristic_days": null,
+      "classification": "no_schedule_in_oracle_horizon"
+    },
+    {
+      "case": "seeded-3",
+      "scenario": "optimistic",
+      "precedence_days": 2,
+      "oracle_days": 3,
+      "heuristic_days": 3,
+      "classification": "optimal_in_small_model"
+    },
+    {
+      "case": "seeded-3",
+      "scenario": "baseline",
+      "precedence_days": 3,
+      "oracle_days": 4,
+      "heuristic_days": 4,
+      "classification": "optimal_in_small_model"
+    },
+    {
+      "case": "seeded-3",
+      "scenario": "pessimistic",
+      "precedence_days": 6,
+      "oracle_days": null,
+      "heuristic_days": null,
+      "classification": "no_schedule_in_oracle_horizon"
+    },
+    {
+      "case": "seeded-4",
+      "scenario": "optimistic",
+      "precedence_days": 2,
+      "oracle_days": 3,
+      "heuristic_days": 3,
+      "classification": "optimal_in_small_model"
+    },
+    {
+      "case": "seeded-4",
+      "scenario": "baseline",
+      "precedence_days": 4,
+      "oracle_days": 4,
+      "heuristic_days": 5,
+      "classification": "feasible_but_suboptimal"
+    },
+    {
+      "case": "seeded-4",
+      "scenario": "pessimistic",
+      "precedence_days": 6,
+      "oracle_days": null,
+      "heuristic_days": null,
+      "classification": "no_schedule_in_oracle_horizon"
+    },
+    {
+      "case": "seeded-5",
+      "scenario": "optimistic",
+      "precedence_days": 1,
+      "oracle_days": 2,
+      "heuristic_days": 2,
+      "classification": "optimal_in_small_model"
+    },
+    {
+      "case": "seeded-5",
+      "scenario": "baseline",
+      "precedence_days": 2,
+      "oracle_days": 3,
+      "heuristic_days": 3,
+      "classification": "optimal_in_small_model"
+    },
+    {
+      "case": "seeded-5",
+      "scenario": "pessimistic",
+      "precedence_days": 3,
+      "oracle_days": null,
+      "heuristic_days": null,
+      "classification": "no_schedule_in_oracle_horizon"
+    },
+    {
+      "case": "seeded-6",
+      "scenario": "optimistic",
+      "precedence_days": 3,
+      "oracle_days": 3,
+      "heuristic_days": 3,
+      "classification": "optimal_in_small_model"
+    },
+    {
+      "case": "seeded-6",
+      "scenario": "baseline",
+      "precedence_days": 5,
+      "oracle_days": 7,
+      "heuristic_days": 7,
+      "classification": "optimal_in_small_model"
+    },
+    {
+      "case": "seeded-6",
+      "scenario": "pessimistic",
+      "precedence_days": 11,
+      "oracle_days": null,
+      "heuristic_days": null,
+      "classification": "no_schedule_in_oracle_horizon"
+    },
+    {
+      "case": "seeded-7",
+      "scenario": "optimistic",
+      "precedence_days": 3,
+      "oracle_days": 4,
+      "heuristic_days": 4,
+      "classification": "optimal_in_small_model"
+    },
+    {
+      "case": "seeded-7",
+      "scenario": "baseline",
+      "precedence_days": 7,
+      "oracle_days": null,
+      "heuristic_days": null,
+      "classification": "no_schedule_in_oracle_horizon"
+    },
+    {
+      "case": "seeded-7",
+      "scenario": "pessimistic",
+      "precedence_days": 11,
+      "oracle_days": null,
+      "heuristic_days": null,
+      "classification": "no_schedule_in_oracle_horizon"
+    },
+    {
+      "case": "seeded-8",
+      "scenario": "optimistic",
+      "precedence_days": 2,
+      "oracle_days": 3,
+      "heuristic_days": 3,
+      "classification": "optimal_in_small_model"
+    },
+    {
+      "case": "seeded-8",
+      "scenario": "baseline",
+      "precedence_days": 4,
+      "oracle_days": 4,
+      "heuristic_days": 4,
+      "classification": "optimal_in_small_model"
+    },
+    {
+      "case": "seeded-8",
+      "scenario": "pessimistic",
+      "precedence_days": 8,
+      "oracle_days": null,
+      "heuristic_days": null,
+      "classification": "no_schedule_in_oracle_horizon"
+    },
+    {
+      "case": "seeded-9",
+      "scenario": "optimistic",
+      "precedence_days": 3,
+      "oracle_days": 3,
+      "heuristic_days": 3,
+      "classification": "optimal_in_small_model"
+    },
+    {
+      "case": "seeded-9",
+      "scenario": "baseline",
+      "precedence_days": 6,
+      "oracle_days": 7,
+      "heuristic_days": 8,
+      "classification": "feasible_but_suboptimal"
+    },
+    {
+      "case": "seeded-9",
+      "scenario": "pessimistic",
+      "precedence_days": 11,
+      "oracle_days": null,
+      "heuristic_days": null,
+      "classification": "no_schedule_in_oracle_horizon"
+    },
+    {
+      "case": "seeded-10",
+      "scenario": "optimistic",
+      "precedence_days": 2,
+      "oracle_days": 3,
+      "heuristic_days": 3,
+      "classification": "optimal_in_small_model"
+    },
+    {
+      "case": "seeded-10",
+      "scenario": "baseline",
+      "precedence_days": 2,
+      "oracle_days": 3,
+      "heuristic_days": 3,
+      "classification": "optimal_in_small_model"
+    },
+    {
+      "case": "seeded-10",
+      "scenario": "pessimistic",
+      "precedence_days": 6,
+      "oracle_days": null,
+      "heuristic_days": null,
+      "classification": "no_schedule_in_oracle_horizon"
+    },
+    {
+      "case": "seeded-11",
+      "scenario": "optimistic",
+      "precedence_days": 2,
+      "oracle_days": 3,
+      "heuristic_days": 3,
+      "classification": "optimal_in_small_model"
+    },
+    {
+      "case": "seeded-11",
+      "scenario": "baseline",
+      "precedence_days": 3,
+      "oracle_days": 5,
+      "heuristic_days": 5,
+      "classification": "optimal_in_small_model"
+    },
+    {
+      "case": "seeded-11",
+      "scenario": "pessimistic",
+      "precedence_days": 6,
+      "oracle_days": null,
+      "heuristic_days": null,
+      "classification": "no_schedule_in_oracle_horizon"
+    },
+    {
+      "case": "seeded-12",
+      "scenario": "optimistic",
+      "precedence_days": 1,
+      "oracle_days": 2,
+      "heuristic_days": 2,
+      "classification": "optimal_in_small_model"
+    },
+    {
+      "case": "seeded-12",
+      "scenario": "baseline",
+      "precedence_days": 3,
+      "oracle_days": 6,
+      "heuristic_days": 6,
+      "classification": "optimal_in_small_model"
+    },
+    {
+      "case": "seeded-12",
+      "scenario": "pessimistic",
+      "precedence_days": 5,
+      "oracle_days": 7,
+      "heuristic_days": 7,
+      "classification": "optimal_in_small_model"
+    },
+    {
+      "case": "seeded-13",
+      "scenario": "optimistic",
+      "precedence_days": 2,
+      "oracle_days": 3,
+      "heuristic_days": 3,
+      "classification": "optimal_in_small_model"
+    },
+    {
+      "case": "seeded-13",
+      "scenario": "baseline",
+      "precedence_days": 5,
+      "oracle_days": 5,
+      "heuristic_days": 5,
+      "classification": "optimal_in_small_model"
+    },
+    {
+      "case": "seeded-13",
+      "scenario": "pessimistic",
+      "precedence_days": 8,
+      "oracle_days": null,
+      "heuristic_days": null,
+      "classification": "no_schedule_in_oracle_horizon"
+    },
+    {
+      "case": "seeded-14",
+      "scenario": "optimistic",
+      "precedence_days": 2,
+      "oracle_days": 4,
+      "heuristic_days": 4,
+      "classification": "optimal_in_small_model"
+    },
+    {
+      "case": "seeded-14",
+      "scenario": "baseline",
+      "precedence_days": 4,
+      "oracle_days": null,
+      "heuristic_days": null,
+      "classification": "no_schedule_in_oracle_horizon"
+    },
+    {
+      "case": "seeded-14",
+      "scenario": "pessimistic",
+      "precedence_days": 6,
+      "oracle_days": null,
+      "heuristic_days": null,
+      "classification": "no_schedule_in_oracle_horizon"
+    },
+    {
+      "case": "seeded-15",
+      "scenario": "optimistic",
+      "precedence_days": 2,
+      "oracle_days": 4,
+      "heuristic_days": 5,
+      "classification": "feasible_but_suboptimal"
+    },
+    {
+      "case": "seeded-15",
+      "scenario": "baseline",
+      "precedence_days": 4,
+      "oracle_days": 8,
+      "heuristic_days": null,
+      "classification": "heuristic_missed_feasible_schedule"
+    },
+    {
+      "case": "seeded-15",
+      "scenario": "pessimistic",
+      "precedence_days": 8,
+      "oracle_days": null,
+      "heuristic_days": null,
+      "classification": "no_schedule_in_oracle_horizon"
+    },
+    {
+      "case": "seeded-16",
+      "scenario": "optimistic",
+      "precedence_days": 2,
+      "oracle_days": 3,
+      "heuristic_days": 3,
+      "classification": "optimal_in_small_model"
+    },
+    {
+      "case": "seeded-16",
+      "scenario": "baseline",
+      "precedence_days": 4,
+      "oracle_days": 4,
+      "heuristic_days": 4,
+      "classification": "optimal_in_small_model"
+    },
+    {
+      "case": "seeded-16",
+      "scenario": "pessimistic",
+      "precedence_days": 8,
+      "oracle_days": null,
+      "heuristic_days": null,
+      "classification": "no_schedule_in_oracle_horizon"
+    },
+    {
+      "case": "seeded-17",
+      "scenario": "optimistic",
+      "precedence_days": 2,
+      "oracle_days": 4,
+      "heuristic_days": 4,
+      "classification": "optimal_in_small_model"
+    },
+    {
+      "case": "seeded-17",
+      "scenario": "baseline",
+      "precedence_days": 4,
+      "oracle_days": 5,
+      "heuristic_days": 7,
+      "classification": "feasible_but_suboptimal"
+    },
+    {
+      "case": "seeded-17",
+      "scenario": "pessimistic",
+      "precedence_days": 8,
+      "oracle_days": null,
+      "heuristic_days": null,
+      "classification": "no_schedule_in_oracle_horizon"
+    },
+    {
+      "case": "seeded-18",
+      "scenario": "optimistic",
+      "precedence_days": 2,
+      "oracle_days": 4,
+      "heuristic_days": 4,
+      "classification": "optimal_in_small_model"
+    },
+    {
+      "case": "seeded-18",
+      "scenario": "baseline",
+      "precedence_days": 3,
+      "oracle_days": 5,
+      "heuristic_days": 5,
+      "classification": "optimal_in_small_model"
+    },
+    {
+      "case": "seeded-18",
+      "scenario": "pessimistic",
+      "precedence_days": 6,
+      "oracle_days": null,
+      "heuristic_days": null,
+      "classification": "no_schedule_in_oracle_horizon"
+    },
+    {
+      "case": "seeded-19",
+      "scenario": "optimistic",
+      "precedence_days": 3,
+      "oracle_days": 5,
+      "heuristic_days": 5,
+      "classification": "optimal_in_small_model"
+    },
+    {
+      "case": "seeded-19",
+      "scenario": "baseline",
+      "precedence_days": 6,
+      "oracle_days": 7,
+      "heuristic_days": 7,
+      "classification": "optimal_in_small_model"
+    },
+    {
+      "case": "seeded-19",
+      "scenario": "pessimistic",
+      "precedence_days": 9,
+      "oracle_days": null,
+      "heuristic_days": null,
+      "classification": "no_schedule_in_oracle_horizon"
+    },
+    {
+      "case": "seeded-20",
+      "scenario": "optimistic",
+      "precedence_days": 3,
+      "oracle_days": 5,
+      "heuristic_days": 5,
+      "classification": "optimal_in_small_model"
+    },
+    {
+      "case": "seeded-20",
+      "scenario": "baseline",
+      "precedence_days": 3,
+      "oracle_days": 7,
+      "heuristic_days": 8,
+      "classification": "feasible_but_suboptimal"
+    },
+    {
+      "case": "seeded-20",
+      "scenario": "pessimistic",
+      "precedence_days": 9,
+      "oracle_days": null,
+      "heuristic_days": null,
+      "classification": "no_schedule_in_oracle_horizon"
+    },
+    {
+      "case": "seeded-21",
+      "scenario": "optimistic",
+      "precedence_days": 2,
+      "oracle_days": 4,
+      "heuristic_days": 4,
+      "classification": "optimal_in_small_model"
+    },
+    {
+      "case": "seeded-21",
+      "scenario": "baseline",
+      "precedence_days": 4,
+      "oracle_days": null,
+      "heuristic_days": null,
+      "classification": "no_schedule_in_oracle_horizon"
+    },
+    {
+      "case": "seeded-21",
+      "scenario": "pessimistic",
+      "precedence_days": 6,
+      "oracle_days": null,
+      "heuristic_days": null,
+      "classification": "no_schedule_in_oracle_horizon"
+    },
+    {
+      "case": "seeded-22",
+      "scenario": "optimistic",
+      "precedence_days": 3,
+      "oracle_days": 4,
+      "heuristic_days": 4,
+      "classification": "optimal_in_small_model"
+    },
+    {
+      "case": "seeded-22",
+      "scenario": "baseline",
+      "precedence_days": 6,
+      "oracle_days": null,
+      "heuristic_days": null,
+      "classification": "no_schedule_in_oracle_horizon"
+    },
+    {
+      "case": "seeded-22",
+      "scenario": "pessimistic",
+      "precedence_days": 9,
+      "oracle_days": null,
+      "heuristic_days": null,
+      "classification": "no_schedule_in_oracle_horizon"
+    },
+    {
+      "case": "seeded-23",
+      "scenario": "optimistic",
+      "precedence_days": 2,
+      "oracle_days": 4,
+      "heuristic_days": 7,
+      "classification": "feasible_but_suboptimal"
+    },
+    {
+      "case": "seeded-23",
+      "scenario": "baseline",
+      "precedence_days": 4,
+      "oracle_days": null,
+      "heuristic_days": null,
+      "classification": "no_schedule_in_oracle_horizon"
+    },
+    {
+      "case": "seeded-23",
+      "scenario": "pessimistic",
+      "precedence_days": 6,
+      "oracle_days": null,
+      "heuristic_days": null,
+      "classification": "no_schedule_in_oracle_horizon"
+    },
+    {
+      "case": "seeded-24",
+      "scenario": "optimistic",
+      "precedence_days": 1,
+      "oracle_days": 2,
+      "heuristic_days": 2,
+      "classification": "optimal_in_small_model"
+    },
+    {
+      "case": "seeded-24",
+      "scenario": "baseline",
+      "precedence_days": 2,
+      "oracle_days": 3,
+      "heuristic_days": 3,
+      "classification": "optimal_in_small_model"
+    },
+    {
+      "case": "seeded-24",
+      "scenario": "pessimistic",
+      "precedence_days": 3,
+      "oracle_days": 7,
+      "heuristic_days": null,
+      "classification": "heuristic_missed_feasible_schedule"
+    },
+    {
+      "case": "seeded-25",
+      "scenario": "optimistic",
+      "precedence_days": 2,
+      "oracle_days": 2,
+      "heuristic_days": 2,
+      "classification": "optimal_in_small_model"
+    },
+    {
+      "case": "seeded-25",
+      "scenario": "baseline",
+      "precedence_days": 4,
+      "oracle_days": 4,
+      "heuristic_days": 4,
+      "classification": "optimal_in_small_model"
+    },
+    {
+      "case": "seeded-25",
+      "scenario": "pessimistic",
+      "precedence_days": 6,
+      "oracle_days": 6,
+      "heuristic_days": 6,
+      "classification": "optimal_in_small_model"
+    },
+    {
+      "case": "seeded-26",
+      "scenario": "optimistic",
+      "precedence_days": 1,
+      "oracle_days": 4,
+      "heuristic_days": 4,
+      "classification": "optimal_in_small_model"
+    },
+    {
+      "case": "seeded-26",
+      "scenario": "baseline",
+      "precedence_days": 1,
+      "oracle_days": 4,
+      "heuristic_days": 4,
+      "classification": "optimal_in_small_model"
+    },
+    {
+      "case": "seeded-26",
+      "scenario": "pessimistic",
+      "precedence_days": 3,
+      "oracle_days": null,
+      "heuristic_days": null,
+      "classification": "no_schedule_in_oracle_horizon"
+    },
+    {
+      "case": "seeded-27",
+      "scenario": "optimistic",
+      "precedence_days": 3,
+      "oracle_days": 3,
+      "heuristic_days": 4,
+      "classification": "feasible_but_suboptimal"
+    },
+    {
+      "case": "seeded-27",
+      "scenario": "baseline",
+      "precedence_days": 5,
+      "oracle_days": 5,
+      "heuristic_days": 8,
+      "classification": "feasible_but_suboptimal"
+    },
+    {
+      "case": "seeded-27",
+      "scenario": "pessimistic",
+      "precedence_days": 9,
+      "oracle_days": null,
+      "heuristic_days": null,
+      "classification": "no_schedule_in_oracle_horizon"
+    },
+    {
+      "case": "seeded-28",
+      "scenario": "optimistic",
+      "precedence_days": 2,
+      "oracle_days": 3,
+      "heuristic_days": 3,
+      "classification": "optimal_in_small_model"
+    },
+    {
+      "case": "seeded-28",
+      "scenario": "baseline",
+      "precedence_days": 3,
+      "oracle_days": 4,
+      "heuristic_days": 4,
+      "classification": "optimal_in_small_model"
+    },
+    {
+      "case": "seeded-28",
+      "scenario": "pessimistic",
+      "precedence_days": 6,
+      "oracle_days": 6,
+      "heuristic_days": 6,
+      "classification": "optimal_in_small_model"
+    },
+    {
+      "case": "seeded-29",
+      "scenario": "optimistic",
+      "precedence_days": 2,
+      "oracle_days": 3,
+      "heuristic_days": 3,
+      "classification": "optimal_in_small_model"
+    },
+    {
+      "case": "seeded-29",
+      "scenario": "baseline",
+      "precedence_days": 2,
+      "oracle_days": 3,
+      "heuristic_days": 3,
+      "classification": "optimal_in_small_model"
+    },
+    {
+      "case": "seeded-29",
+      "scenario": "pessimistic",
+      "precedence_days": 6,
+      "oracle_days": null,
+      "heuristic_days": null,
+      "classification": "no_schedule_in_oracle_horizon"
+    },
+    {
+      "case": "seeded-30",
+      "scenario": "optimistic",
+      "precedence_days": 2,
+      "oracle_days": 2,
+      "heuristic_days": 2,
+      "classification": "optimal_in_small_model"
+    },
+    {
+      "case": "seeded-30",
+      "scenario": "baseline",
+      "precedence_days": 2,
+      "oracle_days": 2,
+      "heuristic_days": 2,
+      "classification": "optimal_in_small_model"
+    },
+    {
+      "case": "seeded-30",
+      "scenario": "pessimistic",
+      "precedence_days": 6,
+      "oracle_days": null,
+      "heuristic_days": null,
+      "classification": "no_schedule_in_oracle_horizon"
+    },
+    {
+      "case": "seeded-31",
+      "scenario": "optimistic",
+      "precedence_days": 2,
+      "oracle_days": 3,
+      "heuristic_days": 3,
+      "classification": "optimal_in_small_model"
+    },
+    {
+      "case": "seeded-31",
+      "scenario": "baseline",
+      "precedence_days": 4,
+      "oracle_days": 6,
+      "heuristic_days": null,
+      "classification": "heuristic_missed_feasible_schedule"
+    },
+    {
+      "case": "seeded-31",
+      "scenario": "pessimistic",
+      "precedence_days": 8,
+      "oracle_days": null,
+      "heuristic_days": null,
+      "classification": "no_schedule_in_oracle_horizon"
+    },
+    {
+      "case": "seeded-32",
+      "scenario": "optimistic",
+      "precedence_days": 3,
+      "oracle_days": 3,
+      "heuristic_days": 3,
+      "classification": "optimal_in_small_model"
+    },
+    {
+      "case": "seeded-32",
+      "scenario": "baseline",
+      "precedence_days": 4,
+      "oracle_days": 4,
+      "heuristic_days": 4,
+      "classification": "optimal_in_small_model"
+    },
+    {
+      "case": "seeded-32",
+      "scenario": "pessimistic",
+      "precedence_days": 9,
+      "oracle_days": null,
+      "heuristic_days": null,
+      "classification": "no_schedule_in_oracle_horizon"
+    },
+    {
+      "case": "seeded-33",
+      "scenario": "optimistic",
+      "precedence_days": 3,
+      "oracle_days": 3,
+      "heuristic_days": 3,
+      "classification": "optimal_in_small_model"
+    },
+    {
+      "case": "seeded-33",
+      "scenario": "baseline",
+      "precedence_days": 4,
+      "oracle_days": 5,
+      "heuristic_days": 5,
+      "classification": "optimal_in_small_model"
+    },
+    {
+      "case": "seeded-33",
+      "scenario": "pessimistic",
+      "precedence_days": 9,
+      "oracle_days": null,
+      "heuristic_days": null,
+      "classification": "no_schedule_in_oracle_horizon"
+    },
+    {
+      "case": "seeded-34",
+      "scenario": "optimistic",
+      "precedence_days": 3,
+      "oracle_days": 3,
+      "heuristic_days": 3,
+      "classification": "optimal_in_small_model"
+    },
+    {
+      "case": "seeded-34",
+      "scenario": "baseline",
+      "precedence_days": 6,
+      "oracle_days": 6,
+      "heuristic_days": 6,
+      "classification": "optimal_in_small_model"
+    },
+    {
+      "case": "seeded-34",
+      "scenario": "pessimistic",
+      "precedence_days": 11,
+      "oracle_days": null,
+      "heuristic_days": null,
+      "classification": "no_schedule_in_oracle_horizon"
+    },
+    {
+      "case": "seeded-35",
+      "scenario": "optimistic",
+      "precedence_days": 2,
+      "oracle_days": 3,
+      "heuristic_days": 3,
+      "classification": "optimal_in_small_model"
+    },
+    {
+      "case": "seeded-35",
+      "scenario": "baseline",
+      "precedence_days": 4,
+      "oracle_days": 6,
+      "heuristic_days": 6,
+      "classification": "optimal_in_small_model"
+    },
+    {
+      "case": "seeded-35",
+      "scenario": "pessimistic",
+      "precedence_days": 8,
+      "oracle_days": null,
+      "heuristic_days": null,
+      "classification": "no_schedule_in_oracle_horizon"
+    },
+    {
+      "case": "seeded-36",
+      "scenario": "optimistic",
+      "precedence_days": 2,
+      "oracle_days": 4,
+      "heuristic_days": 4,
+      "classification": "optimal_in_small_model"
+    },
+    {
+      "case": "seeded-36",
+      "scenario": "baseline",
+      "precedence_days": 4,
+      "oracle_days": 8,
+      "heuristic_days": 8,
+      "classification": "optimal_in_small_model"
+    },
+    {
+      "case": "seeded-36",
+      "scenario": "pessimistic",
+      "precedence_days": 6,
+      "oracle_days": null,
+      "heuristic_days": null,
+      "classification": "no_schedule_in_oracle_horizon"
+    },
+    {
+      "case": "seeded-37",
+      "scenario": "optimistic",
+      "precedence_days": 3,
+      "oracle_days": 3,
+      "heuristic_days": 3,
+      "classification": "optimal_in_small_model"
+    },
+    {
+      "case": "seeded-37",
+      "scenario": "baseline",
+      "precedence_days": 5,
+      "oracle_days": 5,
+      "heuristic_days": 5,
+      "classification": "optimal_in_small_model"
+    },
+    {
+      "case": "seeded-37",
+      "scenario": "pessimistic",
+      "precedence_days": 9,
+      "oracle_days": null,
+      "heuristic_days": null,
+      "classification": "no_schedule_in_oracle_horizon"
+    },
+    {
+      "case": "seeded-38",
+      "scenario": "optimistic",
+      "precedence_days": 2,
+      "oracle_days": 3,
+      "heuristic_days": 3,
+      "classification": "optimal_in_small_model"
+    },
+    {
+      "case": "seeded-38",
+      "scenario": "baseline",
+      "precedence_days": 4,
+      "oracle_days": 8,
+      "heuristic_days": 8,
+      "classification": "optimal_in_small_model"
+    },
+    {
+      "case": "seeded-38",
+      "scenario": "pessimistic",
+      "precedence_days": 8,
+      "oracle_days": null,
+      "heuristic_days": null,
+      "classification": "no_schedule_in_oracle_horizon"
+    },
+    {
+      "case": "seeded-39",
+      "scenario": "optimistic",
+      "precedence_days": 2,
+      "oracle_days": 3,
+      "heuristic_days": 3,
+      "classification": "optimal_in_small_model"
+    },
+    {
+      "case": "seeded-39",
+      "scenario": "baseline",
+      "precedence_days": 4,
+      "oracle_days": 7,
+      "heuristic_days": 7,
+      "classification": "optimal_in_small_model"
+    },
+    {
+      "case": "seeded-39",
+      "scenario": "pessimistic",
+      "precedence_days": 6,
+      "oracle_days": null,
+      "heuristic_days": null,
+      "classification": "no_schedule_in_oracle_horizon"
+    },
+    {
+      "case": "seeded-40",
+      "scenario": "optimistic",
+      "precedence_days": 2,
+      "oracle_days": 3,
+      "heuristic_days": 3,
+      "classification": "optimal_in_small_model"
+    },
+    {
+      "case": "seeded-40",
+      "scenario": "baseline",
+      "precedence_days": 5,
+      "oracle_days": 6,
+      "heuristic_days": null,
+      "classification": "heuristic_missed_feasible_schedule"
+    },
+    {
+      "case": "seeded-40",
+      "scenario": "pessimistic",
+      "precedence_days": 8,
+      "oracle_days": null,
+      "heuristic_days": null,
+      "classification": "no_schedule_in_oracle_horizon"
+    },
+    {
+      "case": "seeded-41",
+      "scenario": "optimistic",
+      "precedence_days": 4,
+      "oracle_days": 6,
+      "heuristic_days": 6,
+      "classification": "optimal_in_small_model"
+    },
+    {
+      "case": "seeded-41",
+      "scenario": "baseline",
+      "precedence_days": 5,
+      "oracle_days": null,
+      "heuristic_days": null,
+      "classification": "no_schedule_in_oracle_horizon"
+    },
+    {
+      "case": "seeded-41",
+      "scenario": "pessimistic",
+      "precedence_days": 12,
+      "oracle_days": null,
+      "heuristic_days": null,
+      "classification": "no_schedule_in_oracle_horizon"
+    },
+    {
+      "case": "seeded-42",
+      "scenario": "optimistic",
+      "precedence_days": 3,
+      "oracle_days": 4,
+      "heuristic_days": 4,
+      "classification": "optimal_in_small_model"
+    },
+    {
+      "case": "seeded-42",
+      "scenario": "baseline",
+      "precedence_days": 4,
+      "oracle_days": 4,
+      "heuristic_days": 5,
+      "classification": "feasible_but_suboptimal"
+    },
+    {
+      "case": "seeded-42",
+      "scenario": "pessimistic",
+      "precedence_days": 9,
+      "oracle_days": null,
+      "heuristic_days": null,
+      "classification": "no_schedule_in_oracle_horizon"
+    },
+    {
+      "case": "seeded-43",
+      "scenario": "optimistic",
+      "precedence_days": 2,
+      "oracle_days": 4,
+      "heuristic_days": 4,
+      "classification": "optimal_in_small_model"
+    },
+    {
+      "case": "seeded-43",
+      "scenario": "baseline",
+      "precedence_days": 2,
+      "oracle_days": 4,
+      "heuristic_days": 4,
+      "classification": "optimal_in_small_model"
+    },
+    {
+      "case": "seeded-43",
+      "scenario": "pessimistic",
+      "precedence_days": 6,
+      "oracle_days": null,
+      "heuristic_days": null,
+      "classification": "no_schedule_in_oracle_horizon"
+    },
+    {
+      "case": "seeded-44",
+      "scenario": "optimistic",
+      "precedence_days": 3,
+      "oracle_days": 4,
+      "heuristic_days": 4,
+      "classification": "optimal_in_small_model"
+    },
+    {
+      "case": "seeded-44",
+      "scenario": "baseline",
+      "precedence_days": 5,
+      "oracle_days": 7,
+      "heuristic_days": 7,
+      "classification": "optimal_in_small_model"
+    },
+    {
+      "case": "seeded-44",
+      "scenario": "pessimistic",
+      "precedence_days": 9,
+      "oracle_days": null,
+      "heuristic_days": null,
+      "classification": "no_schedule_in_oracle_horizon"
+    },
+    {
+      "case": "seeded-45",
+      "scenario": "optimistic",
+      "precedence_days": 2,
+      "oracle_days": 6,
+      "heuristic_days": 7,
+      "classification": "feasible_but_suboptimal"
+    },
+    {
+      "case": "seeded-45",
+      "scenario": "baseline",
+      "precedence_days": 4,
+      "oracle_days": null,
+      "heuristic_days": null,
+      "classification": "no_schedule_in_oracle_horizon"
+    },
+    {
+      "case": "seeded-45",
+      "scenario": "pessimistic",
+      "precedence_days": 8,
+      "oracle_days": null,
+      "heuristic_days": null,
+      "classification": "no_schedule_in_oracle_horizon"
+    },
+    {
+      "case": "seeded-46",
+      "scenario": "optimistic",
+      "precedence_days": 2,
+      "oracle_days": 3,
+      "heuristic_days": 3,
+      "classification": "optimal_in_small_model"
+    },
+    {
+      "case": "seeded-46",
+      "scenario": "baseline",
+      "precedence_days": 3,
+      "oracle_days": 6,
+      "heuristic_days": 6,
+      "classification": "optimal_in_small_model"
+    },
+    {
+      "case": "seeded-46",
+      "scenario": "pessimistic",
+      "precedence_days": 6,
+      "oracle_days": null,
+      "heuristic_days": null,
+      "classification": "no_schedule_in_oracle_horizon"
+    },
+    {
+      "case": "seeded-47",
+      "scenario": "optimistic",
+      "precedence_days": 2,
+      "oracle_days": 2,
+      "heuristic_days": 2,
+      "classification": "optimal_in_small_model"
+    },
+    {
+      "case": "seeded-47",
+      "scenario": "baseline",
+      "precedence_days": 2,
+      "oracle_days": 3,
+      "heuristic_days": 3,
+      "classification": "optimal_in_small_model"
+    },
+    {
+      "case": "seeded-47",
+      "scenario": "pessimistic",
+      "precedence_days": 6,
+      "oracle_days": null,
+      "heuristic_days": null,
+      "classification": "no_schedule_in_oracle_horizon"
+    }
+  ],
+  "limitations": "Separate exact finite-domain oracle authored in the same project; not independent human review or field calibration.",
+  "provenance": {
+    "functional_baseline": "37d14c01bf720272c17de7acef86ad7e4ae6a928",
+    "qualification_commit": "2e5ea511870f6af89dffbfadebea126cc9ec87b0",
+    "workflow_run": 49584423267,
+    "job": 152684358500,
+    "pcde_tests_passed": 179,
+    "other_runs": [
+      49584423336,
+      49584423170,
+      49584423158,
+      49584422941
+    ]
+  }
+}
