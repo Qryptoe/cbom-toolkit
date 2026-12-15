@@ -1,0 +1,29 @@
+# Initial public research release: readiness gates
+
+Proposed version: 0.1.0 (experimental, not an official release or certified product).
+
+## Evidence requirements
+
+- [x] Prior 84-test suite passed on Python 3.11, 3.12 and 3.13 ([run](https://github.com/Qryptoe/cbom-toolkit/actions/runs/49446224108)).
+- [x] Apache-2.0 license and contribution/security policies.
+- [x] Local pinned CycloneDX 1.6 and 1.7 schema resources, verified blob identities.
+- [ ] Expanded tests, independent CLI comparison and benchmark job pass on the same release candidate.
+- [ ] Record benchmark output, environment, commit and interpretation.
+- [ ] Review dependency security, OID/parameter rule provenance, input resource bounds and error handling.
+- [ ] Independent code review, including privacy and malformed inputs.
+- [ ] Review public documentation, select a release commit and publish a tagged release.
+- [ ] Prepare a reproducible, narrowly scoped proposal for CycloneDX maintainers.
+
+## Independent interoperability
+
+The CI job uses the official [CycloneDX CLI v0.33.1](https://github.com/CycloneDX/cyclonedx-cli/releases/tag/v0.33.1), Linux x64 asset, verified against its published SHA-256 digest. Ten synthetic positive and negative cases compare the two validators. Agreement on these cases is not complete standards conformance; discrepancies must be investigated rather than hidden or silently accepted.
+
+## Benchmark
+
+Run `python -m tools.benchmark_synthetic --sizes 100 1000 5000 --repeats 3`. The deterministic topology uses disjoint application-to-RSA edges. Timing excludes fixture generation and schema validation; peak traced Python allocations exclude the prebuilt input and are not total RSS. Record environment and raw results. These measurements cannot establish performance on dense graphs, malicious input, or real enterprise workloads.
+
+## Security review findings (initial review, not an audit)
+
+Local-only schema resolution and no credential/network discovery reduce unintended disclosure. However, JSON documents and reports are still sensitive. The toolkit has no hardened parser/resource-isolation boundary; deep or highly connected graphs can consume disproportionate CPU or memory. Run only on authorized, trusted inputs in a constrained environment. Error messages can contain input values; do not upload logs or reports without sanitization. The schema manifest verifies consistency, not publisher authenticity. Validation dependencies are not fully locked or independently audited. Classifier mappings and project estimates require independent corroboration. GitHub Actions testing is not independent code review or security certification.
+
+No production readiness, regulatory compliance, supplier assurance, or enterprise-scale performance claim is authorized by this checklist.

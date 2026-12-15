@@ -33,6 +33,10 @@ python -m unittest discover -s tests -v
 
 The optional validator uses the unmodified [pinned upstream schemas](schemas/README.md) with local-only reference resolution and format checks supported by the installed checker. For independent interoperability checks, use the official [CycloneDX CLI](https://github.com/CycloneDX/cyclonedx-cli). Reported level values, including the schema-permitted value 6, are not independent NIST security category certifications.
 
+## Reproducibility and release readiness
+
+See [release readiness](docs/release-readiness.md) for the independent CLI fixture comparison, synthetic benchmark and outstanding security review gates. No production or certified release is claimed.
+
 ## Roadmap
 
 See [research roadmap](docs/roadmap.md). Initial examples are synthetic only. No network discovery or customer data collection is implemented.

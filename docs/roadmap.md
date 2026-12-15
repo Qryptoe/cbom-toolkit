@@ -15,7 +15,9 @@
 - [x] Conditional duration scenarios, one controlling chain, gate-release estimates and deadline slack implemented.
 - [x] Duration forecasting CI passed (70 tests).
 - [x] Explicit migration acceleration comparisons and deadline sensitivity implemented.
-- [ ] Verify intervention analysis CI.
+- [x] Intervention analysis CI passed across three Python versions (84 tests).
+- [x] Independent CLI comparison and synthetic benchmark CI configured.
+- [ ] Verify expanded release-readiness CI and record results.
 - [ ] Resource constraints, estimate calibration and uncertainty analysis.
 - [ ] Cross-tool interoperability tests and reproducible upstream contribution proposals.
 
