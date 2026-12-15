@@ -1,0 +1,61 @@
+{
+  "format": "qm50-integrated-qualification-evidence/0.1",
+  "date": "2026-12-15",
+  "source_commit": "a722d313bade0bdf5d8bec09d08d6a2f12fab68a",
+  "workflow_run": 49642883038,
+  "job_id": 152894292644,
+  "general_tests_run": 49642883354,
+  "general_tests_status": "success",
+  "dedicated_tests_passed": 48,
+  "case_count": 7,
+  "candidate_count": 112,
+  "cases_at_least_50_percent": 2,
+  "paired_sum_baseline_days": 523,
+  "paired_sum_selected_days": 407,
+  "paired_sum_reduction_percent": 22.179732313575524,
+  "results": [
+    {
+      "case": "shared_ready",
+      "baseline_days": 75,
+      "selected_days": 27,
+      "reduction_percent": 64
+    },
+    {
+      "case": "partial_coverage",
+      "baseline_days": 75,
+      "selected_days": 53,
+      "reduction_percent": 29.333333333333332
+    },
+    {
+      "case": "vendor_gated",
+      "baseline_days": 77,
+      "selected_days": 35,
+      "reduction_percent": 54.54545454545455
+    },
+    {
+      "case": "vendor_unknown",
+      "baseline_days": 77,
+      "selected_days": 75,
+      "reduction_percent": 2.5974025974025974
+    },
+    {
+      "case": "validation_dominated",
+      "baseline_days": 69,
+      "selected_days": 69,
+      "reduction_percent": 0
+    },
+    {
+      "case": "budget_blocked",
+      "baseline_days": 75,
+      "selected_days": 73,
+      "reduction_percent": 2.6666666666666665
+    },
+    {
+      "case": "unique_content_no_coverage",
+      "baseline_days": 75,
+      "selected_days": 75,
+      "reduction_percent": 0
+    }
+  ],
+  "limitations": "Contrasting synthetic assumptions, no real enterprise calibration; prior larger search uses original heuristic."
+}

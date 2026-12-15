@@ -69,7 +69,7 @@ def build(case,features):
     return seq,assumptions,capacity,rules,costs
 
 
-def evaluate(case,features):
+def evaluate(case,features,search_fn=optimize_schedule):
     seq,assumptions,capacity,rules,costs=build(case,features)
     cost=sum(costs.values())
     acceptance={t["id"]:{"duration":assumptions["durations"][t["id"]]["baseline"],
@@ -80,7 +80,7 @@ def evaluate(case,features):
     if cost>case["budget"]:
         return {**result,"status":"over_budget"}
     if "schedule_search" in features:
-        out=optimize_schedule(seq,assumptions,"baseline",capacity,rules,HORIZON)
+        out=search_fn(seq,assumptions,"baseline",capacity,rules,HORIZON)
     else:
         out=schedule(seq,assumptions,"baseline",capacity,rules,HORIZON)
     days=out["completion_days"]
@@ -97,8 +97,8 @@ def evaluate(case,features):
             "schedule":out["tasks"]}
 
 
-def compare(case):
-    rows=[evaluate(case,features) for n in range(len(FEATURES)+1)
+def compare(case,search_fn=optimize_schedule):
+    rows=[evaluate(case,features,search_fn) for n in range(len(FEATURES)+1)
           for features in itertools.combinations(FEATURES,n)]
     base=rows[0]
     if base["status"]!="modeled_feasible":
@@ -121,8 +121,8 @@ def compare(case):
             "equivalence":"synthetic_assumption_not_verified","execution_authorized":False}
 
 
-def benchmark():
-    rows=[compare(c) for c in CASES]
+def benchmark(search_fn=optimize_schedule):
+    rows=[compare(c,search_fn) for c in CASES]
     base=sum(r["baseline"]["completion_days"] for r in rows)
     best=sum(r["selected"]["completion_days"] for r in rows)
     return {"format":"qm50-integrated-synthetic-workflow/0.1","case_count":len(rows),
@@ -133,7 +133,7 @@ def benchmark():
             "limitations":["Contrasting hand-authored scenarios, not representative enterprise prevalence.",
                            "Discovery days and shared coverage are hypothetical, not extrapolated from scan timings.",
                            "Same acceptance tasks, resource capacities and stated budget; no real security equivalence proven.",
-                           "Exact schedule optimizer falls back to the original heuristic on these larger models; no extra scheduling gain asserted.",
+                           ("Exact schedule optimizer falls back to original heuristic on larger models." if search_fn is optimize_schedule else "Bounded priority search; not a global optimum proof except where a lower bound is attained."),
                            "Early contact assumes vendor is known at project start and charges its request time/cost.",
                            "No real enterprise data or execution authority."]}
 

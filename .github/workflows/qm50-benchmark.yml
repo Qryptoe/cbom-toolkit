@@ -25,3 +25,4 @@ jobs:
       - run: python -m tools.benchmark_qm50_discovery_reuse
       - run: python -m tools.benchmark_qm50_file_reuse
       - run: python -m tools.benchmark_qm50_integrated
+      - run: python -m tools.benchmark_qm50_scalable
