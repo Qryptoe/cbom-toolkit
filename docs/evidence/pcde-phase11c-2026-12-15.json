@@ -1,0 +1,15 @@
+{
+  "commit": "fca6ee4085313a2fce650aaa189b9833b8430504",
+  "workflow_run": 49569692258,
+  "job": 152631543915,
+  "pcde_tests_passed": 103,
+  "handoff_tests_passed": 10,
+  "all_workflows_success": true,
+  "other_runs": [
+    49569692370,
+    49569692284,
+    49569692274,
+    49569692241
+  ],
+  "limitations": "Synthetic local approval assertions; no authenticated approval or enterprise readiness."
+}
