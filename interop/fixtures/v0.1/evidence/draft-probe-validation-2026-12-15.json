@@ -1,0 +1,141 @@
+{
+  "source_commit": "8a643bfeb2189c094b2ef6ade6724727bd6cbbc4",
+  "run_id": "49614477907",
+  "cli_version": "0.33.1",
+  "cli_sha256": "bfc8b2538da86fe239bc53658bbb63c1c8c510a293c1e6891aa5bea5d3c58746",
+  "probe_count": 6,
+  "passed": true,
+  "results": [
+    {
+      "case": "CORE-02/pqc-parameter-sets/schema-probe-1.6.json",
+      "sha256": "b3612b2eb17695e46c6f9fda4bc7f46ea361599479ea3e2ef78d35ebda26759d",
+      "spec_version": "1.6",
+      "local_schema_pass": true,
+      "local_error": null,
+      "official_cli_pass": true,
+      "cli_exit": 0,
+      "cli_args": [
+        "validate",
+        "--input-file",
+        "/home/runner/work/cbom-toolkit/cbom-toolkit/interop/fixtures/v0.1/CORE-02/pqc-parameter-sets/schema-probe-1.6.json",
+        "--input-format",
+        "json",
+        "--input-version",
+        "v1_6",
+        "--fail-on-errors"
+      ],
+      "stdout": "Validating JSON BOM...\nBOM validated successfully.\n",
+      "stderr": ""
+    },
+    {
+      "case": "CORE-02/pqc-parameter-sets/schema-probe-1.7.json",
+      "sha256": "31052cf410c0d6fc87091b15121bc8309bda232c0903081404dccd20fd4b55a0",
+      "spec_version": "1.7",
+      "local_schema_pass": true,
+      "local_error": null,
+      "official_cli_pass": true,
+      "cli_exit": 0,
+      "cli_args": [
+        "validate",
+        "--input-file",
+        "/home/runner/work/cbom-toolkit/cbom-toolkit/interop/fixtures/v0.1/CORE-02/pqc-parameter-sets/schema-probe-1.7.json",
+        "--input-format",
+        "json",
+        "--input-version",
+        "v1_7",
+        "--fail-on-errors"
+      ],
+      "stdout": "Validating JSON BOM...\nBOM validated successfully.\n",
+      "stderr": ""
+    },
+    {
+      "case": "CORE-03/family-only/schema-probe-1.6.json",
+      "sha256": "356ea0fc94a88168968fe580154d5afdcb7159383ae1dd8599fa272ef8b15deb",
+      "spec_version": "1.6",
+      "local_schema_pass": true,
+      "local_error": null,
+      "official_cli_pass": true,
+      "cli_exit": 0,
+      "cli_args": [
+        "validate",
+        "--input-file",
+        "/home/runner/work/cbom-toolkit/cbom-toolkit/interop/fixtures/v0.1/CORE-03/family-only/schema-probe-1.6.json",
+        "--input-format",
+        "json",
+        "--input-version",
+        "v1_6",
+        "--fail-on-errors"
+      ],
+      "stdout": "Validating JSON BOM...\nBOM validated successfully.\n",
+      "stderr": ""
+    },
+    {
+      "case": "CORE-03/family-only/schema-probe-1.7.json",
+      "sha256": "3853947246b1ce5a1b687e3565716582c67f9db682447a55ab0778371cb2855a",
+      "spec_version": "1.7",
+      "local_schema_pass": true,
+      "local_error": null,
+      "official_cli_pass": true,
+      "cli_exit": 0,
+      "cli_args": [
+        "validate",
+        "--input-file",
+        "/home/runner/work/cbom-toolkit/cbom-toolkit/interop/fixtures/v0.1/CORE-03/family-only/schema-probe-1.7.json",
+        "--input-format",
+        "json",
+        "--input-version",
+        "v1_7",
+        "--fail-on-errors"
+      ],
+      "stdout": "Validating JSON BOM...\nBOM validated successfully.\n",
+      "stderr": ""
+    },
+    {
+      "case": "CORE-07/missing-vs-empty/schema-probe-1.6.json",
+      "sha256": "d56c117ece983c2492473064973d920912c6bc9fd680d3430c0c28b78e0a34b4",
+      "spec_version": "1.6",
+      "local_schema_pass": true,
+      "local_error": null,
+      "official_cli_pass": true,
+      "cli_exit": 0,
+      "cli_args": [
+        "validate",
+        "--input-file",
+        "/home/runner/work/cbom-toolkit/cbom-toolkit/interop/fixtures/v0.1/CORE-07/missing-vs-empty/schema-probe-1.6.json",
+        "--input-format",
+        "json",
+        "--input-version",
+        "v1_6",
+        "--fail-on-errors"
+      ],
+      "stdout": "Validating JSON BOM...\nBOM validated successfully.\n",
+      "stderr": ""
+    },
+    {
+      "case": "CORE-07/missing-vs-empty/schema-probe-1.7.json",
+      "sha256": "d71fc4274ea289307373a2b4bd381891a7b1e377e74d431ea064fc63c23266af",
+      "spec_version": "1.7",
+      "local_schema_pass": true,
+      "local_error": null,
+      "official_cli_pass": true,
+      "cli_exit": 0,
+      "cli_args": [
+        "validate",
+        "--input-file",
+        "/home/runner/work/cbom-toolkit/cbom-toolkit/interop/fixtures/v0.1/CORE-07/missing-vs-empty/schema-probe-1.7.json",
+        "--input-format",
+        "json",
+        "--input-version",
+        "v1_7",
+        "--fail-on-errors"
+      ],
+      "stdout": "Validating JSON BOM...\nBOM validated successfully.\n",
+      "stderr": ""
+    }
+  ],
+  "scope": "draft structural probes only",
+  "registry_conformance": "not_established_by_validation",
+  "scanner_execution": "not_run",
+  "joint_approval": "pending",
+  "job_id": 152792482599
+}

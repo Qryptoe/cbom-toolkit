@@ -13,3 +13,7 @@ Official CLI validation: a dedicated workflow separately records local schema re
 Qryptoe's existing repository license is Apache-2.0; the pinned CryptoScan repository uses MIT. Propose Apache-2.0 for newly authored shared fixture source, JSON, expected outputs and spec documents, subject to both maintainers' explicit agreement and confirmation of contribution authority. Alternatively agree on a separate mutually acceptable permissive license before freezing. Neither existing project's license is changed. Preserve upstream notices and avoid copying implementation code or customer data into fixtures. No redistribution or relicensing of the other project's work is authorized by this proposal.
 
 Remaining gates: review official CLI evidence, mutual licensing decision, agree complete fixture-specific expectations and manifests including exact source bytes, then independently execute. Keep PR #3 draft and unmerged.
+
+## Recorded structural validation
+
+All six probes passed both validators on frozen commit `8a643bfeb2189c094b2ef6ade6724727bd6cbbc4` ([CI run](https://github.com/Qryptoe/cbom-toolkit/actions/runs/49614477907/job/152792482599)). [Retained report](evidence/draft-probe-validation-2026-12-15.json) preserves input hashes, exit codes and diagnostics. This closes the requested draft structural validation task only; it is not scanner execution or registry conformance, license agreement or joint approval.
