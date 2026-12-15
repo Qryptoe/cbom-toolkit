@@ -1,0 +1,69 @@
+{
+  "format": "qm50-compression-qualification-evidence/0.1",
+  "date": "2026-12-15",
+  "source_commit": "9a0ffe5b5d1063983d39b2fd6ebf09bc59d45bee",
+  "workflow_run": 49635992858,
+  "job_id": 152869680073,
+  "general_tests_run": 49635992408,
+  "tests_passed": 14,
+  "new_compression_tests_passed": 8,
+  "case_count": 7,
+  "cases_at_least_50_percent": 1,
+  "outcomes": {
+    "improved": 3,
+    "slower": 3,
+    "unchanged": 1
+  },
+  "results": [
+    {
+      "case": "small_shared",
+      "baseline_days": 13,
+      "alternative_days": 7,
+      "days_saved": 6,
+      "reduction_percent": 46.15384615384615
+    },
+    {
+      "case": "medium_shared",
+      "baseline_days": 31,
+      "alternative_days": 13,
+      "days_saved": 18,
+      "reduction_percent": 58.064516129032256
+    },
+    {
+      "case": "partial_coverage",
+      "baseline_days": 76,
+      "alternative_days": 52,
+      "days_saved": 24,
+      "reduction_percent": 31.57894736842105
+    },
+    {
+      "case": "validation_bottleneck",
+      "baseline_days": 11,
+      "alternative_days": 13,
+      "days_saved": -2,
+      "reduction_percent": -18.181818181818183
+    },
+    {
+      "case": "vendor_delay",
+      "baseline_days": 19,
+      "alternative_days": 38,
+      "days_saved": -19,
+      "reduction_percent": -100
+    },
+    {
+      "case": "adaptation_overhead",
+      "baseline_days": 17,
+      "alternative_days": 23,
+      "days_saved": -6,
+      "reduction_percent": -35.294117647058826
+    },
+    {
+      "case": "no_eligible_coverage",
+      "baseline_days": 13,
+      "alternative_days": 13,
+      "days_saved": 0,
+      "reduction_percent": 0
+    }
+  ],
+  "limitations": "Hypothetical equivalence, no monetary cost comparison, same resource capacities and validation tasks, not field results or global schedule optimality."
+}
