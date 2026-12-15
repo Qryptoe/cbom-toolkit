@@ -1,0 +1,39 @@
+{
+  "passed": true,
+  "review_requests": 5,
+  "approved_tasks_in_review": 0,
+  "explicit_plan_tasks": 3,
+  "expected_days": {
+    "optimistic": 15,
+    "baseline": 30,
+    "pessimistic": 51
+  },
+  "observed_days": {
+    "optimistic": 15,
+    "baseline": 30,
+    "pessimistic": 51
+  },
+  "deadline_status": {
+    "optimistic": "within_modeled_deadline",
+    "baseline": "within_modeled_deadline",
+    "pessimistic": "exceeds_modeled_deadline"
+  },
+  "missing_duration_completion": {
+    "optimistic": null,
+    "baseline": null,
+    "pessimistic": null
+  },
+  "limitations": "Synthetic explicit plan and durations only; no discovery-to-duration inference.",
+  "provenance": {
+    "commit": "47af58800f35307606a77bdd52933a3eef3980bb",
+    "workflow_run": 49568613111,
+    "job": 152627634269,
+    "pcde_tests_passed": 93,
+    "other_runs": [
+      49568613293,
+      49568613221,
+      49568613123,
+      49568613103
+    ]
+  }
+}
