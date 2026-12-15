@@ -1,0 +1,61 @@
+{
+  "format": "qryptoe-core05-producer-consumer-ci-evidence/0.1",
+  "date": "2026-12-15",
+  "status": "collaborator_ci_independently_inspected_not_joint_approval",
+  "producer": {
+    "repo": "munnamihir/cryptoscan-pqc",
+    "draft_pr": 21,
+    "commit": "25ce2e48870b0da3709ddc11d3c2c394b97839c6",
+    "workflow_run": 49620024749,
+    "job_id": 152812459596,
+    "unit_jobs": [
+      152812459633,
+      152812459642
+    ],
+    "test_source_blob": "f5385b223c88b5bec568bdf64439b99a7ae4bd07"
+  },
+  "consumer": {
+    "repo": "Qryptoe/cbom-toolkit",
+    "commit": "a3830a6ba7d0b218479e4b90cd9cf5228c394e36",
+    "draft_pr": 3
+  },
+  "identical_fixture_git_blob": "985112d8555fa8adab0827dac46aaec0d98f6698",
+  "results": [
+    {
+      "version": "1.6",
+      "producer_consumer_ci": "success",
+      "rsa_assets": 1,
+      "occurrence_lines": [
+        1,
+        2,
+        3,
+        6
+      ],
+      "operational_usage": "not_verified"
+    },
+    {
+      "version": "1.7",
+      "producer_consumer_ci": "success",
+      "rsa_assets": 1,
+      "occurrence_lines": [
+        1,
+        2,
+        3,
+        6
+      ],
+      "operational_usage": "not_verified"
+    }
+  ],
+  "negative_lines": [
+    4,
+    5,
+    7
+  ],
+  "limitations": [
+    "Inspected collaborator's exact commit, fixture source, tests and successful CI logs; not a Qryptoe-controlled independent rerun.",
+    "Current producer draft branch, not separate execution of v1.2.0 release commit.",
+    "Official CycloneDX CLI not independently verified for these actual generated CORE-05 artifacts; prior six hand-authored probes are separate.",
+    "No runtime use, final fixture agreement, licensing agreement or joint acceptance established.",
+    "No third-party implementation copied or obligations created."
+  ]
+}
