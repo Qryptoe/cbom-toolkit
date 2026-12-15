@@ -1,0 +1,71 @@
+{
+  "format": "qm50-native-hybrid-tls-local-observation/0.1",
+  "date": "2026-12-15",
+  "source_path": "tools/native/qm50_hybrid_tls.c",
+  "source_git_blob": "416cba7ea58555e89443807c085256845048c8c0",
+  "source_sha256": "e9e6b37a112e6a086b17b3a1ce0b4835811368478648e3631b325dccee232b9b",
+  "execution_environment": "existing isolated research container; not GitHub CI",
+  "compiler": "cc (Debian 14.2.0-19) 14.2.0",
+  "headers": "OpenSSL 3.5.7 9 Jun 2026",
+  "linked_runtime": "OpenSSL 3.5.5 27 Jan 2026",
+  "pkg_config_version": "3.5.7",
+  "binary_sha256": "fa4e488876bc9f44011c29697bdf6be1c1cc099d64b05102fcc07921ecf9fd39",
+  "linked_libraries": [
+    {
+      "path": "/lib/x86_64-linux-gnu/libssl.so.3",
+      "sha256": "85ed1546d2848ca2422cc67ff67fa49880a1ece5759f2765596b1bde79585da8"
+    },
+    {
+      "path": "/lib/x86_64-linux-gnu/libcrypto.so.3",
+      "sha256": "817bad46d13343da6b96045a0629d2d675f21f5d5aacf5546ab9d424fb601e2c"
+    }
+  ],
+  "command": "cc -std=c11 -Wall -Wextra -Werror -O2 hybrid_tls.c -o hybrid_tls $(pkg-config --cflags --libs openssl) && timeout 10 ./hybrid_tls",
+  "exit_code": 0,
+  "results": [
+    {
+      "case": "classical_control",
+      "status": "synthetic_tls_passed",
+      "tls_version": "TLSv1.3",
+      "group": "x25519",
+      "peer_verified": true,
+      "application_data_exchanged": true
+    },
+    {
+      "case": "hybrid_only",
+      "status": "synthetic_tls_passed",
+      "tls_version": "TLSv1.3",
+      "group": "X25519MLKEM768",
+      "peer_verified": true,
+      "application_data_exchanged": true
+    },
+    {
+      "case": "classical_client_hybrid_server",
+      "status": "handshake_rejected",
+      "reason": "no_suitable_key_share",
+      "application_data_exchanged": false
+    },
+    {
+      "case": "hybrid_client_classical_server",
+      "status": "handshake_rejected",
+      "reason": "no_suitable_key_share",
+      "application_data_exchanged": false
+    },
+    {
+      "case": "hybrid_wrong_hostname",
+      "status": "handshake_rejected",
+      "reason": "hostname_mismatch",
+      "application_data_exchanged": false
+    }
+  ],
+  "initial_attempt": "Build succeeded; first classical control failed case-sensitive comparison of returned x25519 and configured X25519. Corrected only comparison to strcasecmp; rerun exit 0.",
+  "limitations": [
+    "One local successful run, not independent verification or CI qualification.",
+    "Header/runtime mismatch and older runtime than current LTS patch; no pinned build provenance.",
+    "Same library on both peers, self-signed ephemeral ECDSA certificate directly trusted, not PQ signature authentication.",
+    "Group observed through native APIs at both peers; not separate wire-code/share-length verification.",
+    "No production, operational readiness, FIPS or migration-duration claim."
+  ],
+  "operational_security_verified": false,
+  "execution_authorized": false
+}

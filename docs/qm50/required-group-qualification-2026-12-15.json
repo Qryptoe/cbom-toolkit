@@ -1,0 +1,30 @@
+{
+  "format": "qm50-required-group-qualification/0.1",
+  "date": "2026-12-15",
+  "source_commit": "bbab70974073d2391a59fdd9e54b8ce75e07168f",
+  "workflow_run": 49656792050,
+  "job_id": 152944263475,
+  "general_tests_run": 49656792104,
+  "tests_passed": 105,
+  "runtime": "OpenSSL 3.0.13 30 Jan 2024",
+  "results": [
+    {
+      "required_group_code": 29,
+      "observed_group_code": 29,
+      "permitted": true,
+      "application_data_exchanged": true
+    },
+    {
+      "required_group_code": 4588,
+      "observed_group_code": 29,
+      "permitted": false,
+      "application_data_exchanged": false
+    }
+  ],
+  "hybrid_api_probe": {
+    "status": "unsupported_server_curve_api",
+    "exception_type": "ValueError",
+    "hybrid_handshake_executed": false
+  },
+  "limitations": "Post-handshake application gate only."
+}
