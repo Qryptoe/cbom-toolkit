@@ -1,0 +1,59 @@
+{
+  "passed": true,
+  "baseline_days": 30,
+  "pessimistic_days": 51,
+  "deadline_days": 30,
+  "options": [
+    {
+      "id": "combined",
+      "baseline_days": 22,
+      "pessimistic_days": 37,
+      "baseline_days_saved": 8,
+      "pessimistic_days_saved": 14,
+      "pessimistic_overrun_days": 7,
+      "passed": true
+    },
+    {
+      "id": "approval_earlier",
+      "baseline_days": 25,
+      "pessimistic_days": 41,
+      "baseline_days_saved": 5,
+      "pessimistic_days_saved": 10,
+      "pessimistic_overrun_days": 11,
+      "passed": true
+    },
+    {
+      "id": "pilot_faster",
+      "baseline_days": 27,
+      "pessimistic_days": 47,
+      "baseline_days_saved": 3,
+      "pessimistic_days_saved": 4,
+      "pessimistic_overrun_days": 17,
+      "passed": true
+    },
+    {
+      "id": "test_faster",
+      "baseline_days": 30,
+      "pessimistic_days": 51,
+      "baseline_days_saved": 0,
+      "pessimistic_days_saved": 0,
+      "pessimistic_overrun_days": 21,
+      "passed": true
+    }
+  ],
+  "baseline_unchanged": true,
+  "scope_status": "open_review_work",
+  "limitations": "Synthetic planner assumptions only. Not a promise of savings or readiness.",
+  "provenance": {
+    "commit": "fed8417dad114579b18d23944c08063a38686e9e",
+    "workflow_run": 49571143515,
+    "job": 152636710109,
+    "pcde_tests_passed": 112,
+    "other_runs": [
+      49571143607,
+      49571143544,
+      49571143491,
+      49571143464
+    ]
+  }
+}
