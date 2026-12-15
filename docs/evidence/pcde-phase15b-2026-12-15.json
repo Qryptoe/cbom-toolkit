@@ -1,0 +1,272 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "case": "stated_constraints",
+      "selected": {
+        "option_id": "alternative",
+        "status": "within_modeled_constraints_and_policy",
+        "cost_minor": 122000,
+        "worst_slack_days": 3,
+        "scenarios": {
+          "optimistic": {
+            "status": "complete_conditional_schedule",
+            "completion_days": 8,
+            "tasks": [
+              {
+                "id": "test",
+                "start_offset_days": 0,
+                "finish_offset_days": 2,
+                "duration_days": 2,
+                "precedence_and_gate_release_days": 0,
+                "resource_or_window_wait_days": 0,
+                "demand": {
+                  "engineer": 1
+                }
+              },
+              {
+                "id": "pilot",
+                "start_offset_days": 5,
+                "finish_offset_days": 8,
+                "duration_days": 3,
+                "precedence_and_gate_release_days": 5,
+                "resource_or_window_wait_days": 0,
+                "demand": {
+                  "engineer": 1,
+                  "change_team": 1
+                }
+              }
+            ],
+            "completion_date": "2027-01-02",
+            "current_deadline_slack_days": 12,
+            "original_deadline_slack_days": 12,
+            "days_recovered_vs_unconstrained_current": 5,
+            "days_recovered_vs_resource_screened_current": 5
+          },
+          "baseline": {
+            "status": "complete_conditional_schedule",
+            "completion_days": 12,
+            "tasks": [
+              {
+                "id": "test",
+                "start_offset_days": 0,
+                "finish_offset_days": 4,
+                "duration_days": 4,
+                "precedence_and_gate_release_days": 0,
+                "resource_or_window_wait_days": 0,
+                "demand": {
+                  "engineer": 1
+                }
+              },
+              {
+                "id": "pilot",
+                "start_offset_days": 7,
+                "finish_offset_days": 12,
+                "duration_days": 5,
+                "precedence_and_gate_release_days": 7,
+                "resource_or_window_wait_days": 0,
+                "demand": {
+                  "engineer": 1,
+                  "change_team": 1
+                }
+              }
+            ],
+            "completion_date": "2027-01-06",
+            "current_deadline_slack_days": 8,
+            "original_deadline_slack_days": 8,
+            "days_recovered_vs_unconstrained_current": 13,
+            "days_recovered_vs_resource_screened_current": 13
+          },
+          "pessimistic": {
+            "status": "complete_conditional_schedule",
+            "completion_days": 17,
+            "tasks": [
+              {
+                "id": "test",
+                "start_offset_days": 0,
+                "finish_offset_days": 8,
+                "duration_days": 8,
+                "precedence_and_gate_release_days": 0,
+                "resource_or_window_wait_days": 0,
+                "demand": {
+                  "engineer": 1
+                }
+              },
+              {
+                "id": "pilot",
+                "start_offset_days": 9,
+                "finish_offset_days": 17,
+                "duration_days": 8,
+                "precedence_and_gate_release_days": 9,
+                "resource_or_window_wait_days": 0,
+                "demand": {
+                  "engineer": 1,
+                  "change_team": 1
+                }
+              }
+            ],
+            "completion_date": "2027-01-11",
+            "current_deadline_slack_days": 3,
+            "original_deadline_slack_days": 3,
+            "days_recovered_vs_unconstrained_current": 29,
+            "days_recovered_vs_resource_screened_current": 29
+          }
+        },
+        "authorization": "hypothetical_not_approved"
+      },
+      "status": "lowest_cost_found_under_stated_model",
+      "qualified_option_ids": [
+        "alternative",
+        "higher_acceleration"
+      ],
+      "passed": true
+    },
+    {
+      "case": "unknown_alternative_cost",
+      "selected": {
+        "option_id": "higher_acceleration",
+        "status": "within_modeled_constraints_and_policy",
+        "cost_minor": 130000,
+        "worst_slack_days": 4,
+        "scenarios": {
+          "optimistic": {
+            "status": "complete_conditional_schedule",
+            "completion_days": 6,
+            "tasks": [
+              {
+                "id": "test",
+                "start_offset_days": 0,
+                "finish_offset_days": 2,
+                "duration_days": 2,
+                "precedence_and_gate_release_days": 0,
+                "resource_or_window_wait_days": 0,
+                "demand": {
+                  "engineer": 1
+                }
+              },
+              {
+                "id": "pilot",
+                "start_offset_days": 3,
+                "finish_offset_days": 6,
+                "duration_days": 3,
+                "precedence_and_gate_release_days": 3,
+                "resource_or_window_wait_days": 0,
+                "demand": {
+                  "engineer": 1,
+                  "change_team": 1
+                }
+              }
+            ],
+            "completion_date": "2026-12-31",
+            "current_deadline_slack_days": 14,
+            "original_deadline_slack_days": 14,
+            "days_recovered_vs_unconstrained_current": 7,
+            "days_recovered_vs_resource_screened_current": 7
+          },
+          "baseline": {
+            "status": "complete_conditional_schedule",
+            "completion_days": 10,
+            "tasks": [
+              {
+                "id": "test",
+                "start_offset_days": 0,
+                "finish_offset_days": 4,
+                "duration_days": 4,
+                "precedence_and_gate_release_days": 0,
+                "resource_or_window_wait_days": 0,
+                "demand": {
+                  "engineer": 1
+                }
+              },
+              {
+                "id": "pilot",
+                "start_offset_days": 5,
+                "finish_offset_days": 10,
+                "duration_days": 5,
+                "precedence_and_gate_release_days": 5,
+                "resource_or_window_wait_days": 0,
+                "demand": {
+                  "engineer": 1,
+                  "change_team": 1
+                }
+              }
+            ],
+            "completion_date": "2027-01-04",
+            "current_deadline_slack_days": 10,
+            "original_deadline_slack_days": 10,
+            "days_recovered_vs_unconstrained_current": 15,
+            "days_recovered_vs_resource_screened_current": 15
+          },
+          "pessimistic": {
+            "status": "complete_conditional_schedule",
+            "completion_days": 16,
+            "tasks": [
+              {
+                "id": "test",
+                "start_offset_days": 0,
+                "finish_offset_days": 8,
+                "duration_days": 8,
+                "precedence_and_gate_release_days": 0,
+                "resource_or_window_wait_days": 0,
+                "demand": {
+                  "engineer": 1
+                }
+              },
+              {
+                "id": "pilot",
+                "start_offset_days": 8,
+                "finish_offset_days": 16,
+                "duration_days": 8,
+                "precedence_and_gate_release_days": 8,
+                "resource_or_window_wait_days": 0,
+                "demand": {
+                  "engineer": 1,
+                  "change_team": 1
+                }
+              }
+            ],
+            "completion_date": "2027-01-10",
+            "current_deadline_slack_days": 4,
+            "original_deadline_slack_days": 4,
+            "days_recovered_vs_unconstrained_current": 30,
+            "days_recovered_vs_resource_screened_current": 30
+          }
+        },
+        "authorization": "hypothetical_not_approved"
+      },
+      "status": "lowest_cost_found_under_stated_model",
+      "qualified_option_ids": [
+        "higher_acceleration"
+      ],
+      "passed": true
+    },
+    {
+      "case": "change_team_blackout",
+      "selected": null,
+      "status": "no_qualifying_option_found",
+      "qualified_option_ids": [],
+      "passed": true
+    },
+    {
+      "case": "budget_reduction",
+      "selected": null,
+      "status": "no_qualifying_option_found",
+      "qualified_option_ids": [],
+      "passed": true
+    }
+  ],
+  "inputs_unchanged": true,
+  "limitations": "Synthetic fresh local constraints only; no operational authorization.",
+  "provenance": {
+    "commit": "37d14c01bf720272c17de7acef86ad7e4ae6a928",
+    "workflow_run": 49579822253,
+    "job": 152667816722,
+    "pcde_tests_passed": 179,
+    "other_runs": [
+      49579822246,
+      49579822220,
+      49579822201,
+      49579822162
+    ]
+  }
+}
