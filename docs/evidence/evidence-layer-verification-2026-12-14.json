@@ -1,0 +1,45 @@
+{
+  "cases": [
+    {
+      "case": "all-algorithms.json",
+      "asset_count": 36,
+      "occurrences_preserved": 36,
+      "expected_occurrences": 36,
+      "raw_values_preserved": true,
+      "strict_exposure_and_graph_unchanged": true,
+      "name_candidate_statuses": {
+        "no_exact_name_match": 22,
+        "unverified_name_candidate": 14
+      },
+      "passed": true
+    },
+    {
+      "case": "sample.json",
+      "asset_count": 8,
+      "occurrences_preserved": 14,
+      "expected_occurrences": 14,
+      "raw_values_preserved": true,
+      "strict_exposure_and_graph_unchanged": true,
+      "name_candidate_statuses": {
+        "no_exact_name_match": 5,
+        "unverified_name_candidate": 3
+      },
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "limitations": "Synthetic evidence only; candidates are not confirmed identities or use.",
+  "provenance": {
+    "research_commit": "50a868c96a7bfdfc9670314af3048e455d8f587b",
+    "frozen_consumer": "213365d00f1b6821fc84fa15d75ee28b71df6ff1",
+    "producer_commit": "112685ec8e8a77c84329c05eb7cef223d3cb452c",
+    "interop_run": 49458816823,
+    "producer_job": 152250486732,
+    "consumer_job": 152250564092,
+    "regression_run": 49458816832,
+    "regression_tests_per_environment": 113,
+    "regression_jobs_passed": 6,
+    "dependency_audit": "No known vulnerabilities found",
+    "source": "JSON emitted in successful consumer job logs"
+  }
+}

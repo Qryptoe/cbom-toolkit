@@ -9,6 +9,23 @@ from pathlib import Path
 from qryptoe_cbom import inspect_bom
 from qryptoe_cbom.input import read_document
 
+def coverage_partition(assets):
+    """Partition by strict result first; candidate leads never count as strict matches."""
+    counts = {"strict_classification_not_unclassified": 0,
+              "unclassified_candidate_only": 0,
+              "unclassified_candidate_conflict": 0,
+              "unclassified_no_candidate": 0}
+    for asset in assets:
+        if asset["exposure"]["classification"] != "unclassified":
+            counts["strict_classification_not_unclassified"] += 1
+        elif asset["name_candidate"]["status"] == "unverified_name_candidate":
+            counts["unclassified_candidate_only"] += 1
+        elif asset["name_candidate"]["status"] == "candidate_conflict":
+            counts["unclassified_candidate_conflict"] += 1
+        else:
+            counts["unclassified_no_candidate"] += 1
+    return counts
+
 def compare(path, baseline):
     doc = read_document(path)
     run = subprocess.run([sys.executable, "-m", "qryptoe_cbom", str(path), "--validate"],
@@ -17,6 +34,7 @@ def compare(path, baseline):
     current = inspect_bom(doc, evidence_summary=True, name_candidates=True)
     raw = inspect_bom(doc, include_evidence=True)
     statuses = Counter(a["name_candidate"]["status"] for a in current["assets"])
+    coverage = coverage_partition(current["assets"])
     original = {c["bom-ref"]: c for c in doc["components"]}
     raw_ok = all(a["producer_evidence"]["reported_values"] == {
         k: original[a["bom_ref"]][k] for k in ("evidence", "properties", "cryptoProperties")
@@ -30,7 +48,8 @@ def compare(path, baseline):
     return {"case": path.name, "asset_count": len(current["assets"]),
             "occurrences_preserved": count, "expected_occurrences": expected,
             "raw_values_preserved": raw_ok, "strict_exposure_and_graph_unchanged": strict_equal,
-            "name_candidate_statuses": dict(sorted(statuses.items())), "passed": ok}
+            "name_candidate_statuses": dict(sorted(statuses.items())),
+            "disjoint_coverage": coverage, "passed": ok and sum(coverage.values()) == len(current["assets"])}
 
 def main():
     p = argparse.ArgumentParser()

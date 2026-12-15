@@ -41,3 +41,7 @@ CryptoScan's CycloneDX 1.6 output cannot use the later 1.7 algorithmFamily field
 4. Follow-on test: compare an agreed set of minimal fixtures with identical provenance and explicit unknowns. No migration schedule can be derived from these source findings alone; actual tasks, prerequisites, resource estimates and external gates are required.
 
 No source changes were made to either frozen candidate or CryptoScan. This report is research-branch documentation only. No independent security review, broad conformance claim or formal collaboration is implied.
+
+## Follow-on evidence layer
+
+An isolated research implementation now preserves opt-in producer evidence and exact-name review candidates. The [verified evidence-layer results](evidence-layer.md#verified-results) show preservation of all 14 and 36 occurrence records, respectively, with strict exposure and graph output unchanged. This addresses a consumer-side evidence gap without modifying CryptoScan's source or inferring runtime use.
