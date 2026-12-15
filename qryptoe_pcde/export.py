@@ -139,10 +139,22 @@ def reconcile(tokens, objects, libraries):
                "limitations": "Local observations only; not an authenticated inventory or evidence of operational use."}
     return bom, sidecar
 
-def discover(root, workers=2):
-    # Independent discovery passes for now; no all-channel single-read claim.
-    return reconcile(scan(root, "parallel" if workers > 1 else "serial", workers),
-                     scan_structured(root), scan_dependencies(root))
+def discover(root, workers=2, mode="shared"):
+    if mode == "shared":
+        from .shared import discover_shared
+        reports, metrics = discover_shared(root, workers)
+    elif mode == "independent":
+        reports = (scan(root, "parallel" if workers > 1 else "serial", workers),
+                   scan_structured(root), scan_dependencies(root))
+        metrics = {"mode": mode, "inventory_passes": 3,
+                   "read_attempts": sum(r["read_attempts"] for r in reports),
+                   "bytes_read": sum(r["bytes_read"] for r in reports),
+                   "workers_requested": workers}
+    else:
+        raise ValueError("Unknown discovery mode")
+    bom, evidence = reconcile(*reports)
+    evidence["discovery_metrics"] = metrics
+    return bom, evidence
 
 def main():
     p = argparse.ArgumentParser(description="Experimental PCDE CycloneDX evidence export")
@@ -150,13 +162,14 @@ def main():
     p.add_argument("--output", required=True, type=Path)
     p.add_argument("--evidence-output", required=True, type=Path)
     p.add_argument("--workers", type=int, default=2)
+    p.add_argument("--mode", choices=["shared", "independent"], default="shared")
     a = p.parse_args()
     try:
         root = Path(a.directory).resolve(strict=True)
         targets = [a.output.resolve(), a.evidence_output.resolve()]
         if targets[0] == targets[1] or any(x == root or root in x.parents for x in targets):
             raise ValueError("Use distinct output paths outside scan root")
-        bom, evidence = discover(a.directory, a.workers)
+        bom, evidence = discover(a.directory, a.workers, a.mode)
         # Exclusive creation: never overwrite existing output files.
         if any(x.exists() or x.is_symlink() for x in (a.output, a.evidence_output)):
             raise ValueError("Output already exists")

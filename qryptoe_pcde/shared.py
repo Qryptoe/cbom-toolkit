@@ -1,0 +1,113 @@
+"""Single-inventory, single-read routing for all discovery channels."""
+from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
+from . import detectors, engine, structured, dependencies
+
+FORMATS = {"token": "qryptoe-pcde-observations/0.1",
+           "public_object": "qryptoe-pcde-public-object-observations/0.1",
+           "library": "qryptoe-pcde-library-observations/0.1"}
+MAX_BATCH_FILES = 16
+
+def routes(relative):
+    p = Path(relative)
+    if p.name.startswith("."):
+        return ()
+    result = []
+    if p.suffix.lower() in engine.EXTENSIONS:
+        result.append("token")
+    if p.suffix.lower() in structured.EXTENSIONS:
+        result.append("public_object")
+    if p.name in dependencies.FILENAMES:
+        result.append("library")
+    return tuple(result)
+
+def _file(task):
+    path, rel = task
+    targets = routes(rel)
+    raw, reason, size = engine.read_bytes(path)
+    records = {channel: [] for channel in targets}
+    gaps = {channel: [] for channel in targets}
+    if reason:
+        for channel in targets:
+            gaps[channel].append(reason)
+        return rel, records, gaps, size
+    if "public_object" in targets:
+        rows, reasons = structured.detect_objects(raw, Path(rel).suffix.lower(), structured._crypto())
+        records["public_object"] = [{"path": rel, **row,
+                                      "status": "parsed_public_object_not_operationally_verified"} for row in rows]
+        gaps["public_object"].extend(reasons)
+    if "token" in targets or "library" in targets:
+        try:
+            text = raw.decode("utf-8")
+        except UnicodeError:
+            for channel in ("token", "library"):
+                if channel in targets:
+                    gaps[channel].append("invalid_utf8")
+        else:
+            if "token" in targets:
+                records["token"] = [{"path": rel, "line": line, "column": col, "detector": group,
+                                     "label": label, "status": "source_reference_not_verified"}
+                                    for line, col, group, label in detectors.detect(text)]
+            if "library" in targets:
+                rows, reasons = dependencies.detect_manifest(text, Path(rel).name)
+                records["library"] = [{"path": rel, **row} for row in rows]
+                gaps["library"].extend(reasons)
+    return rel, records, gaps, size
+
+def discover_shared(root, workers=2):
+    if type(workers) is not int or not 1 <= workers <= 8:
+        raise ValueError("Workers must be an integer from 1 to 8")
+    # Fail early when optional parser is missing, even on empty corpora.
+    structured._crypto()
+    paths, excluded = engine.inventory(Path(root), engine.EXTENSIONS | structured.EXTENSIONS)
+    reports = {k: {"format": v, "observations": [], "coverage_gaps": []} for k,v in FORMATS.items()}
+    attempts = total = count = 0
+    routed = {k: 0 for k in FORMATS}
+    def gap(channel, rel, reason):
+        nonlocal count
+        reports[channel]["coverage_gaps"].append({"path": rel, "reason": reason})
+        count += 1
+        if count > engine.MAX_FINDINGS:
+            raise ValueError("Unified report limit exceeded")
+    # Keep prior per-channel exclusions, even for files eligible only elsewhere.
+    for rel, reason in excluded:
+        targets = routes(rel)
+        for channel in reports:
+            if reason == "directory_excluded" or channel in targets:
+                gap(channel, rel, reason)
+            elif channel != "library":
+                gap(channel, rel, "file_type_excluded")
+    for _, rel in paths:
+        targets = routes(rel)
+        for channel in reports:
+            if channel in targets:
+                routed[channel] += 1
+            elif channel != "library":
+                gap(channel, rel, "file_type_excluded")
+    def consume(results):
+        nonlocal attempts, total, count
+        for rel, records, gaps, size in results:
+            attempts += 1
+            total += size
+            if total > engine.MAX_TOTAL_BYTES:
+                raise ValueError("Actual bytes exceed unified corpus limit")
+            for channel, rows in records.items():
+                reports[channel]["observations"].extend(rows)
+                count += len(rows)
+                if count > engine.MAX_FINDINGS:
+                    raise ValueError("Unified report limit exceeded")
+            for channel, reasons in gaps.items():
+                for reason in reasons:
+                    gap(channel, rel, reason)
+    if workers > 1 and paths:
+        with ProcessPoolExecutor(max_workers=workers) as pool:
+            for i in range(0, len(paths), MAX_BATCH_FILES):
+                consume(pool.map(_file, paths[i:i+MAX_BATCH_FILES]))
+    else:
+        consume(map(_file, paths))
+    for report in reports.values():
+        report["coverage_gaps"].sort(key=lambda g: (g["path"], g["reason"]))
+    metrics = {"mode": "shared", "inventory_passes": 1, "eligible_files": len(paths),
+               "read_attempts": attempts, "bytes_read": total, "routed_file_counts": routed,
+               "workers_requested": workers}
+    return tuple(reports.values()), metrics

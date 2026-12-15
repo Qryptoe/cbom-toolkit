@@ -120,6 +120,21 @@ def npm_lock_detector(doc):
                         version, "lock_entry", "recorded_version" if version else "version_not_resolved"))
     return rows, gaps
 
+def detect_manifest(text, filename):
+    try:
+        if filename == "pyproject.toml":
+            rows, reasons = python_detector(tomllib.loads(text))
+        else:
+            doc = json.loads(text, object_pairs_hook=unique_object, parse_constant=reject_constant,
+                             parse_float=finite_float)
+            if not isinstance(doc, dict):
+                raise ValueError("Expected manifest object")
+            rows, reasons = (npm_manifest_detector(doc) if filename == "package.json"
+                             else npm_lock_detector(doc))
+    except (ValueError, RecursionError):
+        rows, reasons = [], ["unparsed_manifest"]
+    return rows, reasons
+
 def scan_dependencies(root):
     paths, excluded = inventory(Path(root), {".toml", ".json"}, filenames=FILENAMES)
     # Non-target files are out of scope rather than per-file discovery failures.
@@ -134,19 +149,7 @@ def scan_dependencies(root):
         if reason:
             gaps.append({"path": relative, "reason": reason})
             continue
-        try:
-            filename = Path(relative).name
-            if filename == "pyproject.toml":
-                rows, reasons = python_detector(tomllib.loads(text))
-            else:
-                doc = json.loads(text, object_pairs_hook=unique_object, parse_constant=reject_constant,
-                                 parse_float=finite_float)
-                if not isinstance(doc, dict):
-                    raise ValueError("Expected manifest object")
-                rows, reasons = (npm_manifest_detector(doc) if filename == "package.json"
-                                 else npm_lock_detector(doc))
-        except (ValueError, RecursionError):
-            rows, reasons = [], ["unparsed_manifest"]
+        rows, reasons = detect_manifest(text, Path(relative).name)
         findings.extend({"path": relative, **entry} for entry in rows)
         gaps.extend({"path": relative, "reason": why} for why in reasons)
         if len(findings) + len(gaps) > MAX_FINDINGS:

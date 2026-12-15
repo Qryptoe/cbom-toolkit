@@ -46,22 +46,28 @@ def inventory(root, extensions=EXTENSIONS, filenames=None):
                 raise ValueError("Inventory exceeds configured corpus limit")
     return sorted(paths), sorted(skipped)
 
-def read_text(path):
+def read_bytes(path):
     try:
         flags = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0)
         fd = os.open(path, flags)
         with os.fdopen(fd, "rb") as stream:
             if not stat.S_ISREG(os.fstat(stream.fileno()).st_mode):
-                return None, None, "non_regular_file", 0
+                return None, "non_regular_file", 0
             raw = stream.read(MAX_FILE_BYTES + 1)
         if len(raw) > MAX_FILE_BYTES:
-            return None, None, "file_size_limit", len(raw)
-        text = raw.decode("utf-8")
-    except UnicodeError:
-        return None, None, "invalid_utf8", len(raw)
+            return None, "file_size_limit", len(raw)
     except OSError:
-        return None, None, "read_error", 0
-    return raw, text, None, len(raw)
+        return None, "read_error", 0
+    return raw, None, len(raw)
+
+def read_text(path):
+    raw, reason, count = read_bytes(path)
+    if reason:
+        return None, None, reason, count
+    try:
+        return raw, raw.decode("utf-8"), None, count
+    except UnicodeError:
+        return None, None, "invalid_utf8", count
 
 def _read_detect(task):
     path, rel, groups = task

@@ -1,0 +1,26 @@
+{
+  "commit": "22cca2d03df11c9502b4e62fa5bcebcc7167e830",
+  "workflow_run": 49546427076,
+  "job": 152548808934,
+  "conclusion": "success",
+  "pcde_tests_passed": 49,
+  "schema": {
+    "status": "passed",
+    "official_cli_exit": 0
+  },
+  "components": 7,
+  "cryptographic_assets": 5,
+  "observations": {
+    "token": 5,
+    "public_object": 2,
+    "library": 2
+  },
+  "unexported_observations": 1,
+  "dependency_edges": 0,
+  "regression_run": 49546426956,
+  "regression_conclusion": "success",
+  "benchmark_run": 49546426746,
+  "benchmark_conclusion": "failure",
+  "benchmark_failure": "Missing jsonschema dependency in workflow executing export tests; seven errors, eight optional structured tests skipped.",
+  "limitations": "Synthetic inputs only."
+}

@@ -1,6 +1,6 @@
 # Phase 5 — evidence reconciliation and CycloneDX 1.7 export
 
-Research implementation; verification pending. Three independent discovery passes run on the same authorized, stable local directory. This is not yet a single-read pipeline across all channels and the adaptive cache is not used by the export command.
+Phase 5 verified: [recorded CI evidence](evidence/pcde-phase5-2026-12-15.json). All 49 PCDE tests passed in the export workflow, and both schema validators accepted the generated inventory (7 components, 5 crypto assets, 0 graph edges). Separate performance workflow failed due to missing jsonschema; dependency installation corrected in Phase 6. The new default shared coordinator is implemented but verification pending. Adaptive cache is not yet integrated into export.
 
 ```sh
 python -m pip install -r requirements-pcde-structured.txt -r requirements-validation.txt
@@ -20,3 +20,7 @@ Output paths must be distinct, outside the input root, and not already exist. Ex
 Local pinned schema validation and the existing consumer run before output. The independent pinned CycloneDX CLI is exercised in CI with generated synthetic certificates/public keys, tokens and manifests. No real keys, customer inputs or proprietary data uploaded. No claim of enterprise coverage or confirmed runtime usage. The current consumer will correctly leave textual algorithm references unclassified.
 
 Next: verify end-to-end results; test richer mixed evidence and improve workload dispatch across discovery channels. Release candidate remains frozen.
+
+## Phase 6 — shared coordinator
+
+One inventory, one bounded raw read per eligible file, route by suffix/name. Token and manifest detectors share UTF-8 decoding. Structured object detectors receive raw bytes. Worker count 1–8; bounded batches of 16. The independent three-pass implementation remains available via `--mode independent` for comparison. No cross-channel cache yet. Synthetic benchmark compares 60 mixed projects (240 eligible files, 360 independent read attempts) using serial execution and checks CBOM, sidecar evidence and exclusion equivalence. No real-world speedup claim until measured. Combined input and report limits are intentionally stricter than separate passes. Stable authorized local directories only.
