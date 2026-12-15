@@ -133,6 +133,7 @@ def reforecast(bom,evidence,approval,snapshot):
             "reported_actual_completion_date":actual_complete,
             "original_deadline":old.get("deadline"),"current_deadline":assumptions.get("deadline"),
             "deadline_override":deepcopy(override),"baseline":original["forecast"],"remaining_forecast":revised,
+            "remaining_sequence":sequence,"remaining_assumptions":assumptions,
             "comparisons":comparisons,"resource_screening_status":"requires_new_as_of_aligned_resource_model",
             "limitations":["Cumulative local assertions, not independently verified progress or gate authorization.",
                            "All remaining durations and pending gate estimates explicitly supplied; no subtraction of elapsed time from baseline estimates.",

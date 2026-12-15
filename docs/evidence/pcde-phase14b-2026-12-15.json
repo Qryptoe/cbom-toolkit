@@ -1,0 +1,72 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "case": "deterioration",
+      "severity": "critical",
+      "alert_codes": [
+        "current_deadline_overrun",
+        "baseline_completion_deterioration",
+        "baseline_completion_moved_later",
+        "resource_screening_not_current",
+        "unresolved_scope"
+      ],
+      "trend": {
+        "status": "compared",
+        "previous_snapshot_sha256": "2b66a2e031f6354830b6ba02c9ab99a3d70214f743c4b358752619ee1cc0b659",
+        "previous_as_of": "2026-12-24",
+        "completion_movement_days": {
+          "optimistic": 1,
+          "baseline": 1,
+          "pessimistic": 1
+        }
+      },
+      "passed": true
+    },
+    {
+      "case": "deadline_extension",
+      "severity": "warning",
+      "alert_codes": [
+        "baseline_completion_deterioration",
+        "current_deadline_overrun",
+        "original_deadline_overrun_preserved",
+        "resource_screening_not_current",
+        "unresolved_scope"
+      ],
+      "trend": {
+        "status": "previous_snapshot_not_supplied",
+        "previous_snapshot_sha256": null,
+        "completion_movement_days": null
+      },
+      "passed": true
+    },
+    {
+      "case": "missing_gate_estimate",
+      "severity": "warning",
+      "alert_codes": [
+        "completion_indeterminate",
+        "resource_screening_not_current",
+        "unresolved_scope"
+      ],
+      "trend": {
+        "status": "previous_snapshot_not_supplied",
+        "previous_snapshot_sha256": null,
+        "completion_movement_days": null
+      },
+      "passed": true
+    }
+  ],
+  "limitations": "Synthetic snapshots and policy thresholds only; no alert delivery or continuous monitor.",
+  "provenance": {
+    "commit": "96da15723e38d4b18e01647c94b031f7cf05ea1b",
+    "workflow_run": 49576290681,
+    "job": 152655150599,
+    "pcde_tests_passed": 161,
+    "other_runs": [
+      49576290727,
+      49576290647,
+      49576290644,
+      49576290614
+    ]
+  }
+}
