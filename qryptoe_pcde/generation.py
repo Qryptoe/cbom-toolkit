@@ -41,8 +41,8 @@ def manifest_for(documents):
             "authenticity": "not_authenticated"}
 
 
-def verify_generation(directory):
-    """Reject absent, malformed or mismatched completion records."""
+def load_verified_generation(directory):
+    """Load one verified content snapshot; trusted stable directory required."""
     directory = Path(directory)
     private_directory(directory)
     paths = [directory / name for name in (MARKER, *NAMES)]
@@ -56,7 +56,12 @@ def verify_generation(directory):
     bom, evidence, review = documents
     if review != build_review(bom, evidence):
         raise ValueError("Generation review mismatch")
-    return marker
+    return marker, documents
+
+
+def verify_generation(directory):
+    """Reject absent, malformed or mismatched completion records."""
+    return load_verified_generation(directory)[0]
 
 
 def generate(root, directory, workers=2):
