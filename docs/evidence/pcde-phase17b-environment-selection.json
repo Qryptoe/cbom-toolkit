@@ -1,0 +1,56 @@
+{
+  "format": "qryptoe-pcde-environment-selection/0.1",
+  "date": "2026-12-15",
+  "status": "candidate_selected_host_unassigned",
+  "engine_commit": "a64ad8517060a0961267cbd7a3f43770e7a56370",
+  "qualification_commit": "453e07e6c1ad638db4c015528b237e6b5c307030",
+  "selection": {
+    "type": "disposable_full_linux_vm",
+    "os_candidate": "Debian 13",
+    "architecture": "x86_64",
+    "vcpu": 2,
+    "memory_gib": 4,
+    "storage_gib_min": 40,
+    "python": "3.12.16",
+    "capacity_basis": "proposed synthetic qualification starting point; not measured commercial capacity"
+  },
+  "acquisition_order": [
+    "existing authorized disposable full VM",
+    "temporary cloud VM after explicit spending approval"
+  ],
+  "candidate_pricing": {
+    "provider": "DigitalOcean",
+    "plan": "Basic regular 2 vCPU / 4 GiB / 80 GiB",
+    "advertised_monthly_usd": 24,
+    "advertised_hourly_usd": 0.03571,
+    "source": "https://www.digitalocean.com/pricing/droplets",
+    "checked_on": "2026-12-15",
+    "limitations": "advertised reference only; actual plan, region, taxes, add-ons and availability must be verified; no purchase or provisioning"
+  },
+  "requirements": [
+    "authorized owner and disposable test scope",
+    "approved patched OS image and exact interpreter provenance",
+    "non-root test account; no privileged fallback",
+    "cgroup v2 CPU memory and pids controllers; delegated systemd user manager",
+    "unprivileged namespace creation under existing approved host policy",
+    "isolated writable storage and read-only authorized synthetic source",
+    "network restrictions during execution; separate dependency acquisition",
+    "private evidence retention and teardown"
+  ],
+  "operator_acceptance": {
+    "owner": null,
+    "host_id": null,
+    "approved_cost_usd": null,
+    "approved_scope": null,
+    "os_image_digest": null,
+    "interpreter_provenance": null,
+    "network_policy": null,
+    "source_scope": null,
+    "teardown_plan": null,
+    "authorization_evidence": null
+  },
+  "preflight_status": "not_run_on_candidate",
+  "combined_execution": "not_run",
+  "security_gate": "open",
+  "pilot_gate": "blocked"
+}

@@ -1,0 +1,31 @@
+{
+  "format": "qryptoe-pcde-phase17a-verification/0.1",
+  "source_commit": "453e07e6c1ad638db4c015528b237e6b5c307030",
+  "date": "2026-12-15",
+  "successful_workflows": [
+    49615931716,
+    49615931776,
+    49615931924,
+    49615931911,
+    49615931830,
+    49615931756
+  ],
+  "export_job": 152797729023,
+  "integrated_tests_passed": 220,
+  "locked_replay_tests_passed": 220,
+  "new_preflight_tests_passed": 2,
+  "reliability_controls_passed_each": 34,
+  "runtime_controls_passed_each": 7,
+  "retained_lock_verified": true,
+  "advisory": "no known vulnerabilities reported in audited package scope",
+  "storage": {
+    "run_id": 49615931958,
+    "job_id": 152797730520,
+    "conclusion": "failure",
+    "status": "environment_blocked_before_mount",
+    "diagnostic": "unshare: write failed /proc/self/uid_map: Operation not permitted"
+  },
+  "combined_execution": "not_qualified",
+  "security_gate": "open",
+  "pilot_gate": "blocked"
+}
