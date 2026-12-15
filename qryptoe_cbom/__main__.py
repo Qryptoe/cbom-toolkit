@@ -4,6 +4,7 @@ import sys
 from pathlib import Path
 from . import inspect_bom
 from .schema import validate_bom
+from .planning import sequence_plan
 
 def _unique_object(pairs):
     result = {}
@@ -20,6 +21,7 @@ def main():
     parser = argparse.ArgumentParser(description="Inspect a local CycloneDX JSON inventory")
     parser.add_argument("input", type=Path)
     parser.add_argument("--validate", action="store_true", help="Validate against pinned offline CycloneDX JSON schemas")
+    parser.add_argument('--plan', type=Path, help='Optional explicit migration work-item plan')
     args = parser.parse_args()
     try:
         document = json.loads(args.input.read_text(encoding="utf-8"),
@@ -27,6 +29,10 @@ def main():
         validation = validate_bom(document) if args.validate else None
         report = inspect_bom(document)
         report["schema_validation"] = validation or {"status": "not_requested"}
+        if args.plan is not None:
+            plan = json.loads(args.plan.read_text(encoding="utf-8"), object_pairs_hook=_unique_object,
+                              parse_constant=_reject_constant)
+            report["migration_sequence"] = sequence_plan(report, plan)
     except (OSError, ValueError, RecursionError) as exc:
         print(f"Input error: {exc}", file=sys.stderr)
         return 2

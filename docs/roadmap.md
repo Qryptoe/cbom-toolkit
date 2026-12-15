@@ -6,10 +6,13 @@
 - [x] Reported dependency traversal, separate implementation relationships, missing entries and unresolved references.
 - [x] Expanded dependency test suite passed CI (18 tests).
 - [x] Version-pinned local schema validation and documented provenance implemented.
-- [ ] Verify schema validation CI after correcting the 1.6 fixture (algorithmFamily is 1.7-only); independent CLI interoperability pending.
+- [x] Schema validation and exposure regression suite passed on Python 3.11, 3.12 and 3.13 (42 tests).
+- [ ] Independent CycloneDX CLI interoperability.
 - [x] Initial identifier-based exposure rules and mixed combiner review implemented.
-- [ ] Verify expanded CI and broaden classification coverage.
-- [ ] Migration sequencing with explicit evidence and planning assumptions.
+- [ ] Broaden classification coverage.
+- [x] Explicit migration prerequisite sequencing, blocked-task propagation and evidence-gap reporting implemented.
+- [ ] Verify sequencing CI.
+- [ ] Duration scenarios, critical-path estimates and deadline analysis with explicit planning inputs.
 - [ ] Cross-tool interoperability tests and reproducible upstream contribution proposals.
 
 No completeness, regulatory compliance or migration deadline claims are inferred from inventory data alone. Synthetic data only.

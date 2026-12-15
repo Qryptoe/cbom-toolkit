@@ -1,0 +1,63 @@
+{
+  "format": "qryptoe-migration-plan/0.1",
+  "tasks": [
+    {
+      "id": "inventory",
+      "title": "Confirm synthetic RSA usage",
+      "asset_refs": [
+        "rsa"
+      ],
+      "status": "complete"
+    },
+    {
+      "id": "design",
+      "title": "Evaluate signature replacement options",
+      "asset_refs": [
+        "rsa"
+      ],
+      "prerequisites": [
+        "inventory"
+      ]
+    },
+    {
+      "id": "test",
+      "title": "Run compatibility and signature verification tests",
+      "asset_refs": [
+        "rsa"
+      ],
+      "prerequisites": [
+        "design"
+      ]
+    },
+    {
+      "id": "rollout",
+      "title": "Pilot deployment after approval",
+      "asset_refs": [
+        "rsa"
+      ],
+      "prerequisites": [
+        "test"
+      ],
+      "external_blockers": [
+        "Change approval not yet received"
+      ]
+    },
+    {
+      "id": "verify",
+      "title": "Validate pilot evidence",
+      "asset_refs": [
+        "rsa"
+      ],
+      "prerequisites": [
+        "rollout"
+      ]
+    },
+    {
+      "id": "unknown",
+      "title": "Identify unclassified cryptographic asset",
+      "asset_refs": [
+        "unknown"
+      ]
+    }
+  ]
+}

@@ -9,6 +9,7 @@ Early-stage research toolkit for turning CycloneDX cryptography inventories into
 - Report explicitly recorded quantum security levels and missing evidence without inferring compliance.
 - Analyze reported direct and transitive dependencies, distinguish implementation (provides) from dependency (dependsOn), and expose unresolved references and opaque graph entries.
 - Flag reported classical exposure, recognized PQC identifiers, contradictory claims, missing evidence and mixed combiners for review.
+- Sequence explicit migration work items, expose unresolved gates and identify unmapped review candidates.
 - Produce deterministic JSON output suitable for review and downstream tooling.
 
 This is a structural inspection utility, **not** a vulnerability scanner or quantum-readiness certification. Optional JSON schema validation does not establish complete semantic conformance. Inventory completeness, actual cryptographic usage, supplier claims and migration feasibility require independent evidence.
@@ -22,6 +23,7 @@ python -m qryptoe_cbom examples/synthetic-cbom.json
 python -m qryptoe_cbom examples/synthetic-dependencies.json
 python -m pip install -r requirements-validation.txt
 python -m qryptoe_cbom --validate examples/synthetic-dependencies.json
+python -m qryptoe_cbom --validate examples/synthetic-dependencies.json --plan examples/synthetic-migration-plan.json
 python -m unittest discover -s tests -v
 ```
 
@@ -40,3 +42,5 @@ See [contribution guidelines](CONTRIBUTING.md) and [security policy](SECURITY.md
 Licensed under [Apache License 2.0](LICENSE). See [dependency analysis methodology](docs/dependency-analysis.md) for the exact interpretation and limitations of the report.
 
 See [exposure classification](docs/exposure-classification.md) for supported identifiers, source references and limitations.
+
+See [migration sequencing](docs/migration-sequencing.md) for the separate planning format and precedence semantics.
