@@ -19,7 +19,7 @@ class ReleaseToolsTests(unittest.TestCase):
 
     def test_interoperability_fixture_expectations(self):
         entries = list(cases())
-        self.assertEqual(len(entries),10)
+        self.assertEqual(len(entries),12)
         for name,doc,expected in entries:
             with self.subTest(name=name):
                 if expected:

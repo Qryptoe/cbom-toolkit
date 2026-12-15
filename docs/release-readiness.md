@@ -12,7 +12,7 @@ Proposed version: 0.1.0 (experimental, not an official release or certified prod
 - [ ] Review dependency security, OID/parameter rule provenance, input resource bounds and error handling.
 - [ ] Independent code review, including privacy and malformed inputs.
 - [ ] Review public documentation, select a release commit and publish a tagged release.
-- [x] [Draft community proposal](community-proposal.md) prepared; paired example and upstream submission pending.
+- [x] [Draft community proposal](community-proposal.md) prepared; paired example committed; expanded verification and upstream discussion pending.
 
 ## Independent interoperability
 
@@ -26,6 +26,6 @@ Verified median seconds for 100, 1000 and 5000 assets: 0.001522, 0.015630, 0.100
 
 ## Security review findings (initial review, not an audit)
 
-Local-only schema resolution and no credential/network discovery reduce unintended disclosure. However, JSON documents and reports are still sensitive. The toolkit has no hardened parser/resource-isolation boundary; deep or highly connected graphs can consume disproportionate CPU or memory. Run only on authorized, trusted inputs in a constrained environment. Error messages can contain input values; do not upload logs or reports without sanitization. The schema manifest verifies consistency, not publisher authenticity. Validation dependencies are not fully locked or independently audited. Classifier mappings and project estimates require independent corroboration. GitHub Actions testing is not independent code review or security certification.
+Local-only schema resolution and no credential/network discovery reduce unintended disclosure. However, JSON documents and reports are still sensitive. The CLI now applies a 16 MiB limit per JSON document, post-parse depth/value-count limits, rejects nonfinite numbers, and suppresses detailed diagnostic content by default. These controls do not establish a hardened parser/resource-isolation boundary; deep or highly connected graphs can still consume disproportionate CPU or memory. Run only on authorized, trusted inputs in a constrained environment. Verbose errors and reports can contain input values; do not upload logs or reports without sanitization. The schema manifest verifies consistency, not publisher authenticity. Validation dependencies are not fully locked or independently audited. Classifier mappings and project estimates require independent corroboration. GitHub Actions testing is not independent code review or security certification.
 
 No production readiness, regulatory compliance, supplier assurance, or enterprise-scale performance claim is authorized by this checklist.

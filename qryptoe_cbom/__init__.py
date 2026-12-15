@@ -18,7 +18,7 @@ def inspect_bom(bom):
             if not isinstance(name, str) or not name or not isinstance(props, dict):
                 raise ValueError("Cryptographic asset requires name and cryptoProperties")
             kind = props.get("assetType")
-            if kind not in {"algorithm", "certificate", "protocol", "related-crypto-material"}:
+            if kind not in ("algorithm", "certificate", "protocol", "related-crypto-material"):
                 raise ValueError("Missing or unsupported cryptographic asset type")
             alg = props.get("algorithmProperties", {})
             if not isinstance(alg, dict):

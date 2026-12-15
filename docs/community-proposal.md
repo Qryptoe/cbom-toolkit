@@ -20,11 +20,15 @@ Expected consumer observations:
 - An explicit empty entry reports no dependencies in the supplied graph; it does not independently establish inventory completeness.
 - Changing only the empty-entry declaration must not change the reported usage or implementation edges.
 
-The existing Qryptoe synthetic dependency fixture already exercises omission and explicit empty entries. The paired example will be generated and tested separately before submission. Feedback is requested on whether this supplements existing examples, and which repository or working group is the appropriate venue. Maintainers may prefer an existing fixture or another approach.
+The [paired fixtures](../examples/dependency-evidence/README.md) are now committed, with semantic regression tests and independent CLI comparison configured. Verification of the new run remains pending. Feedback is requested on whether this supplements existing examples, and which repository or working group is the appropriate venue. Maintainers may prefer an existing fixture or another approach.
 
 ## Supporting evidence
 
 The public Qryptoe toolkit at commit 7fc1a8a70f904b0412d1633455405178b1637082 passed 87 tests on Python 3.11, 3.12 and 3.13 and ten synthetic acceptance/rejection comparisons against the official CycloneDX CLI v0.33.1. Those checks establish agreement on the tested inputs, not proof of full semantic conformance. See [CI results](https://github.com/Qryptoe/cbom-toolkit/actions/runs/49447001301) and [reproduction instructions](release-readiness.md). Qryptoe's own dependency consumer reports omitted graph entries separately.
+
+## Contribution channel
+
+The [Cryptography Feature Working Group](https://cyclonedx.org/participate/working-groups/) lists its #cryptography-bom Slack channel and meeting invitation. The broader [PQC migration example issue #64](https://github.com/CycloneDX/bom-examples/issues/64) already exists; this proposal is narrower and does not duplicate its migration example. Ask the working group or maintainers whether these fixtures are useful before proposing a PR.
 
 ## Proposed discussion text
 
@@ -32,7 +36,7 @@ Hello CycloneDX maintainers,
 
 We are developing a small Apache-2.0 research toolkit to investigate how consumers can use CBOM dependency evidence during PQC migration planning. The existing CBOM examples and specification already distinguish implementation from usage and describe missing graph entries as opaque.
 
-Would a paired, minimal synthetic CBOM example showing an omitted dependency entry versus an explicitly empty entry be useful in bom-examples? We would like to help clarify the expected consumer interpretation without changing the schema. Our initial fixtures and independent CLI comparisons are reproducible in the linked repository.
+Would a paired, minimal synthetic CBOM example showing an omitted dependency entry versus an explicitly empty entry be useful in bom-examples? We would like to help clarify the expected consumer interpretation without changing the schema. Our paired fixtures and consumer tests are available at https://github.com/Qryptoe/cbom-toolkit/tree/main/examples/dependency-evidence. We would welcome feedback on whether this distinction warrants a standalone example.
 
 If useful, we would welcome guidance on the appropriate contribution venue and preferred fixture conventions.
 

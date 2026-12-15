@@ -1,0 +1,65 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "components": [
+    {
+      "type": "application",
+      "name": "Synthetic application",
+      "bom-ref": "app"
+    },
+    {
+      "type": "library",
+      "name": "Synthetic library",
+      "bom-ref": "lib"
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "RSA signature",
+      "bom-ref": "rsa",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "algorithmFamily": "RSASSA-PKCS1",
+          "primitive": "signature",
+          "nistQuantumSecurityLevel": 0
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "ECDH",
+      "bom-ref": "ecdh",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "algorithmFamily": "ECDH",
+          "primitive": "key-agree",
+          "nistQuantumSecurityLevel": 0
+        }
+      }
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "app",
+      "dependsOn": [
+        "lib"
+      ]
+    },
+    {
+      "ref": "lib",
+      "dependsOn": [
+        "rsa"
+      ],
+      "provides": [
+        "rsa",
+        "ecdh"
+      ]
+    },
+    {
+      "ref": "rsa",
+      "dependsOn": []
+    }
+  ]
+}

@@ -29,6 +29,10 @@ def cases():
     doc["components"][0]["cryptoProperties"]["algorithmProperties"]["algorithmFamily"] = "not-a-real-family"
     yield "1.7-reject-unknown-family", doc, False
 
+    for name in ("omitted", "explicit-empty"):
+        doc = json.loads((ROOT / "examples/dependency-evidence" / (name + ".json")).read_text())
+        yield "dependency-evidence-" + name, doc, True
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--cli", type=Path, required=True)
