@@ -24,7 +24,9 @@
 - [x] Initial CLI resource limits and diagnostic privacy controls implemented.
 - [x] Paired fixtures, input-limit tests, and all five CI jobs passed (98 tests, 12 CLI comparisons).
 - [x] Draft release notes, initial maintainer review, dependency audit gate, diagnostic privacy regression tests.
-- [ ] Verify audit and privacy regression CI; solicit maintainer feedback.
+- [x] All six release-candidate CI jobs passed (101 tests, 12 CLI comparisons, dependency audit).
+- [x] Frozen review target and independent reviewer handoff prepared.
+- [ ] Solicit maintainer feedback and obtain independent reviewer sign-off.
 - [ ] Independent review and initial tagged release.
 
 No completeness, regulatory compliance or migration deadline claims are inferred from inventory data alone. Synthetic data only.

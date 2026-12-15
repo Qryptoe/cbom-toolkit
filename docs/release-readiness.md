@@ -11,10 +11,11 @@ Proposed version: 0.1.0 (experimental, not an official release or certified prod
 - [x] [Recorded CI evidence](evidence/validation-2026-12-14.json): benchmark output, environment, tested commit and interpretation.
 - [x] [98-test / 12-case expanded CI evidence](evidence/paired-fixtures-2026-12-14.json) recorded.
 - [x] Initial [maintainer security review](security-review.md) and audit gate configured; independent verification remains pending.
-- [ ] Verify dependency audit and new privacy regression tests; resolve findings.
+- [x] [Release-candidate CI evidence](evidence/release-candidate-2026-12-14.json): all six jobs passed, 101 tests per environment, no known dependency vulnerabilities reported.
+- [x] [Independent reviewer handoff](reviewer-handoff-v0.1.0.md) prepared for exact tested commit.
 - [ ] Independent code review, including privacy and malformed inputs.
 - [x] [Draft v0.1.0 release notes](release-notes-v0.1.0.md) prepared.
-- [ ] Select a verified release commit and publish a tagged release.
+- [ ] Complete independent review, address findings, verify final release commit and publish a tagged release.
 - [x] [Draft community proposal](community-proposal.md) prepared; paired examples verified; upstream discussion pending.
 
 ## Independent interoperability

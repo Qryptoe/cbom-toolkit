@@ -1,0 +1,62 @@
+{
+  "candidate_commit": "213365d00f1b6821fc84fa15d75ee28b71df6ff1",
+  "workflow_run": 49453699722,
+  "run_url": "https://github.com/Qryptoe/cbom-toolkit/actions/runs/49453699722",
+  "jobs": [
+    {
+      "id": 152233251587,
+      "name": "test (3.12)",
+      "conclusion": "success"
+    },
+    {
+      "id": 152233251863,
+      "name": "benchmark",
+      "conclusion": "success"
+    },
+    {
+      "id": 152233251912,
+      "name": "dependency-audit",
+      "conclusion": "success"
+    },
+    {
+      "id": 152233251946,
+      "name": "interoperability",
+      "conclusion": "success"
+    },
+    {
+      "id": 152233251972,
+      "name": "test (3.11)",
+      "conclusion": "success"
+    },
+    {
+      "id": 152233252067,
+      "name": "test (3.13)",
+      "conclusion": "success"
+    }
+  ],
+  "regression": {
+    "tests_per_environment": 101,
+    "environments": [
+      "3.11",
+      "3.12",
+      "3.13"
+    ],
+    "diagnostic_privacy_tests": 3
+  },
+  "interoperability": {
+    "cli": "v0.33.1",
+    "cases": 12,
+    "agreements": 12
+  },
+  "dependency_audit": {
+    "tool": "pip-audit",
+    "version": "2.10.1",
+    "command": "python -m pip_audit --strict -r requirements-validation.txt",
+    "job_id": 152233251912,
+    "result": "No known vulnerabilities found",
+    "observed_utc": "2026-12-15T03:17:18Z",
+    "limitations": "Point-in-time public advisory scan of resolved dependencies; not a lockfile or security attestation."
+  },
+  "independent_review": "pending",
+  "release_published": false
+}

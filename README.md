@@ -35,7 +35,7 @@ The optional validator uses the unmodified [pinned upstream schemas](schemas/REA
 
 ## Reproducibility and release readiness
 
-See [release readiness](docs/release-readiness.md) for the independent CLI fixture comparison, synthetic benchmark and outstanding security review gates. See the [verified CI evidence](docs/evidence/validation-2026-12-14.json) and [draft community contribution](docs/community-proposal.md). See the [paired-fixture evidence](docs/evidence/paired-fixtures-2026-12-14.json), [security review](docs/security-review.md) and [draft v0.1.0 notes](docs/release-notes-v0.1.0.md). No production or certified release is claimed.
+See [release readiness](docs/release-readiness.md) for the independent CLI fixture comparison, synthetic benchmark and outstanding security review gates. See the [verified CI evidence](docs/evidence/validation-2026-12-14.json) and [draft community contribution](docs/community-proposal.md). See the [paired-fixture evidence](docs/evidence/paired-fixtures-2026-12-14.json), [security review](docs/security-review.md) and [draft v0.1.0 notes](docs/release-notes-v0.1.0.md). The [review candidate](docs/reviewer-handoff-v0.1.0.md) has passed automated checks; independent review and tagged publication remain pending. No production or certified release is claimed.
 
 ## Roadmap
 
