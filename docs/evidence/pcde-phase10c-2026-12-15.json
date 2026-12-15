@@ -1,0 +1,234 @@
+{
+  "passed": true,
+  "diagnostics": [
+    {
+      "version": "1.6",
+      "case": "serialNumber-2",
+      "reference": true,
+      "candidate": false,
+      "schema_pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "python_regex_search": true,
+      "python_regex_fullmatch": false
+    },
+    {
+      "version": "1.6",
+      "case": "timestamp-7",
+      "reference": false,
+      "candidate": true
+    },
+    {
+      "version": "1.6",
+      "case": "hash-4",
+      "reference": true,
+      "candidate": false,
+      "schema_pattern": "^([a-fA-F0-9]{32}|[a-fA-F0-9]{40}|[a-fA-F0-9]{64}|[a-fA-F0-9]{96}|[a-fA-F0-9]{128})$",
+      "python_regex_search": true,
+      "python_regex_fullmatch": false
+    },
+    {
+      "version": "1.7",
+      "case": "serialNumber-2",
+      "reference": true,
+      "candidate": false,
+      "schema_pattern": "^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "python_regex_search": true,
+      "python_regex_fullmatch": false
+    },
+    {
+      "version": "1.7",
+      "case": "timestamp-7",
+      "reference": false,
+      "candidate": true
+    },
+    {
+      "version": "1.7",
+      "case": "hash-4",
+      "reference": true,
+      "candidate": false,
+      "schema_pattern": "^([a-fA-F0-9]{32}|[a-fA-F0-9]{40}|[a-fA-F0-9]{64}|[a-fA-F0-9]{96}|[a-fA-F0-9]{128})$",
+      "python_regex_search": true,
+      "python_regex_fullmatch": false
+    }
+  ],
+  "cases": [
+    {
+      "density": "sparse",
+      "phase": "fresh",
+      "passed": true,
+      "components": 125,
+      "observations": {
+        "token": 600,
+        "public_object": 62,
+        "library": 120
+      },
+      "profile_ns": {
+        "reconciliation_ns": 5975429,
+        "schema_validation_ns": 61235765,
+        "consumer_analysis_ns": 356229,
+        "sidecar_assembly_ns": 1352088,
+        "discovery_ns": 49818333,
+        "total_ns": 120700807
+      },
+      "shadow": {
+        "status": "agreement_on_accepted_generated_bom",
+        "authority": "python_jsonschema",
+        "candidate": "jsonschema-rs",
+        "candidate_version": "0.65.0",
+        "elapsed_ns": 1916261,
+        "adoption_gate": "blocked_general_equivalence",
+        "limitations": "Additional acceptance check only; never an alternative validation authority."
+      }
+    },
+    {
+      "density": "sparse",
+      "phase": "cold",
+      "passed": true,
+      "components": 125,
+      "observations": {
+        "token": 600,
+        "public_object": 62,
+        "library": 120
+      },
+      "profile_ns": {
+        "reconciliation_ns": 6093827,
+        "schema_validation_ns": 49125444,
+        "consumer_analysis_ns": 249855,
+        "sidecar_assembly_ns": 1095259,
+        "discovery_ns": 42683781,
+        "total_ns": 100589829
+      },
+      "shadow": {
+        "status": "agreement_on_accepted_generated_bom",
+        "authority": "python_jsonschema",
+        "candidate": "jsonschema-rs",
+        "candidate_version": "0.65.0",
+        "elapsed_ns": 1285688,
+        "adoption_gate": "blocked_general_equivalence",
+        "limitations": "Additional acceptance check only; never an alternative validation authority."
+      }
+    },
+    {
+      "density": "sparse",
+      "phase": "warm",
+      "passed": true,
+      "components": 125,
+      "observations": {
+        "token": 600,
+        "public_object": 62,
+        "library": 120
+      },
+      "profile_ns": {
+        "reconciliation_ns": 5476619,
+        "schema_validation_ns": 48388823,
+        "consumer_analysis_ns": 201398,
+        "sidecar_assembly_ns": 1094456,
+        "discovery_ns": 21136903,
+        "total_ns": 77406660
+      },
+      "shadow": {
+        "status": "agreement_on_accepted_generated_bom",
+        "authority": "python_jsonschema",
+        "candidate": "jsonschema-rs",
+        "candidate_version": "0.65.0",
+        "elapsed_ns": 1075081,
+        "adoption_gate": "blocked_general_equivalence",
+        "limitations": "Additional acceptance check only; never an alternative validation authority."
+      }
+    },
+    {
+      "density": "dense",
+      "phase": "fresh",
+      "passed": true,
+      "components": 125,
+      "observations": {
+        "token": 12000,
+        "public_object": 62,
+        "library": 120
+      },
+      "profile_ns": {
+        "reconciliation_ns": 75660444,
+        "schema_validation_ns": 223334686,
+        "consumer_analysis_ns": 300326,
+        "sidecar_assembly_ns": 8927251,
+        "discovery_ns": 75973713,
+        "total_ns": 387222585
+      },
+      "shadow": {
+        "status": "agreement_on_accepted_generated_bom",
+        "authority": "python_jsonschema",
+        "candidate": "jsonschema-rs",
+        "candidate_version": "0.65.0",
+        "elapsed_ns": 2789463,
+        "adoption_gate": "blocked_general_equivalence",
+        "limitations": "Additional acceptance check only; never an alternative validation authority."
+      }
+    },
+    {
+      "density": "dense",
+      "phase": "cold",
+      "passed": true,
+      "components": 125,
+      "observations": {
+        "token": 12000,
+        "public_object": 62,
+        "library": 120
+      },
+      "profile_ns": {
+        "reconciliation_ns": 92761714,
+        "schema_validation_ns": 224216131,
+        "consumer_analysis_ns": 255313,
+        "sidecar_assembly_ns": 8827310,
+        "discovery_ns": 71626397,
+        "total_ns": 400937602
+      },
+      "shadow": {
+        "status": "agreement_on_accepted_generated_bom",
+        "authority": "python_jsonschema",
+        "candidate": "jsonschema-rs",
+        "candidate_version": "0.65.0",
+        "elapsed_ns": 2949367,
+        "adoption_gate": "blocked_general_equivalence",
+        "limitations": "Additional acceptance check only; never an alternative validation authority."
+      }
+    },
+    {
+      "density": "dense",
+      "phase": "warm",
+      "passed": true,
+      "components": 125,
+      "observations": {
+        "token": 12000,
+        "public_object": 62,
+        "library": 120
+      },
+      "profile_ns": {
+        "reconciliation_ns": 74653028,
+        "schema_validation_ns": 225868485,
+        "consumer_analysis_ns": 242181,
+        "sidecar_assembly_ns": 9414441,
+        "discovery_ns": 54889447,
+        "total_ns": 368977876
+      },
+      "shadow": {
+        "status": "agreement_on_accepted_generated_bom",
+        "authority": "python_jsonschema",
+        "candidate": "jsonschema-rs",
+        "candidate_version": "0.65.0",
+        "elapsed_ns": 3639156,
+        "adoption_gate": "blocked_general_equivalence",
+        "limitations": "Additional acceptance check only; never an alternative validation authority."
+      }
+    }
+  ],
+  "adoption_gate": "blocked_general_equivalence",
+  "limitations": "Shadow adds overhead, does not replace or accelerate authoritative validation. Generated synthetic accepted BOMs only. Timing includes candidate check when opted in; not a candidate-only pipeline speedup.",
+  "provenance": {
+    "commit": "7117517b379452e1a90b5b7ab380e00fde27d9a4",
+    "workflow_run": 49564640414,
+    "job": 152613385460,
+    "regression_run": 49564640421,
+    "export_run": 49564640510,
+    "structured_run": 49564640480,
+    "performance_run": 49564640434
+  }
+}

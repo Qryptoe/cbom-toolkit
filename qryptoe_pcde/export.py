@@ -26,13 +26,16 @@ def occurrence(row):
         result["line"] = row["line"]
     return result
 
-def reconcile(tokens, objects, libraries, timings=None, *, optimize_tokens=True):
+def reconcile(tokens, objects, libraries, timings=None, *, optimize_tokens=True, configuration_report=None):
     """Accept internal scanner reports from the same authorized stable root."""
     start = perf_counter_ns()
     channels = {"token": tokens, "public_object": objects, "library": libraries}
     expected = {"token": "qryptoe-pcde-observations/0.1",
                 "public_object": "qryptoe-pcde-public-object-observations/0.1",
                 "library": "qryptoe-pcde-library-observations/0.1"}
+    if configuration_report is not None:
+        channels['configuration'] = configuration_report
+        expected['configuration'] = 'qryptoe-pcde-configuration-observations/0.1'
     if any(report.get("format") != expected[channel] for channel, report in channels.items()):
         raise ValueError("Unexpected discovery format")
     components, evidence, unexported = {}, {}, []
@@ -120,6 +123,10 @@ def reconcile(tokens, objects, libraries, timings=None, *, optimize_tokens=True)
             component["properties"].append(prop("version_status", "reported_not_installed_verified"))
         add("library", identity, component, "library", row)
 
+    if configuration_report is not None:
+        for row in configuration_report['observations']:
+            unexported.append({'channel':'configuration','observation':row,
+                               'reason':'configuration_declaration_not_mapped_to_asset'})
     if len(components) > MAX_FINDINGS:
         raise ValueError("Component limit exceeded")
     for key, component in components.items():
@@ -157,13 +164,15 @@ def reconcile(tokens, objects, libraries, timings=None, *, optimize_tokens=True)
                         "sidecar_assembly_ns": perf_counter_ns()-inspected_at})
     return bom, sidecar
 
-def discover(root, workers=2, mode="shared", cache_path=None, *, profile=False, validator_shadow=False):
+def discover(root, workers=2, mode="shared", cache_path=None, *, profile=False, validator_shadow=False, include_configuration=False):
     start = perf_counter_ns()
+    if include_configuration and mode != 'shared':
+        raise ValueError('Configuration integration requires shared mode')
     if cache_path is not None and mode != "shared":
         raise ValueError("Cache requires shared mode")
     if mode == "shared":
         from .shared import discover_shared
-        reports, metrics = discover_shared(root, workers, cache_path)
+        reports, metrics = discover_shared(root, workers, cache_path, include_configuration=include_configuration)
     elif mode == "independent":
         reports = (scan(root, "parallel" if workers > 1 else "serial", workers),
                    scan_structured(root), scan_dependencies(root))
@@ -175,7 +184,8 @@ def discover(root, workers=2, mode="shared", cache_path=None, *, profile=False, 
         raise ValueError("Unknown discovery mode")
     discovered = perf_counter_ns()
     timings = {} if profile else None
-    bom, evidence = reconcile(*reports, timings=timings)
+    bom, evidence = reconcile(*reports[:3], timings=timings,
+                              configuration_report=reports[3] if include_configuration else None)
     evidence["discovery_metrics"] = metrics
     if validator_shadow:
         from .validator_shadow import check_shadow
@@ -196,6 +206,7 @@ def main():
     p.add_argument('--cache', type=Path, help='Trusted private incremental cache outside input root')
     p.add_argument('--profile', action='store_true', help='Include pipeline stage timings in evidence sidecar')
     p.add_argument('--validator-shadow', action='store_true', help='Research only: additionally require Rust validator agreement')
+    p.add_argument('--include-configuration', action='store_true', help='Include experimental TLS/SSH configuration evidence in sidecar')
     a = p.parse_args()
     try:
         root = Path(a.directory).resolve(strict=True)
@@ -206,7 +217,7 @@ def main():
             raise ValueError('Cache and output paths must be distinct')
         if any(x.exists() or x.is_symlink() for x in (a.output, a.evidence_output)):
             raise ValueError('Output already exists')
-        bom, evidence = discover(a.directory, a.workers, a.mode, a.cache, profile=a.profile, validator_shadow=a.validator_shadow)
+        bom, evidence = discover(a.directory, a.workers, a.mode, a.cache, profile=a.profile, validator_shadow=a.validator_shadow, include_configuration=a.include_configuration)
         # Exclusive creation: never overwrite existing output files.
         if any(x.exists() or x.is_symlink() for x in (a.output, a.evidence_output)):
             raise ValueError("Output already exists")

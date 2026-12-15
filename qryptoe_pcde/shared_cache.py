@@ -5,7 +5,7 @@ import sys
 import unicodedata
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
-from . import engine, detectors, structured, dependencies
+from . import engine, detectors, structured, dependencies, configuration
 from .cache import _load_cache, _save_cache
 from qryptoe_cbom import input as cbom_input
 
@@ -22,7 +22,7 @@ def fingerprint():
     import cryptography
     from cryptography.hazmat.backends.openssl.backend import backend
     from . import shared, cache
-    sources = [detectors, structured, dependencies, engine, shared, cache, cbom_input]
+    sources = [detectors, structured, dependencies, configuration, engine, shared, cache, cbom_input]
     return digest([sys.version, unicodedata.unidata_version, cryptography.__version__,
                    backend.openssl_version_text(), sys.platform,
                    hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
@@ -57,6 +57,9 @@ def valid(entry, content_hash, rel, targets):
                     return False
             elif channel == "public_object":
                 if row.get("asset_type") not in ("certificate","public_key") or row.get("status") != "parsed_public_object_not_operationally_verified":
+                    return False
+            elif channel == "configuration":
+                if row.get("detector") not in ("nginx_tls_config","openssh_server_config") or row.get("status") != "configuration_declaration_not_effective_verified" or row.get("operational_use") != "not_verified":
                     return False
             elif row.get("detector") not in ("python_crypto_manifest","npm_crypto_manifest") or row.get("status") not in ("declared_name_not_resolved","lock_record_not_installed_verified"):
                 return False
