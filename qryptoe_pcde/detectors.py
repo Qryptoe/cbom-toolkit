@@ -2,6 +2,7 @@
 import re
 
 RULESET_VERSION = "pcde-token-0.1"
+MAX_TOKEN_OBSERVATIONS = 100000
 # Exact ASCII token boundaries; no arbitrary regular expressions supplied by inputs.
 GROUPS = {
     "rsa": ("RSA", "RSA-PSS"),
@@ -32,5 +33,7 @@ def detect(text, groups=None):
     for line_no, line in enumerate(text.splitlines(), 1):
         for group in groups:
             for match in PATTERNS[group].finditer(line):
+                if len(result) >= MAX_TOKEN_OBSERVATIONS:
+                    raise ValueError("Per-file token observation limit exceeded")
                 result.append((line_no, match.start() + 1, group, CANONICAL[match.group().lower()]))
     return sorted(result)

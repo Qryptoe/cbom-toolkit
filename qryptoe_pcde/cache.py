@@ -19,6 +19,8 @@ MAX_BATCH_BYTES = 8 * 1024 * 1024
 def rule_fingerprint():
     h = hashlib.sha256()
     h.update(Path(detectors.__file__).read_bytes())
+    from . import engine
+    h.update(Path(engine.__file__).read_bytes())
     h.update(Path(__file__).read_bytes())
     h.update(sys.version.encode("utf-8"))
     h.update(unicodedata.unidata_version.encode("ascii"))
@@ -110,7 +112,7 @@ def scan_incremental(root, cache_path, workers=1):
     parallel_batches = serial_batches = 0
 
     def accept(rel, digest, rows):
-        if len(observations) + len(rows) > MAX_FINDINGS:
+        if len(observations) + len(rows) + len(skipped) > MAX_FINDINGS:
             raise ValueError("Observation limit exceeded")
         rows = [list(row) for row in rows]
         entries[rel] = {"sha256": digest, "rows": rows}
@@ -141,6 +143,8 @@ def scan_incremental(root, cache_path, workers=1):
             if bytes_read > MAX_TOTAL_BYTES:
                 raise ValueError("Actual bytes exceed corpus limit")
             if reason:
+                if len(skipped) + len(observations) >= MAX_FINDINGS:
+                    raise ValueError("Report limit exceeded")
                 skipped.append((rel, reason))
                 continue
             digest = hashlib.sha256(raw).hexdigest()

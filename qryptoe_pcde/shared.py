@@ -91,10 +91,10 @@ def discover_shared(root, workers=2, cache_path=None, *, include_configuration=F
     routed = {k: 0 for k in formats}
     def gap(channel, rel, reason):
         nonlocal count
+        if count >= engine.MAX_FINDINGS:
+            raise ValueError("Unified report limit exceeded")
         reports[channel]["coverage_gaps"].append({"path": rel, "reason": reason})
         count += 1
-        if count > engine.MAX_FINDINGS:
-            raise ValueError("Unified report limit exceeded")
     # Keep prior per-channel exclusions, even for files eligible only elsewhere.
     for rel, reason in excluded:
         targets = route(rel)
@@ -118,10 +118,10 @@ def discover_shared(root, workers=2, cache_path=None, *, include_configuration=F
             if total > engine.MAX_TOTAL_BYTES:
                 raise ValueError("Actual bytes exceed unified corpus limit")
             for channel, rows in records.items():
+                if count + len(rows) > engine.MAX_FINDINGS:
+                    raise ValueError("Unified report limit exceeded")
                 reports[channel]["observations"].extend(rows)
                 count += len(rows)
-                if count > engine.MAX_FINDINGS:
-                    raise ValueError("Unified report limit exceeded")
             for channel, reasons in gaps.items():
                 for reason in reasons:
                     gap(channel, rel, reason)

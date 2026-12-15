@@ -9,6 +9,10 @@ MAX_FILES = 10000
 MAX_FILE_BYTES = 1024 * 1024
 MAX_TOTAL_BYTES = 64 * 1024 * 1024
 MAX_FINDINGS = 100000
+# Count all visited entries, even those excluded from scanner routes.
+MAX_VISITED_ENTRIES = 20000
+MAX_RELATIVE_PATH_BYTES = 1024
+MAX_DIRECTORY_DEPTH = 64
 EXTENSIONS = {".py", ".js", ".ts", ".java", ".go", ".c", ".h", ".cpp", ".cs",
               ".json", ".yaml", ".yml", ".toml", ".conf", ".txt"}
 SKIP_DIRS = {".git", ".venv", "node_modules", "__pycache__", "vendor", "build", "dist"}
@@ -17,34 +21,48 @@ def inventory(root, extensions=EXTENSIONS, filenames=None, extra_filenames=()):
     if root.is_symlink() or not root.is_dir():
         raise ValueError("Expected a non-symlink local directory")
     paths, skipped = [], []
-    total = 0
-    def on_error(exc):
-        raise exc
-    for current, dirs, names in os.walk(root, followlinks=False, onerror=on_error):
-        current = Path(current)
-        for name in sorted(dirs):
-            p = current / name
-            if name.startswith(".") or name in SKIP_DIRS or p.is_symlink():
-                skipped.append((p.relative_to(root).as_posix(), "directory_excluded"))
-        dirs[:] = sorted(d for d in dirs if not d.startswith(".") and d not in SKIP_DIRS and not (current / d).is_symlink())
-        for name in sorted(names):
-            p = current / name
-            rel = p.relative_to(root).as_posix()
-            if name.startswith(".") or (extensions is not None and p.suffix.lower() not in extensions and name not in extra_filenames) or (filenames is not None and name not in filenames):
-                skipped.append((rel, "file_type_excluded"))
-                continue
-            info = p.lstat()
-            if not stat.S_ISREG(info.st_mode):
-                skipped.append((rel, "non_regular_or_symlink"))
-                continue
-            if info.st_size > MAX_FILE_BYTES:
-                skipped.append((rel, "file_size_limit"))
-                continue
-            total += info.st_size
-            paths.append((str(p), rel))
-            if len(paths) > MAX_FILES or total > MAX_TOTAL_BYTES:
-                raise ValueError("Inventory exceeds configured corpus limit")
+    total = visited = 0
+    pending = [(root, 0)]
+    # scandir streams entries; os.walk materializes entire directory listings.
+    # This is still a trusted stable-tree walk, not descriptor-based confinement.
+    while pending:
+        current, depth = pending.pop()
+        with os.scandir(current) as entries:
+            for entry in entries:
+                visited += 1
+                if visited > MAX_VISITED_ENTRIES:
+                    raise ValueError("Visited entry limit exceeded")
+                name = entry.name
+                p = current / name
+                rel = p.relative_to(root).as_posix()
+                if len(os.fsencode(rel)) > MAX_RELATIVE_PATH_BYTES:
+                    raise ValueError("Relative path byte limit exceeded")
+                # Preserve prior directory-symlink exclusion semantics; this
+                # metadata query does not enumerate or read the symlink target.
+                if entry.is_dir():
+                    if name.startswith(".") or name in SKIP_DIRS or entry.is_symlink():
+                        skipped.append((rel, "directory_excluded"))
+                    else:
+                        if depth + 1 > MAX_DIRECTORY_DEPTH:
+                            raise ValueError("Directory depth limit exceeded")
+                        pending.append((p, depth + 1))
+                    continue
+                if name.startswith(".") or (extensions is not None and p.suffix.lower() not in extensions and name not in extra_filenames) or (filenames is not None and name not in filenames):
+                    skipped.append((rel, "file_type_excluded"))
+                    continue
+                info = entry.stat(follow_symlinks=False)
+                if not stat.S_ISREG(info.st_mode):
+                    skipped.append((rel, "non_regular_or_symlink"))
+                    continue
+                if info.st_size > MAX_FILE_BYTES:
+                    skipped.append((rel, "file_size_limit"))
+                    continue
+                total += info.st_size
+                if len(paths) >= MAX_FILES or total > MAX_TOTAL_BYTES:
+                    raise ValueError("Inventory exceeds configured corpus limit")
+                paths.append((str(p), rel))
     return sorted(paths), sorted(skipped)
+
 
 def read_bytes(path):
     try:
@@ -90,20 +108,27 @@ def scan(root, mode="serial", workers=2):
     findings, failures = set(), set(excluded)
     attempts = bytes_read = 0
     scanned = set()
+    pass_bytes = 0
     def consume(results):
-        nonlocal attempts, bytes_read
+        nonlocal attempts, bytes_read, pass_bytes
         for rel, rows, reason, count in results:
             attempts += 1
             bytes_read += count
+            pass_bytes += count
+            if pass_bytes > MAX_TOTAL_BYTES:
+                raise ValueError("Actual bytes exceed corpus limit")
             if reason:
                 failures.add((rel, reason))
+                if len(findings) + len(failures) > MAX_FINDINGS:
+                    raise ValueError("Report limit exceeded")
                 continue
             scanned.add(rel)
             findings.update((rel, line, col, group, label) for line, col, group, label in rows)
-            if len(findings) > MAX_FINDINGS:
-                raise ValueError("Observation limit exceeded")
+            if len(findings) + len(failures) > MAX_FINDINGS:
+                raise ValueError("Report limit exceeded")
     if mode == "reference":
         for group in GROUPS:
+            pass_bytes = 0
             consume(map(_read_detect, ((path, rel, (group,)) for path, rel in paths)))
     else:
         tasks = [(path, rel, tuple(GROUPS)) for path, rel in paths]
