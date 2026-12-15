@@ -1,0 +1,364 @@
+{
+  "passed": true,
+  "warning_severity": "critical",
+  "qualified_option_ids": [
+    "higher_acceleration"
+  ],
+  "options": [
+    {
+      "id": "higher_acceleration",
+      "title": "Alternative higher acceleration",
+      "changes": [
+        {
+          "target": "duration/pilot",
+          "before": {
+            "optimistic": 5,
+            "baseline": 10,
+            "pessimistic": 16,
+            "basis": "Synthetic planner estimate"
+          },
+          "after": {
+            "optimistic": 3,
+            "baseline": 5,
+            "pessimistic": 8,
+            "basis": "Synthetic planner estimate"
+          }
+        },
+        {
+          "target": "gate/pilot/approval",
+          "before": {
+            "optimistic": 8,
+            "baseline": 15,
+            "pessimistic": 30,
+            "basis": "Synthetic planner estimate"
+          },
+          "after": {
+            "optimistic": 3,
+            "baseline": 5,
+            "pessimistic": 8,
+            "basis": "Synthetic planner estimate"
+          }
+        }
+      ],
+      "scenarios": {
+        "optimistic": {
+          "current_forecast_completion_date": "2027-01-07",
+          "revised_completion_date": "2026-12-31",
+          "remaining_days": 6,
+          "days_recovered": 7,
+          "current_deadline_slack_days": 14,
+          "original_deadline_slack_days": 14,
+          "controlling_chain": [
+            {
+              "gate_for": "pilot",
+              "blocker": "approval"
+            },
+            {
+              "task": "pilot"
+            }
+          ]
+        },
+        "baseline": {
+          "current_forecast_completion_date": "2027-01-19",
+          "revised_completion_date": "2027-01-04",
+          "remaining_days": 10,
+          "days_recovered": 15,
+          "current_deadline_slack_days": 10,
+          "original_deadline_slack_days": 10,
+          "controlling_chain": [
+            {
+              "gate_for": "pilot",
+              "blocker": "approval"
+            },
+            {
+              "task": "pilot"
+            }
+          ]
+        },
+        "pessimistic": {
+          "current_forecast_completion_date": "2027-02-09",
+          "revised_completion_date": "2027-01-10",
+          "remaining_days": 16,
+          "days_recovered": 30,
+          "current_deadline_slack_days": 4,
+          "original_deadline_slack_days": 4,
+          "controlling_chain": [
+            {
+              "task": "test"
+            },
+            {
+              "task": "pilot"
+            }
+          ]
+        }
+      },
+      "worst_slack_days": 4,
+      "status": "within_deadline_and_contingency_policy",
+      "authorization": "hypothetical_not_approved",
+      "resource_status": "not_rescreened"
+    },
+    {
+      "id": "combined",
+      "title": "Combined earlier gate and faster pilot",
+      "changes": [
+        {
+          "target": "duration/pilot",
+          "before": {
+            "optimistic": 5,
+            "baseline": 10,
+            "pessimistic": 16,
+            "basis": "Synthetic planner estimate"
+          },
+          "after": {
+            "optimistic": 3,
+            "baseline": 6,
+            "pessimistic": 9,
+            "basis": "Synthetic planner estimate"
+          }
+        },
+        {
+          "target": "gate/pilot/approval",
+          "before": {
+            "optimistic": 8,
+            "baseline": 15,
+            "pessimistic": 30,
+            "basis": "Synthetic planner estimate"
+          },
+          "after": {
+            "optimistic": 5,
+            "baseline": 8,
+            "pessimistic": 10,
+            "basis": "Synthetic planner estimate"
+          }
+        }
+      ],
+      "scenarios": {
+        "optimistic": {
+          "current_forecast_completion_date": "2027-01-07",
+          "revised_completion_date": "2027-01-02",
+          "remaining_days": 8,
+          "days_recovered": 5,
+          "current_deadline_slack_days": 12,
+          "original_deadline_slack_days": 12,
+          "controlling_chain": [
+            {
+              "gate_for": "pilot",
+              "blocker": "approval"
+            },
+            {
+              "task": "pilot"
+            }
+          ]
+        },
+        "baseline": {
+          "current_forecast_completion_date": "2027-01-19",
+          "revised_completion_date": "2027-01-08",
+          "remaining_days": 14,
+          "days_recovered": 11,
+          "current_deadline_slack_days": 6,
+          "original_deadline_slack_days": 6,
+          "controlling_chain": [
+            {
+              "gate_for": "pilot",
+              "blocker": "approval"
+            },
+            {
+              "task": "pilot"
+            }
+          ]
+        },
+        "pessimistic": {
+          "current_forecast_completion_date": "2027-02-09",
+          "revised_completion_date": "2027-01-13",
+          "remaining_days": 19,
+          "days_recovered": 27,
+          "current_deadline_slack_days": 1,
+          "original_deadline_slack_days": 1,
+          "controlling_chain": [
+            {
+              "gate_for": "pilot",
+              "blocker": "approval"
+            },
+            {
+              "task": "pilot"
+            }
+          ]
+        }
+      },
+      "worst_slack_days": 1,
+      "status": "within_deadline_below_contingency_policy",
+      "authorization": "hypothetical_not_approved",
+      "resource_status": "not_rescreened"
+    },
+    {
+      "id": "earlier_gate",
+      "title": "Earlier gate release",
+      "changes": [
+        {
+          "target": "gate/pilot/approval",
+          "before": {
+            "optimistic": 8,
+            "baseline": 15,
+            "pessimistic": 30,
+            "basis": "Synthetic planner estimate"
+          },
+          "after": {
+            "optimistic": 5,
+            "baseline": 8,
+            "pessimistic": 10,
+            "basis": "Synthetic planner estimate"
+          }
+        }
+      ],
+      "scenarios": {
+        "optimistic": {
+          "current_forecast_completion_date": "2027-01-07",
+          "revised_completion_date": "2027-01-04",
+          "remaining_days": 10,
+          "days_recovered": 3,
+          "current_deadline_slack_days": 10,
+          "original_deadline_slack_days": 10,
+          "controlling_chain": [
+            {
+              "gate_for": "pilot",
+              "blocker": "approval"
+            },
+            {
+              "task": "pilot"
+            }
+          ]
+        },
+        "baseline": {
+          "current_forecast_completion_date": "2027-01-19",
+          "revised_completion_date": "2027-01-12",
+          "remaining_days": 18,
+          "days_recovered": 7,
+          "current_deadline_slack_days": 2,
+          "original_deadline_slack_days": 2,
+          "controlling_chain": [
+            {
+              "gate_for": "pilot",
+              "blocker": "approval"
+            },
+            {
+              "task": "pilot"
+            }
+          ]
+        },
+        "pessimistic": {
+          "current_forecast_completion_date": "2027-02-09",
+          "revised_completion_date": "2027-01-20",
+          "remaining_days": 26,
+          "days_recovered": 20,
+          "current_deadline_slack_days": -6,
+          "original_deadline_slack_days": -6,
+          "controlling_chain": [
+            {
+              "gate_for": "pilot",
+              "blocker": "approval"
+            },
+            {
+              "task": "pilot"
+            }
+          ]
+        }
+      },
+      "worst_slack_days": -6,
+      "status": "deadline_overrun_remains",
+      "authorization": "hypothetical_not_approved",
+      "resource_status": "not_rescreened"
+    },
+    {
+      "id": "faster_pilot",
+      "title": "Shorter remaining pilot",
+      "changes": [
+        {
+          "target": "duration/pilot",
+          "before": {
+            "optimistic": 5,
+            "baseline": 10,
+            "pessimistic": 16,
+            "basis": "Synthetic planner estimate"
+          },
+          "after": {
+            "optimistic": 3,
+            "baseline": 6,
+            "pessimistic": 9,
+            "basis": "Synthetic planner estimate"
+          }
+        }
+      ],
+      "scenarios": {
+        "optimistic": {
+          "current_forecast_completion_date": "2027-01-07",
+          "revised_completion_date": "2027-01-05",
+          "remaining_days": 11,
+          "days_recovered": 2,
+          "current_deadline_slack_days": 9,
+          "original_deadline_slack_days": 9,
+          "controlling_chain": [
+            {
+              "gate_for": "pilot",
+              "blocker": "approval"
+            },
+            {
+              "task": "pilot"
+            }
+          ]
+        },
+        "baseline": {
+          "current_forecast_completion_date": "2027-01-19",
+          "revised_completion_date": "2027-01-15",
+          "remaining_days": 21,
+          "days_recovered": 4,
+          "current_deadline_slack_days": -1,
+          "original_deadline_slack_days": -1,
+          "controlling_chain": [
+            {
+              "gate_for": "pilot",
+              "blocker": "approval"
+            },
+            {
+              "task": "pilot"
+            }
+          ]
+        },
+        "pessimistic": {
+          "current_forecast_completion_date": "2027-02-09",
+          "revised_completion_date": "2027-02-02",
+          "remaining_days": 39,
+          "days_recovered": 7,
+          "current_deadline_slack_days": -19,
+          "original_deadline_slack_days": -19,
+          "controlling_chain": [
+            {
+              "gate_for": "pilot",
+              "blocker": "approval"
+            },
+            {
+              "task": "pilot"
+            }
+          ]
+        }
+      },
+      "worst_slack_days": -19,
+      "status": "deadline_overrun_remains",
+      "authorization": "hypothetical_not_approved",
+      "resource_status": "not_rescreened"
+    }
+  ],
+  "inputs_unchanged": true,
+  "limitations": "Synthetic precedence/gate-only recovery; resource feasibility not rescreened.",
+  "provenance": {
+    "commit": "759fdc4aa757853222f2a5219d67e6ae9c5f92cd",
+    "workflow_run": 49577586438,
+    "job": 152659778443,
+    "pcde_tests_passed": 170,
+    "other_runs": [
+      49577586782,
+      49577586416,
+      49577586390,
+      49577586300
+    ]
+  }
+}
