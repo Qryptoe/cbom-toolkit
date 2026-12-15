@@ -4,12 +4,12 @@ import statistics
 import tempfile
 import time
 from pathlib import Path
-from cryptography.hazmat.primitives.asymmetric import ed25519
-from cryptography.hazmat.primitives import serialization
 from qryptoe_pcde.shared import discover_shared
 
 
 def build(root,files,unique_groups):
+    from cryptography.hazmat.primitives.asymmetric import ed25519
+    from cryptography.hazmat.primitives import serialization
     if files%5 or not 1<=unique_groups<=files//5:
         raise ValueError("Invalid fixture size")
     payloads=[]

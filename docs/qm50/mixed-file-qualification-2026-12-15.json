@@ -1,0 +1,68 @@
+{
+  "format": "qm50-mixed-file-qualification-evidence/0.1",
+  "date": "2026-12-15",
+  "source_commit": "e90b1cf2961221fca8c11d7be10ba8079d59fc50",
+  "workflow_run": 49641722367,
+  "job_id": 152890142468,
+  "dedicated_tests_passed": 40,
+  "general_tests_run": 49641722527,
+  "general_tests_status": "failure",
+  "general_tests_failure": "test_qm50_file_reuse imports optional cryptography on minimal Python 3.11/3.12/3.13 jobs",
+  "results": [
+    {
+      "files": 100,
+      "unique_contents": 5,
+      "baseline_median_seconds": 0.01524132699999825,
+      "reuse_median_seconds": 0.011194570999997211,
+      "observed_wall_time_reduction_percent": 26.551205154259232,
+      "exact_report_agreement": true,
+      "trials": 3
+    },
+    {
+      "files": 100,
+      "unique_contents": 100,
+      "baseline_median_seconds": 0.015004405999999193,
+      "reuse_median_seconds": 0.01857530899999915,
+      "observed_wall_time_reduction_percent": -23.799029431755915,
+      "exact_report_agreement": true,
+      "trials": 3
+    },
+    {
+      "files": 1000,
+      "unique_contents": 50,
+      "baseline_median_seconds": 0.15074931799999902,
+      "reuse_median_seconds": 0.11282111999999955,
+      "observed_wall_time_reduction_percent": 25.159780822358158,
+      "exact_report_agreement": true,
+      "trials": 3
+    },
+    {
+      "files": 1000,
+      "unique_contents": 1000,
+      "baseline_median_seconds": 0.14501799000000304,
+      "reuse_median_seconds": 0.18084817500000128,
+      "observed_wall_time_reduction_percent": -24.70740699136534,
+      "exact_report_agreement": true,
+      "trials": 3
+    },
+    {
+      "files": 10000,
+      "unique_contents": 500,
+      "baseline_median_seconds": 1.3277733649999988,
+      "reuse_median_seconds": 1.100262971999996,
+      "observed_wall_time_reduction_percent": 17.134730895886218,
+      "exact_report_agreement": true,
+      "trials": 3
+    },
+    {
+      "files": 10000,
+      "unique_contents": 10000,
+      "baseline_median_seconds": 1.4886449159999984,
+      "reuse_median_seconds": 1.6625883130000005,
+      "observed_wall_time_reduction_percent": -11.684680149742462,
+      "exact_report_agreement": true,
+      "trials": 3
+    }
+  ],
+  "limitations": "Stable synthetic local files; no field or migration duration claim. General suite failure retained; compatibility correction pending verification."
+}

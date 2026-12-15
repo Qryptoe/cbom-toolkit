@@ -43,3 +43,11 @@ Run python -m tools.benchmark_qm50_portfolio. Next: larger bounded scenarios, ev
 [Portfolio qualification](portfolio-qualification-2026-12-15.json): 24 tests passed. Single shared upgrade 31 to 13 days; split shared upgrades 31 to 14; retain baseline 31 days. Synthetic assumptions only. [QEDA research](endpoint-discovery.md) references independent SignalScan architecture and starts actual PCDE token content reuse experiments. No real endpoint access or migration savings claimed. Reproduce with python -m tools.benchmark_qm50_discovery_reuse.
 
 QEDA-01 qualified; QEDA-02 adds opt-in serial mixed-file reuse. See [endpoint discovery](endpoint-discovery.md) for evidence, controls and limitations.
+
+## QM50-07 integrated workflow experiment
+
+QEDA-02 dedicated workflow passed 40 tests and all six mixed-file comparisons. [Retained qualification](mixed-file-qualification-2026-12-15.json) includes the general test failure (optional cryptography import in minimal environments); fix uses lazy fixture imports and the existing optional-parser skip pattern, with no dependency added to the core suite. Rerun pending.
+
+Integrated synthetic benchmark compares 16 feature subsets per case across seven deliberately contrasting workloads, keeping discovery, scope review, per-app validation, final approval and cutover in the calendar schedule. Features are hypothetical discovery reuse duration, eligible shared remediation, earlier known-vendor request and bounded schedule search. Same capacity/budget and acceptance criteria; include preparation, adaptation, vendor request/wait and cost inputs. Exact small-model search falls back to the incumbent on these larger graphs; no added scheduling improvement assumed. Choose fastest feasible evaluated subset, retain baseline fallback, report all candidates and paired totals. No claims of operational equivalence or actual enterprise migration reduction. Eight tests and CI run pending.
+
+Run python -m tools.benchmark_qm50_integrated. Next: verify full results, develop scalable scheduling and calibrated workload/approval/rollback acceptance evidence. Existing independent review, security and authorized pilot gates unchanged.

@@ -1,3 +1,4 @@
+import importlib.util
 import tempfile
 import unittest
 from pathlib import Path
@@ -6,6 +7,7 @@ from qryptoe_pcde.shared import discover_shared
 from tools.benchmark_qm50_file_reuse import build,compare
 
 
+@unittest.skipUnless(importlib.util.find_spec("cryptography"), "optional parser not installed")
 class QM50FileReuseTests(unittest.TestCase):
     def setUp(self):
         self.tmp=tempfile.TemporaryDirectory()
