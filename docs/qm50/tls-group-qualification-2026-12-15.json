@@ -1,0 +1,44 @@
+{
+  "format": "qm50-tls-group-observation-qualification/0.1",
+  "date": "2026-12-15",
+  "source_commit": "ea701a9b52a8c6ea44105ee7cc6a471f964f01a6",
+  "workflow_run": 49655446987,
+  "job_id": 152939419564,
+  "general_tests_run": 49655446981,
+  "tests_passed": 97,
+  "runtime": "OpenSSL 3.0.13 30 Jan 2024",
+  "handshakes": 3,
+  "results": [
+    {
+      "group_code": 29,
+      "group": "x25519",
+      "family": "classical",
+      "server_share_bytes": 32,
+      "tls_version": "TLSv1.3",
+      "cipher": "TLS_AES_256_GCM_SHA384",
+      "certificate_signature_family": "ECDSA",
+      "transcript_sha256": "fa911c34af0a0c1b1bcb1d58bc7ae1d6f5d3b0ad58a4e42f1c27ef7f99c37567"
+    },
+    {
+      "group_code": 29,
+      "group": "x25519",
+      "family": "classical",
+      "server_share_bytes": 32,
+      "tls_version": "TLSv1.3",
+      "cipher": "TLS_AES_256_GCM_SHA384",
+      "certificate_signature_family": "ECDSA",
+      "transcript_sha256": "829e89eebf047b9081cef4e739cc925958730e17d5ed8e44bf34c4e838b08f22"
+    },
+    {
+      "group_code": 29,
+      "group": "x25519",
+      "family": "classical",
+      "server_share_bytes": 32,
+      "tls_version": "TLSv1.3",
+      "cipher": "TLS_AES_256_GCM_SHA384",
+      "certificate_signature_family": "ECDSA",
+      "transcript_sha256": "f34a2001cb1384fe7a93457fb3598f6ecb203281a2f0d8b9c7a7cab237f54503"
+    }
+  ],
+  "limitations": "Actual local classical negotiation. Synthetic hybrid parser fixtures not real hybrid handshakes."
+}

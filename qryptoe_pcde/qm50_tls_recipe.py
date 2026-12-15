@@ -73,7 +73,11 @@ def prepare(fault):
                    hashlib.sha256(leaf.public_bytes(serialization.Encoding.DER)).hexdigest())
 
 
-def execute(fixture,*,observe_group=False):
+def execute(fixture,*,observe_group=False,required_group=None):
+    if required_group is not None:
+        if type(required_group) is not int or required_group not in (29,4588):
+            raise ValueError("Unsupported synthetic group policy")
+        observe_group=True
     ci,co,si,so=(ssl.MemoryBIO() for _ in range(4))
     client=fixture.client.wrap_bio(ci,co,server_side=False,server_hostname=fixture.hostname)
     server=fixture.server.wrap_bio(si,so,server_side=True)
@@ -119,6 +123,23 @@ def execute(fixture,*,observe_group=False):
     checks={"tls13":version=="TLSv1.3" and server.version()==version,
             "peer_certificate_matches":hashlib.sha256(peer).hexdigest()==fixture.expected_cert_sha256,
             "hostname_and_trust_required":fixture.client.check_hostname and fixture.client.verify_mode==ssl.CERT_REQUIRED}
+    evidence=None
+    if observe_group:
+        from .qm50_tls_group import observe,ParseError
+        try:
+            evidence=observe(handshake_wire)
+        except ParseError:
+            evidence={"status":"parse_failed","group_code":None,"group":None,"family":"unknown"}
+    if required_group is not None:
+        from .qm50_tls_policy import group_policy
+        policy=group_policy(evidence,required_group)
+        if not policy["permitted"] or not all(checks.values()):
+            return {"status":"not_accepted","failure":"required_group_or_handshake_policy",
+                    "tls_version":version,"cipher":client.cipher()[0],
+                    "kem_group":evidence["group"] or "not_observed",
+                    "checks":checks,"key_share_evidence":evidence,"group_policy":policy,
+                    "application_data_exchanged":False,
+                    "operational_security_verified":False,"execution_authorized":False}
     # Small in-memory encrypted data exchange in both directions.
     request=b"qm50-synthetic-request"
     reply=b"qm50-synthetic-response"
@@ -134,11 +155,9 @@ def execute(fixture,*,observe_group=False):
             "certificate_signature_family":"ECDSA","kem_group":"not_observed",
             "operational_security_verified":False,"execution_authorized":False}
     if observe_group:
-        from .qm50_tls_group import observe,ParseError
-        try:
-            evidence=observe(handshake_wire)
-        except ParseError:
-            evidence={"status":"parse_failed","group_code":None,"group":None,"family":"unknown"}
         result["key_share_evidence"]=evidence
         result["kem_group"]=evidence["group"] or "not_observed"
+    if required_group is not None:
+        result["group_policy"]=policy
+        result["application_data_exchanged"]=True
     return result
