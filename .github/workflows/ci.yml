@@ -21,3 +21,4 @@ jobs:
       - run: python -m qryptoe_cbom --validate examples/synthetic-cbom.json
       - run: python -m qryptoe_cbom --validate examples/synthetic-dependencies.json
       - run: python -m qryptoe_cbom --validate examples/synthetic-dependencies.json --plan examples/synthetic-migration-plan.json
+      - run: python -m qryptoe_cbom --validate examples/synthetic-dependencies.json --plan examples/synthetic-migration-plan.json --forecast examples/synthetic-duration-assumptions.json

@@ -5,6 +5,7 @@ from pathlib import Path
 from . import inspect_bom
 from .schema import validate_bom
 from .planning import sequence_plan
+from .forecast import forecast_plan
 
 def _unique_object(pairs):
     result = {}
@@ -22,7 +23,10 @@ def main():
     parser.add_argument("input", type=Path)
     parser.add_argument("--validate", action="store_true", help="Validate against pinned offline CycloneDX JSON schemas")
     parser.add_argument('--plan', type=Path, help='Optional explicit migration work-item plan')
+    parser.add_argument('--forecast', type=Path, help='Optional explicit duration assumptions; requires --plan')
     args = parser.parse_args()
+    if args.forecast is not None and args.plan is None:
+        parser.error('--forecast requires --plan')
     try:
         document = json.loads(args.input.read_text(encoding="utf-8"),
                               object_pairs_hook=_unique_object, parse_constant=_reject_constant)
@@ -33,6 +37,10 @@ def main():
             plan = json.loads(args.plan.read_text(encoding="utf-8"), object_pairs_hook=_unique_object,
                               parse_constant=_reject_constant)
             report["migration_sequence"] = sequence_plan(report, plan)
+            if args.forecast is not None:
+                assumptions = json.loads(args.forecast.read_text(encoding="utf-8"), object_pairs_hook=_unique_object,
+                                         parse_constant=_reject_constant)
+                report["migration_forecast"] = forecast_plan(report["migration_sequence"], assumptions)
     except (OSError, ValueError, RecursionError) as exc:
         print(f"Input error: {exc}", file=sys.stderr)
         return 2

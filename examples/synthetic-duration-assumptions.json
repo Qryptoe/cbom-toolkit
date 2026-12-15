@@ -1,0 +1,48 @@
+{
+  "format": "qryptoe-duration-assumptions/0.1",
+  "as_of": "2027-01-01",
+  "deadline": "2027-02-15",
+  "deadline_source": "Synthetic internal target; no regulatory claim",
+  "durations": {
+    "design": {
+      "optimistic": 5,
+      "baseline": 8,
+      "pessimistic": 12,
+      "basis": "Synthetic design estimate"
+    },
+    "test": {
+      "optimistic": 7,
+      "baseline": 12,
+      "pessimistic": 18,
+      "basis": "Synthetic test estimate"
+    },
+    "rollout": {
+      "optimistic": 3,
+      "baseline": 5,
+      "pessimistic": 8,
+      "basis": "Synthetic pilot estimate"
+    },
+    "verify": {
+      "optimistic": 2,
+      "baseline": 4,
+      "pessimistic": 7,
+      "basis": "Synthetic verification estimate"
+    },
+    "unknown": {
+      "optimistic": 4,
+      "baseline": 9,
+      "pessimistic": 16,
+      "basis": "Synthetic investigation estimate"
+    }
+  },
+  "gate_release_offsets": {
+    "rollout": {
+      "Change approval not yet received": {
+        "optimistic": 10,
+        "baseline": 25,
+        "pessimistic": 40,
+        "basis": "Hypothetical approval scenarios, not a commitment"
+      }
+    }
+  }
+}

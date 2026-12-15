@@ -11,8 +11,10 @@
 - [x] Initial identifier-based exposure rules and mixed combiner review implemented.
 - [ ] Broaden classification coverage.
 - [x] Explicit migration prerequisite sequencing, blocked-task propagation and evidence-gap reporting implemented.
-- [ ] Verify sequencing CI.
-- [ ] Duration scenarios, critical-path estimates and deadline analysis with explicit planning inputs.
+- [x] Sequencing CI passed on Python 3.11, 3.12 and 3.13 (54 tests).
+- [x] Conditional duration scenarios, one controlling chain, gate-release estimates and deadline slack implemented.
+- [ ] Verify duration forecasting CI.
+- [ ] Resource constraints, estimate calibration and uncertainty analysis.
 - [ ] Cross-tool interoperability tests and reproducible upstream contribution proposals.
 
 No completeness, regulatory compliance or migration deadline claims are inferred from inventory data alone. Synthetic data only.
