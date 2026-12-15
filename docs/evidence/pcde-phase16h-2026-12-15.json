@@ -1,0 +1,29 @@
+{
+  "review_target": "b93c3eb81f8ddd0b0e1e355450bb6b58b03f413f",
+  "workflow_run": 49598222436,
+  "job": 152733965231,
+  "successful_workflows": [
+    49598223073,
+    49598222581,
+    49598222804,
+    49598222487,
+    49598222436
+  ],
+  "retained_lock_replay": "passed",
+  "wheel_manifest_exact_match": true,
+  "packages": 21,
+  "sbom_components": 21,
+  "known_vulnerabilities_reported": 0,
+  "python": "3.12.16",
+  "platform": "Linux x86_64 / glibc 2.39",
+  "pcde_tests_passed": 186,
+  "reliability_controls_passed": 34,
+  "integrated_cli_qualification": "passed",
+  "schedule_qualification": "passed",
+  "cost_qualification": "passed",
+  "security_gate": "open",
+  "supply_chain_gate": "open_pending_independent_provenance_review",
+  "pilot_gate": "blocked",
+  "review_status": "not_started",
+  "limitations": "Retained-lock CI is a same-project internal verification. No independent review, publisher attestation, operating-system/native runtime audit, or customer authorization."
+}
