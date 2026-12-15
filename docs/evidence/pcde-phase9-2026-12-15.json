@@ -1,0 +1,509 @@
+{
+  "trials": [
+    {
+      "density": "sparse",
+      "trial": 1,
+      "reference": {
+        "reconciliation_ns": 13043672,
+        "schema_validation_ns": 92792031,
+        "consumer_analysis_ns": 460346,
+        "sidecar_assembly_ns": 1703720
+      },
+      "optimized": {
+        "reconciliation_ns": 19308892,
+        "schema_validation_ns": 105999304,
+        "consumer_analysis_ns": 351494,
+        "sidecar_assembly_ns": 1985023
+      },
+      "passed": true
+    },
+    {
+      "density": "sparse",
+      "trial": 2,
+      "reference": {
+        "reconciliation_ns": 12359948,
+        "schema_validation_ns": 81865603,
+        "consumer_analysis_ns": 292594,
+        "sidecar_assembly_ns": 1269402
+      },
+      "optimized": {
+        "reconciliation_ns": 8759720,
+        "schema_validation_ns": 84213681,
+        "consumer_analysis_ns": 296122,
+        "sidecar_assembly_ns": 1318723
+      },
+      "passed": true
+    },
+    {
+      "density": "sparse",
+      "trial": 3,
+      "reference": {
+        "reconciliation_ns": 12012572,
+        "schema_validation_ns": 82146415,
+        "consumer_analysis_ns": 283127,
+        "sidecar_assembly_ns": 1252000
+      },
+      "optimized": {
+        "reconciliation_ns": 8618557,
+        "schema_validation_ns": 90532790,
+        "consumer_analysis_ns": 286223,
+        "sidecar_assembly_ns": 1312562
+      },
+      "passed": true
+    },
+    {
+      "density": "sparse",
+      "trial": 4,
+      "reference": {
+        "reconciliation_ns": 11900524,
+        "schema_validation_ns": 81597022,
+        "consumer_analysis_ns": 258621,
+        "sidecar_assembly_ns": 1331969
+      },
+      "optimized": {
+        "reconciliation_ns": 8758076,
+        "schema_validation_ns": 81807996,
+        "consumer_analysis_ns": 266105,
+        "sidecar_assembly_ns": 1289018
+      },
+      "passed": true
+    },
+    {
+      "density": "sparse",
+      "trial": 5,
+      "reference": {
+        "reconciliation_ns": 11949885,
+        "schema_validation_ns": 82311493,
+        "consumer_analysis_ns": 276744,
+        "sidecar_assembly_ns": 1264203
+      },
+      "optimized": {
+        "reconciliation_ns": 8856430,
+        "schema_validation_ns": 81729559,
+        "consumer_analysis_ns": 246478,
+        "sidecar_assembly_ns": 1257811
+      },
+      "passed": true
+    },
+    {
+      "density": "dense",
+      "trial": 1,
+      "reference": {
+        "reconciliation_ns": 185194703,
+        "schema_validation_ns": 353238933,
+        "consumer_analysis_ns": 296411,
+        "sidecar_assembly_ns": 12159747
+      },
+      "optimized": {
+        "reconciliation_ns": 113664974,
+        "schema_validation_ns": 354988639,
+        "consumer_analysis_ns": 296872,
+        "sidecar_assembly_ns": 11986294
+      },
+      "passed": true
+    },
+    {
+      "density": "dense",
+      "trial": 2,
+      "reference": {
+        "reconciliation_ns": 200522935,
+        "schema_validation_ns": 362176343,
+        "consumer_analysis_ns": 392611,
+        "sidecar_assembly_ns": 11326355
+      },
+      "optimized": {
+        "reconciliation_ns": 113424015,
+        "schema_validation_ns": 362289815,
+        "consumer_analysis_ns": 279971,
+        "sidecar_assembly_ns": 12030506
+      },
+      "passed": true
+    },
+    {
+      "density": "dense",
+      "trial": 3,
+      "reference": {
+        "reconciliation_ns": 178259588,
+        "schema_validation_ns": 367038972,
+        "consumer_analysis_ns": 278999,
+        "sidecar_assembly_ns": 11678010
+      },
+      "optimized": {
+        "reconciliation_ns": 111987883,
+        "schema_validation_ns": 358930475,
+        "consumer_analysis_ns": 274842,
+        "sidecar_assembly_ns": 12690994
+      },
+      "passed": true
+    },
+    {
+      "density": "dense",
+      "trial": 4,
+      "reference": {
+        "reconciliation_ns": 178549398,
+        "schema_validation_ns": 368138823,
+        "consumer_analysis_ns": 293827,
+        "sidecar_assembly_ns": 11577175
+      },
+      "optimized": {
+        "reconciliation_ns": 111342522,
+        "schema_validation_ns": 358381957,
+        "consumer_analysis_ns": 277496,
+        "sidecar_assembly_ns": 12145482
+      },
+      "passed": true
+    },
+    {
+      "density": "dense",
+      "trial": 5,
+      "reference": {
+        "reconciliation_ns": 181678890,
+        "schema_validation_ns": 363079953,
+        "consumer_analysis_ns": 274421,
+        "sidecar_assembly_ns": 11819867
+      },
+      "optimized": {
+        "reconciliation_ns": 111135238,
+        "schema_validation_ns": 368775548,
+        "consumer_analysis_ns": 288697,
+        "sidecar_assembly_ns": 12067518
+      },
+      "passed": true
+    }
+  ],
+  "summary": {
+    "sparse": {
+      "reference": {
+        "reconciliation_ns": 12012572,
+        "schema_validation_ns": 82146415,
+        "consumer_analysis_ns": 283127,
+        "sidecar_assembly_ns": 1269402
+      },
+      "optimized": {
+        "reconciliation_ns": 8759720,
+        "schema_validation_ns": 84213681,
+        "consumer_analysis_ns": 286223,
+        "sidecar_assembly_ns": 1312562
+      }
+    },
+    "dense": {
+      "reference": {
+        "reconciliation_ns": 181678890,
+        "schema_validation_ns": 363079953,
+        "consumer_analysis_ns": 293827,
+        "sidecar_assembly_ns": 11678010
+      },
+      "optimized": {
+        "reconciliation_ns": 111987883,
+        "schema_validation_ns": 358930475,
+        "consumer_analysis_ns": 279971,
+        "sidecar_assembly_ns": 12067518
+      }
+    }
+  },
+  "schema_hotspots": {
+    "sparse": [
+      {
+        "module": "schema.py",
+        "function": "validate_bom",
+        "line": 33,
+        "calls": 1,
+        "self_seconds": 0.000009199000000000001,
+        "cumulative_seconds": 0.216059095
+      },
+      {
+        "module": "~",
+        "function": "<built-in method builtins.next>",
+        "line": 0,
+        "calls": 2584,
+        "self_seconds": 0.000442975,
+        "cumulative_seconds": 0.216049015
+      },
+      {
+        "module": "validators.py",
+        "function": "iter_errors",
+        "line": 350,
+        "calls": 623,
+        "self_seconds": 0.000698695,
+        "cumulative_seconds": 0.21604624
+      },
+      {
+        "module": "_keywords.py",
+        "function": "properties",
+        "line": 290,
+        "calls": 1769,
+        "self_seconds": 0.004630353,
+        "cumulative_seconds": 0.21601154600000003
+      },
+      {
+        "module": "validators.py",
+        "function": "descend",
+        "line": 397,
+        "calls": 6532,
+        "self_seconds": 0.023735984,
+        "cumulative_seconds": 0.215995766
+      },
+      {
+        "module": "_legacy_keywords.py",
+        "function": "items_draft6_draft7_draft201909",
+        "line": 124,
+        "calls": 250,
+        "self_seconds": 0.001420639,
+        "cumulative_seconds": 0.17014538
+      },
+      {
+        "module": "_keywords.py",
+        "function": "ref",
+        "line": 274,
+        "calls": 1105,
+        "self_seconds": 0.001200605,
+        "cumulative_seconds": 0.168863475
+      },
+      {
+        "module": "_keywords.py",
+        "function": "uniqueItems",
+        "line": 206,
+        "calls": 3,
+        "self_seconds": 0.000005901000000000001,
+        "cumulative_seconds": 0.045460511
+      },
+      {
+        "module": "_utils.py",
+        "function": "uniq",
+        "line": 156,
+        "calls": 3,
+        "self_seconds": 0.001554541,
+        "cumulative_seconds": 0.045449461000000003
+      },
+      {
+        "module": "_utils.py",
+        "function": "equal",
+        "line": 127,
+        "calls": 15420,
+        "self_seconds": 0.008497724,
+        "cumulative_seconds": 0.043951384
+      },
+      {
+        "module": "validators.py",
+        "function": "evolve",
+        "line": 340,
+        "calls": 6905,
+        "self_seconds": 0.015317779,
+        "cumulative_seconds": 0.039619715
+      },
+      {
+        "module": "validators.py",
+        "function": "_validate_reference",
+        "line": 460,
+        "calls": 1105,
+        "self_seconds": 0.0008066880000000001,
+        "cumulative_seconds": 0.029982735000000003
+      },
+      {
+        "module": "_core.py",
+        "function": "lookup",
+        "line": 653,
+        "calls": 1105,
+        "self_seconds": 0.002279975,
+        "cumulative_seconds": 0.029176047
+      },
+      {
+        "module": "~",
+        "function": "<built-in method builtins.isinstance>",
+        "line": 0,
+        "calls": 76051,
+        "self_seconds": 0.014013058,
+        "cumulative_seconds": 0.023304305
+      },
+      {
+        "module": "_keywords.py",
+        "function": "type",
+        "line": 282,
+        "calls": 5057,
+        "self_seconds": 0.00728492,
+        "cumulative_seconds": 0.021650947
+      },
+      {
+        "module": "_utils.py",
+        "function": "_mapping_equal",
+        "line": 106,
+        "calls": 7503,
+        "self_seconds": 0.010757662000000001,
+        "cumulative_seconds": 0.021142448
+      },
+      {
+        "module": "validators.py",
+        "function": "is_type",
+        "line": 453,
+        "calls": 13288,
+        "self_seconds": 0.004304325,
+        "cumulative_seconds": 0.020122553
+      },
+      {
+        "module": "<attrs generated methods jsonschema.validators.create.<locals>.Validator>",
+        "function": "__init__",
+        "line": 26,
+        "calls": 6905,
+        "self_seconds": 0.002798408,
+        "cumulative_seconds": 0.018754637
+      }
+    ],
+    "dense": [
+      {
+        "module": "schema.py",
+        "function": "validate_bom",
+        "line": 33,
+        "calls": 1,
+        "self_seconds": 0.000012322,
+        "cumulative_seconds": 0.988756497
+      },
+      {
+        "module": "~",
+        "function": "<built-in method builtins.next>",
+        "line": 0,
+        "calls": 2584,
+        "self_seconds": 0.000449441,
+        "cumulative_seconds": 0.9887430720000001
+      },
+      {
+        "module": "validators.py",
+        "function": "iter_errors",
+        "line": 350,
+        "calls": 623,
+        "self_seconds": 0.0007421260000000001,
+        "cumulative_seconds": 0.988740186
+      },
+      {
+        "module": "_keywords.py",
+        "function": "properties",
+        "line": 290,
+        "calls": 13169,
+        "self_seconds": 0.031603153,
+        "cumulative_seconds": 0.988699921
+      },
+      {
+        "module": "validators.py",
+        "function": "descend",
+        "line": 397,
+        "calls": 40732,
+        "self_seconds": 0.15269645,
+        "cumulative_seconds": 0.9886828280000001
+      },
+      {
+        "module": "_legacy_keywords.py",
+        "function": "items_draft6_draft7_draft201909",
+        "line": 124,
+        "calls": 250,
+        "self_seconds": 0.009929529000000001,
+        "cumulative_seconds": 0.941974905
+      },
+      {
+        "module": "_keywords.py",
+        "function": "ref",
+        "line": 274,
+        "calls": 1105,
+        "self_seconds": 0.001194938,
+        "cumulative_seconds": 0.940653845
+      },
+      {
+        "module": "validators.py",
+        "function": "evolve",
+        "line": 340,
+        "calls": 41105,
+        "self_seconds": 0.08613338100000001,
+        "cumulative_seconds": 0.22640009000000003
+      },
+      {
+        "module": "_keywords.py",
+        "function": "type",
+        "line": 282,
+        "calls": 39257,
+        "self_seconds": 0.054418372000000007,
+        "cumulative_seconds": 0.164566301
+      },
+      {
+        "module": "validators.py",
+        "function": "is_type",
+        "line": 453,
+        "calls": 104488,
+        "self_seconds": 0.032468755,
+        "cumulative_seconds": 0.163957717
+      },
+      {
+        "module": "_types.py",
+        "function": "is_type",
+        "line": 94,
+        "calls": 104488,
+        "self_seconds": 0.075650909,
+        "cumulative_seconds": 0.13148896200000001
+      },
+      {
+        "module": "<attrs generated methods jsonschema.validators.create.<locals>.Validator>",
+        "function": "__init__",
+        "line": 26,
+        "calls": 41105,
+        "self_seconds": 0.016095295000000003,
+        "cumulative_seconds": 0.10835475500000001
+      },
+      {
+        "module": "validators.py",
+        "function": "__attrs_post_init__",
+        "line": 283,
+        "calls": 41105,
+        "self_seconds": 0.052214372,
+        "cumulative_seconds": 0.09225946
+      },
+      {
+        "module": "~",
+        "function": "<built-in method builtins.any>",
+        "line": 0,
+        "calls": 39256,
+        "self_seconds": 0.009920988,
+        "cumulative_seconds": 0.08636766500000001
+      },
+      {
+        "module": "_keywords.py",
+        "function": "<genexpr>",
+        "line": 285,
+        "calls": 78512,
+        "self_seconds": 0.021194414,
+        "cumulative_seconds": 0.08557438
+      },
+      {
+        "module": "_keywords.py",
+        "function": "additionalProperties",
+        "line": 36,
+        "calls": 13045,
+        "self_seconds": 0.015047261000000001,
+        "cumulative_seconds": 0.07346047
+      },
+      {
+        "module": "_legacy_keywords.py",
+        "function": "ignore_ref_siblings",
+        "line": 9,
+        "calls": 81837,
+        "self_seconds": 0.037142432,
+        "cumulative_seconds": 0.063832522
+      },
+      {
+        "module": "_core.py",
+        "function": "create_resource",
+        "line": 165,
+        "calls": 41837,
+        "self_seconds": 0.030686798,
+        "cumulative_seconds": 0.058044751000000006
+      }
+    ]
+  },
+  "passed": true,
+  "limitations": "Synthetic in-process reconciliation comparison on fixed discovery reports; five alternating pairs. Schema profiling has instrumentation overhead. All validation and consumer checks run in both modes; no claim of production acceleration.",
+  "provenance": {
+    "commit": "ec6d2e2ebeffb9bac4ac2b2a4a7d68616a5ad72d",
+    "workflow_run": 49559844136,
+    "job": 152596240693,
+    "regression_run": 49559844172,
+    "performance_run": 49559844205,
+    "structured_run": 49559844254,
+    "pcde_tests_passed": 77
+  }
+}

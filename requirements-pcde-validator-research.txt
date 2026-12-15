@@ -1,0 +1,2 @@
+# Research only; no dependency added to the normal export path.
+jsonschema-rs==0.65.0
