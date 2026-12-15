@@ -1,6 +1,6 @@
 # CryptoScan PQC v1.2.0 interoperability experiment
 
-Status: experimental branch, results pending. This is unilateral public-source research, not an announced partnership or upstream contribution.
+Status: experimental branch; both cross-project jobs passed. See [measured findings](cryptoscan-interoperability-results.md) and [machine-readable report](evidence/cryptoscan-interoperability-2026-12-14.json). This is unilateral public-source research, not an announced partnership or upstream contribution.
 
 Producer: [CryptoScan PQC v1.2.0](https://github.com/munnamihir/cryptoscan-pqc/tree/112685ec8e8a77c84329c05eb7cef223d3cb452c), MIT-licensed.
 Consumer: [Qryptoe frozen candidate](https://github.com/Qryptoe/cbom-toolkit/tree/213365d00f1b6821fc84fa15d75ee28b71df6ff1), Apache-2.0.

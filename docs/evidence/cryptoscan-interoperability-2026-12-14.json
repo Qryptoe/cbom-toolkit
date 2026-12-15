@@ -1,0 +1,348 @@
+{
+  "cases": [
+    {
+      "assets_with_oid": 4,
+      "assets_with_parameter_set": 0,
+      "case": "sample.json",
+      "classification_counts": {
+        "classical_public_key_exposure": 1,
+        "unclassified": 7
+      },
+      "classifications": [
+        {
+          "classification": "unclassified",
+          "name": "ECDSA",
+          "ref": "crypto/algorithm/ecdsa",
+          "reported_level": 0
+        },
+        {
+          "classification": "classical_public_key_exposure",
+          "name": "RSA",
+          "ref": "crypto/algorithm/rsa",
+          "reported_level": 0
+        },
+        {
+          "classification": "unclassified",
+          "name": "MD5",
+          "ref": "crypto/algorithm/md5",
+          "reported_level": 0
+        },
+        {
+          "classification": "unclassified",
+          "name": "SHA-1",
+          "ref": "crypto/algorithm/sha1",
+          "reported_level": 0
+        },
+        {
+          "classification": "unclassified",
+          "name": "Triple DES",
+          "ref": "crypto/algorithm/3des",
+          "reported_level": 0
+        },
+        {
+          "classification": "unclassified",
+          "name": "AES-128",
+          "ref": "crypto/algorithm/aes-128",
+          "reported_level": 0
+        },
+        {
+          "classification": "unclassified",
+          "name": "ML-KEM (Kyber)",
+          "ref": "crypto/algorithm/ml-kem",
+          "reported_level": 3
+        },
+        {
+          "classification": "unclassified",
+          "name": "ML-KEM-768",
+          "ref": "crypto/algorithm/ml-kem-768",
+          "reported_level": 3
+        }
+      ],
+      "consumer_asset_count": 8,
+      "dependency_edges": 0,
+      "dependency_field_present": false,
+      "expected_evidence_gap_preserved": true,
+      "local_schema": {
+        "accepted": true
+      },
+      "missing_graph_entries": 8,
+      "occurrence_count": 14,
+      "official_cli_exit": 0,
+      "producer_asset_count": 8,
+      "provides_edges": 0,
+      "reported_level_counts": {
+        "reported_level_zero": 6,
+        "reported_positive_level": 2
+      },
+      "review_candidates": 8,
+      "review_graph_status": {
+        "entry_not_reported": 8
+      },
+      "root_has_bom_ref": false,
+      "spec_version": "1.6"
+    },
+    {
+      "assets_with_oid": 5,
+      "assets_with_parameter_set": 0,
+      "case": "all-algorithms.json",
+      "classification_counts": {
+        "classical_public_key_exposure": 1,
+        "unclassified": 35
+      },
+      "classifications": [
+        {
+          "classification": "unclassified",
+          "name": "Triple DES",
+          "ref": "crypto/algorithm/3des",
+          "reported_level": 0
+        },
+        {
+          "classification": "unclassified",
+          "name": "AES (unspecified key size)",
+          "ref": "crypto/algorithm/aes",
+          "reported_level": 0
+        },
+        {
+          "classification": "unclassified",
+          "name": "AES-128",
+          "ref": "crypto/algorithm/aes-128",
+          "reported_level": 0
+        },
+        {
+          "classification": "unclassified",
+          "name": "AES-192",
+          "ref": "crypto/algorithm/aes-192",
+          "reported_level": 0
+        },
+        {
+          "classification": "unclassified",
+          "name": "AES-256",
+          "ref": "crypto/algorithm/aes-256",
+          "reported_level": 0
+        },
+        {
+          "classification": "unclassified",
+          "name": "Argon2",
+          "ref": "crypto/algorithm/argon2",
+          "reported_level": 0
+        },
+        {
+          "classification": "unclassified",
+          "name": "bcrypt",
+          "ref": "crypto/algorithm/bcrypt",
+          "reported_level": 0
+        },
+        {
+          "classification": "unclassified",
+          "name": "Blowfish",
+          "ref": "crypto/algorithm/blowfish",
+          "reported_level": 0
+        },
+        {
+          "classification": "unclassified",
+          "name": "ChaCha20",
+          "ref": "crypto/algorithm/chacha20",
+          "reported_level": 0
+        },
+        {
+          "classification": "unclassified",
+          "name": "DES",
+          "ref": "crypto/algorithm/des",
+          "reported_level": 0
+        },
+        {
+          "classification": "unclassified",
+          "name": "Diffie-Hellman",
+          "ref": "crypto/algorithm/dh",
+          "reported_level": 0
+        },
+        {
+          "classification": "unclassified",
+          "name": "DSA",
+          "ref": "crypto/algorithm/dsa",
+          "reported_level": 0
+        },
+        {
+          "classification": "unclassified",
+          "name": "Elliptic-curve crypto",
+          "ref": "crypto/algorithm/ecc",
+          "reported_level": 0
+        },
+        {
+          "classification": "unclassified",
+          "name": "ECDH",
+          "ref": "crypto/algorithm/ecdh",
+          "reported_level": 0
+        },
+        {
+          "classification": "unclassified",
+          "name": "ECDSA",
+          "ref": "crypto/algorithm/ecdsa",
+          "reported_level": 0
+        },
+        {
+          "classification": "unclassified",
+          "name": "Ed25519",
+          "ref": "crypto/algorithm/ed25519",
+          "reported_level": 0
+        },
+        {
+          "classification": "unclassified",
+          "name": "ElGamal",
+          "ref": "crypto/algorithm/elgamal",
+          "reported_level": 0
+        },
+        {
+          "classification": "unclassified",
+          "name": "Falcon",
+          "ref": "crypto/algorithm/falcon",
+          "reported_level": 5
+        },
+        {
+          "classification": "unclassified",
+          "name": "HQC",
+          "ref": "crypto/algorithm/hqc",
+          "reported_level": 3
+        },
+        {
+          "classification": "unclassified",
+          "name": "MD5",
+          "ref": "crypto/algorithm/md5",
+          "reported_level": 0
+        },
+        {
+          "classification": "unclassified",
+          "name": "ML-DSA (Dilithium)",
+          "ref": "crypto/algorithm/ml-dsa",
+          "reported_level": 3
+        },
+        {
+          "classification": "unclassified",
+          "name": "ML-KEM (Kyber)",
+          "ref": "crypto/algorithm/ml-kem",
+          "reported_level": 3
+        },
+        {
+          "classification": "unclassified",
+          "name": "ML-KEM-1024",
+          "ref": "crypto/algorithm/ml-kem-1024",
+          "reported_level": 5
+        },
+        {
+          "classification": "unclassified",
+          "name": "ML-KEM-512",
+          "ref": "crypto/algorithm/ml-kem-512",
+          "reported_level": 1
+        },
+        {
+          "classification": "unclassified",
+          "name": "ML-KEM-768",
+          "ref": "crypto/algorithm/ml-kem-768",
+          "reported_level": 3
+        },
+        {
+          "classification": "unclassified",
+          "name": "PBKDF2",
+          "ref": "crypto/algorithm/pbkdf2",
+          "reported_level": 0
+        },
+        {
+          "classification": "unclassified",
+          "name": "RC4",
+          "ref": "crypto/algorithm/rc4",
+          "reported_level": 0
+        },
+        {
+          "classification": "classical_public_key_exposure",
+          "name": "RSA",
+          "ref": "crypto/algorithm/rsa",
+          "reported_level": 0
+        },
+        {
+          "classification": "unclassified",
+          "name": "scrypt",
+          "ref": "crypto/algorithm/scrypt",
+          "reported_level": 0
+        },
+        {
+          "classification": "unclassified",
+          "name": "SHA-1",
+          "ref": "crypto/algorithm/sha1",
+          "reported_level": 0
+        },
+        {
+          "classification": "unclassified",
+          "name": "SHA-256",
+          "ref": "crypto/algorithm/sha256",
+          "reported_level": 0
+        },
+        {
+          "classification": "unclassified",
+          "name": "SHA-3",
+          "ref": "crypto/algorithm/sha3",
+          "reported_level": 0
+        },
+        {
+          "classification": "unclassified",
+          "name": "SHA-384",
+          "ref": "crypto/algorithm/sha384",
+          "reported_level": 0
+        },
+        {
+          "classification": "unclassified",
+          "name": "SHA-512",
+          "ref": "crypto/algorithm/sha512",
+          "reported_level": 0
+        },
+        {
+          "classification": "unclassified",
+          "name": "SLH-DSA (SPHINCS+)",
+          "ref": "crypto/algorithm/slh-dsa",
+          "reported_level": 3
+        },
+        {
+          "classification": "unclassified",
+          "name": "X25519",
+          "ref": "crypto/algorithm/x25519",
+          "reported_level": 0
+        }
+      ],
+      "consumer_asset_count": 36,
+      "dependency_edges": 0,
+      "dependency_field_present": false,
+      "expected_evidence_gap_preserved": true,
+      "local_schema": {
+        "accepted": true
+      },
+      "missing_graph_entries": 36,
+      "occurrence_count": 36,
+      "official_cli_exit": 0,
+      "producer_asset_count": 36,
+      "provides_edges": 0,
+      "reported_level_counts": {
+        "reported_level_zero": 28,
+        "reported_positive_level": 8
+      },
+      "review_candidates": 36,
+      "review_graph_status": {
+        "entry_not_reported": 36
+      },
+      "root_has_bom_ref": false,
+      "spec_version": "1.6"
+    }
+  ],
+  "cli_version": "v0.33.1",
+  "consumer_commit": "213365d00f1b6821fc84fa15d75ee28b71df6ff1",
+  "limitations": "Public synthetic data only. Source references are not runtime use. No migration duration, completeness, or assurance inferred. No vendor partnership implied.",
+  "passed": true,
+  "producer_commit": "112685ec8e8a77c84329c05eb7cef223d3cb452c",
+  "provenance": {
+    "workflow_run": 49456921197,
+    "workflow_commit": "2905d6529ac27031fd5d65ee7a26b3942c5ea007",
+    "producer_job": 152244142464,
+    "consumer_job": 152244241028,
+    "source": "JSON report emitted in successful consumer job logs",
+    "observed_utc": "2026-12-15T03:41:10Z",
+    "regression_run": 49456921014
+  }
+}
