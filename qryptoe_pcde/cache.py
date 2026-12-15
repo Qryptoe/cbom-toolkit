@@ -9,6 +9,8 @@ import unicodedata
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 from . import detectors
+from .private_io import write_bounded_json, OutputLimitError
+from qryptoe_cbom import input as json_input
 from .engine import inventory, read_text, MAX_TOTAL_BYTES, MAX_FINDINGS, MAX_FILES
 
 CACHE_FORMAT = "qryptoe-pcde-cache/0.1"
@@ -22,6 +24,9 @@ def rule_fingerprint():
     from . import engine
     h.update(Path(engine.__file__).read_bytes())
     h.update(Path(__file__).read_bytes())
+    from . import private_io
+    h.update(Path(private_io.__file__).read_bytes())
+    h.update(Path(json_input.__file__).read_bytes())
     h.update(sys.version.encode("utf-8"))
     h.update(unicodedata.unidata_version.encode("ascii"))
     return h.hexdigest()
@@ -57,7 +62,9 @@ def _load_cache(path, fingerprint, root, cache_format=CACHE_FORMAT):
             raw = stream.read(MAX_CACHE_BYTES + 1)
         if len(raw) > MAX_CACHE_BYTES:
             return {}, "oversize"
-        doc = json.loads(raw)
+        doc = json.loads(raw, object_pairs_hook=json_input.unique_object,
+                         parse_constant=json_input.reject_constant, parse_float=json_input.finite_float)
+        json_input.check_structure(doc)
     except FileNotFoundError:
         return {}, "new"
     except (OSError, ValueError, RecursionError):
@@ -72,14 +79,14 @@ def _load_cache(path, fingerprint, root, cache_format=CACHE_FORMAT):
     return entries, "loaded"
 
 def _save_cache(path, data):
-    raw = json.dumps(data, ensure_ascii=True, separators=(",", ":")).encode("utf-8")
-    if len(raw) > MAX_CACHE_BYTES:
-        return "not_saved_size_limit"
     tmp = None
     try:
         with tempfile.NamedTemporaryFile(mode="wb", dir=path.parent, prefix=".pcde-", delete=False) as stream:
             tmp = Path(stream.name)
-            stream.write(raw)
+            try:
+                write_bounded_json(stream, data, MAX_CACHE_BYTES, pretty=False)
+            except (ValueError, TypeError, RecursionError):
+                return "not_saved_size_limit"
             stream.flush()
             os.fsync(stream.fileno())
         os.replace(tmp, path)

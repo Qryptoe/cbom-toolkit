@@ -1,0 +1,18 @@
+{
+  "source_commit": "d46b8ae66fe4e9b1316a0c05e24378b0cd1b250f",
+  "workflow_runs": [
+    49603390607,
+    49603390591,
+    49603390540,
+    49603390608,
+    49603391158
+  ],
+  "export_job": 152752545359,
+  "pcde_tests_passed": 196,
+  "reliability_controls_passed": 34,
+  "retained_lock_verified": true,
+  "advisory_result": "no known vulnerabilities reported",
+  "security_gate": "open",
+  "sr03": "partial; additional serialized and runtime controls required",
+  "pilot_gate": "blocked"
+}

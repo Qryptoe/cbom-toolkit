@@ -5,7 +5,7 @@ import sys
 from copy import deepcopy
 from datetime import timedelta
 from pathlib import Path
-from .private_io import open_private_output
+from .private_io import write_private_json
 from qryptoe_cbom.input import read_document
 from qryptoe_cbom.forecast import SCENARIOS, _date
 from .current_recovery import recover_current
@@ -111,9 +111,7 @@ def main():
         if a.output.is_symlink() or a.output.resolve() in {x.resolve() for x in inputs}:
             raise ValueError("Output must be distinct")
         result=select_current(*(read_document(x) for x in paths),previous=read_document(a.previous) if a.previous else None)
-        with open_private_output(a.output) as f:
-            json.dump(result,f,indent=2,sort_keys=True,allow_nan=False)
-            f.write("\n")
+        write_private_json(a.output, result)
     except (ValueError,OSError,TypeError,KeyError,RecursionError,OverflowError) as exc:
         print("Current selection error: "+type(exc).__name__,file=sys.stderr)
         return 2

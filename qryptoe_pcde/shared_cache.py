@@ -21,8 +21,8 @@ def digest(value):
 def fingerprint():
     import cryptography
     from cryptography.hazmat.backends.openssl.backend import backend
-    from . import shared, cache
-    sources = [detectors, structured, dependencies, configuration, engine, shared, cache, cbom_input]
+    from . import shared, cache, private_io
+    sources = [detectors, structured, dependencies, configuration, engine, shared, cache, private_io, cbom_input]
     return digest([sys.version, unicodedata.unidata_version, cryptography.__version__,
                    backend.openssl_version_text(), sys.platform,
                    hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),

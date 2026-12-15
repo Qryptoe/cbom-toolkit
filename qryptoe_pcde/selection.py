@@ -3,7 +3,7 @@ import argparse
 import json
 import sys
 from pathlib import Path
-from .private_io import open_private_output
+from .private_io import write_private_json
 from qryptoe_cbom.input import read_document
 from .resources import evaluate_resources, integer
 from .handoff import nonempty
@@ -71,9 +71,7 @@ def main():
         if a.output.is_symlink() or a.output.resolve() in {x.resolve() for x in paths}:
             raise ValueError("Output must be distinct")
         result=select(*(read_document(x) for x in paths))
-        with open_private_output(a.output) as f:
-            json.dump(result,f,indent=2,sort_keys=True,allow_nan=False)
-            f.write("\n")
+        write_private_json(a.output, result)
     except (ValueError,OSError,TypeError,KeyError,RecursionError) as exc:
         print("Selection error: "+type(exc).__name__,file=sys.stderr)
         return 2

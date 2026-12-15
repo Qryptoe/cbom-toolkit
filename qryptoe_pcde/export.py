@@ -5,7 +5,7 @@ import json
 import sys
 from time import perf_counter_ns
 from pathlib import Path
-from .private_io import open_private_output
+from .private_io import write_private_json_pair
 from qryptoe_cbom.schema import validate_bom
 from qryptoe_cbom import inspect_bom
 from .engine import scan, MAX_FINDINGS
@@ -222,17 +222,7 @@ def main():
         # Exclusive creation: never overwrite existing output files.
         if any(x.exists() or x.is_symlink() for x in (a.output, a.evidence_output)):
             raise ValueError("Output already exists")
-        created = []
-        try:
-            for path, value in ((a.output, bom), (a.evidence_output, evidence)):
-                with open_private_output(path) as f:
-                    created.append(path)
-                    json.dump(value, f, indent=2, sort_keys=True, allow_nan=False)
-                    f.write("\n")
-        except (OSError, ValueError):
-            for path in created:
-                path.unlink(missing_ok=True)
-            raise
+        write_private_json_pair(a.output, bom, a.evidence_output, evidence)
     except (ImportError, OSError, ValueError, RuntimeError, TypeError, RecursionError) as exc:
         print("Export error: " + type(exc).__name__, file=sys.stderr)
         return 2

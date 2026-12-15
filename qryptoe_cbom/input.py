@@ -49,17 +49,26 @@ def read_document(path, max_bytes=MAX_BYTES):
         raise ValueError("Input exceeds byte limit")
     doc = json.loads(raw.decode("utf-8"), object_pairs_hook=unique_object,
                      parse_constant=reject_constant, parse_float=finite_float)
-    # Iterative depth and value count checks; parser itself is protected only by
-    # the byte limit and Python's recursion limits.
-    stack = [(doc, 0)]
+    check_structure(doc)
+    return doc
+
+
+def check_structure(doc):
+    """Apply the same depth and value limits to parsed input and generated JSON."""
+    # Iterator stack is proportional to nesting depth, not container width.
+    stack = [(iter((doc,)), 0)]
     count = 0
     while stack:
-        value, depth = stack.pop()
+        items, depth = stack[-1]
+        try:
+            value = next(items)
+        except StopIteration:
+            stack.pop()
+            continue
         count += 1
         if depth > MAX_DEPTH or count > MAX_VALUES:
             raise ValueError("Input exceeds structural limit")
         if isinstance(value, dict):
-            stack.extend((v, depth + 1) for v in value.values())
-        elif isinstance(value, list):
-            stack.extend((v, depth + 1) for v in value)
-    return doc
+            stack.append((iter(value.values()), depth + 1))
+        elif isinstance(value, (list, tuple)):
+            stack.append((iter(value), depth + 1))
