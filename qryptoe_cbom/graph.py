@@ -30,6 +30,7 @@ def dependency_report(bom, assets):
     if not isinstance(entries, list):
         raise ValueError("dependencies must be an array")
     depends, provides, declared = set(), set(), set()
+    depends_on_states = {}
     for entry in entries:
         if not isinstance(entry, dict) or not isinstance(entry.get("ref"), str) or not entry["ref"]:
             raise ValueError("Invalid dependency entry")
@@ -44,6 +45,11 @@ def dependency_report(bom, assets):
             if len(refs) != len(set(refs)):
                 raise ValueError(f"Duplicate {field} reference")
             edges.update((source, target) for target in refs)
+            if field == "dependsOn":
+                depends_on_states[source] = (
+                    "entry_reported_dependsOn_omitted" if field not in entry else
+                    "reported_nonempty" if refs else "explicit_empty_dependsOn"
+                )
     reverse = defaultdict(set)
     providers = defaultdict(set)
     unresolved = set()
@@ -88,11 +94,16 @@ def dependency_report(bom, assets):
         "entities_with_bom_ref": len(nodes), "entities_without_bom_ref": anonymous,
         "unresolved_refs": sorted(unresolved),
         "entities_without_dependency_entry": sorted(set(nodes) - declared),
+        "depends_on_field_states": [
+            {"ref": ref, "state": depends_on_states.get(ref, "entry_not_reported")}
+            for ref in sorted(set(nodes) | declared)
+        ],
         "review_candidates": review,
         "limitations": [
             "Only metadata component, nested/top-level components and services are indexed.",
             "Unresolved references may include external BOM links or unsupported entity types.",
             "Missing graph entries are opaque, not evidence of zero dependencies.",
+            "depends_on_field_states describes the input document only; even explicit empty arrays do not establish real-world dependency absence.",
             "dependsOn paths are reported dependencies, not confirmed runtime usage.",
             "provides indicates implementation, not actual use; never traversed as dependsOn.",
             "Positive reported security levels do not establish readiness or compliance.",
